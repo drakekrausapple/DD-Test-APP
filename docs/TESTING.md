@@ -14,15 +14,14 @@ CI (`.github/workflows/ci.yml`) runs the core tests on Linux, then on macOS 15: 
 
 | Check | Status |
 |---|---|
-| Core package builds (Swift 6.3, Linux) | ✅ Passed |
-| Core tests: 122 | ✅ All passed, 0 failures |
+| Core package: build and 122 tests on Linux (Swift 6.3) and macOS (Xcode 16.4) | ✅ All passed, 0 failures |
 | Sample offers: 16 | ✅ All give the expected verdict |
-| App, extension and test sources: Swift syntax check (`swiftc -parse`) | ✅ No errors |
-| App and extension compiled against the iOS SDK | ⏳ **Not run yet.** Needs macOS and Xcode. It runs in CI once the branch is pushed |
-| `DashProfitTests` on the iOS Simulator | ⏳ **Not run yet.** Same reason |
+| App and Live Scan extension compiled with Xcode 16.4 (iOS Simulator and device) | ✅ Build succeeded |
+| `DashProfitTests`: 22 tests on the iOS Simulator, including real Vision OCR on the rendered sample screens | ✅ All passed, 0 failures |
+| Unsigned device build packaged as `DashProfit.ipa` (app and extension) | ✅ Built by CI |
 | Anything on a physical iPhone | ⏳ **Not run.** See the checklist below |
 
-The development environment was Linux, which has no iOS SDK. The iOS-specific code (SwiftUI, Vision, App Intents, SwiftData, UserNotifications, ReplayKit) was written against the documented iOS 17 APIs and syntax-checked, but it has **not been compiled**. Expect possible compile fixes on the first Xcode build.
+Everything above runs in CI on every push. What the simulator can't show (Back Tap, real Dasher screenshots, notifications over another app, Live Scan, battery) is in the checklist below.
 
 ## Physical iPhone checklist
 
