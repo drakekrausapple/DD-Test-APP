@@ -23,3 +23,6 @@ Package.resolved
 
 # CI logs
 *.log
+
+# Personal signing overrides
+Config/Signing.local.xcconfig

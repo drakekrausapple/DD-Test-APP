@@ -398,3 +398,11 @@ public struct OfferAnalysis: Codable, Equatable, Identifiable, Sendable {
     /// True when the score did not decide the verdict (a hard requirement failed).
     public var scoreApplies: Bool { failedRequirements.isEmpty }
 }
+
+/// Hashable by identity so analyses can drive SwiftUI navigation. Equality still compares
+/// every field, so equal values always hash equally.
+extension OfferAnalysis: Hashable {
+    public func hash(into hasher: inout Hasher) {
+        hasher.combine(id)
+    }
+}

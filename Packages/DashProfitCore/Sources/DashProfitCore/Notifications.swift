@@ -73,13 +73,28 @@ public enum NotificationDecision: Equatable, Sendable {
     case filteredByPreference
     case permissionDenied
     case permissionNotDetermined
+    /// iOS rejected the request (message from the system).
+    case deliveryFailed(String)
 
     /// When notifications cannot be shown, the result must be surfaced another way
     /// (in-app banner and the Shortcut's returned text).
     public var needsFallback: Bool {
         switch self {
-        case .permissionDenied, .permissionNotDetermined, .disabledByUser: return true
+        case .permissionDenied, .permissionNotDetermined, .disabledByUser, .deliveryFailed: return true
         case .deliver, .suppressedDuplicate, .filteredByPreference: return false
+        }
+    }
+
+    /// Short explanation for the UI.
+    public var explanation: String {
+        switch self {
+        case .deliver: return "Notification sent."
+        case .suppressedDuplicate: return "Same offer as a moment ago — no new notification."
+        case .disabledByUser: return "DashProfit notifications are turned off in Settings."
+        case .filteredByPreference: return "Notifications for this recommendation type are turned off."
+        case .permissionDenied: return "Notifications are not allowed. Enable them in iOS Settings › Notifications › DashProfit."
+        case .permissionNotDetermined: return "Allow notifications in DashProfit to get alerts while driving."
+        case .deliveryFailed(let message): return "iOS could not show the notification: \(message)"
         }
     }
 }

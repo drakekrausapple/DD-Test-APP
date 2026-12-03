@@ -1,0 +1,648 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		CA5E5DA5E8F512B188D6AD10 /* DashProfitBroadcast.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 0B30B85BCB9F971957548B7D /* DashProfitBroadcast.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		8E7334DB5F666C96B24A3291 /* DashProfitCore in Frameworks */ = {isa = PBXBuildFile; productRef = 044F59827D802BB08F6D49CF /* DashProfitCore */; };
+		45CB89D709B46642111CBA0F /* DashProfitCore in Frameworks */ = {isa = PBXBuildFile; productRef = FA2C0091BA3B71B37A94D99C /* DashProfitCore */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A67488CB5F4066E57311EC7A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D93A8D144AAB258CF72081DC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 37ABEE2BA0B449C2A2B25221;
+			remoteInfo = DashProfitBroadcast;
+		};
+		66DB2E999BCD671A50F1D79C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D93A8D144AAB258CF72081DC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = EFAF3A099906E6F9516CA0CE;
+			remoteInfo = DashProfit;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		FA8FA1D157F0174A18C68431 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				CA5E5DA5E8F512B188D6AD10 /* DashProfitBroadcast.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		F39A839FD6F403A05B9D6CD4 /* DashProfit.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DashProfit.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		0B30B85BCB9F971957548B7D /* DashProfitBroadcast.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = DashProfitBroadcast.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		A19EAF64C492ABB068754EF8 /* DashProfitTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DashProfitTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		EFEFBC5B46F3DDFE7951EF06 /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
+		E9CCE80793D604B3109AA120 /* DashProfit-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "DashProfit-Info.plist"; sourceTree = "<group>"; };
+		950129D33369F948BBE63C5F /* DashProfitBroadcast-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "DashProfitBroadcast-Info.plist"; sourceTree = "<group>"; };
+		0B342E85E685227D54B266AA /* DashProfit.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = DashProfit.entitlements; sourceTree = "<group>"; };
+		D00C6D86E714E245841229FE /* DashProfitBroadcast.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = DashProfitBroadcast.entitlements; sourceTree = "<group>"; };
+		818E646A51ABBD2EE51A82F9 /* NoAppGroup.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = NoAppGroup.entitlements; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		DE6EC858F737B5B8FE9B89CF /* DashProfit */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = DashProfit;
+			sourceTree = "<group>";
+		};
+		211E0925710EEC5C62B83191 /* Shared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		995A2ECFC3BF1067719B24E4 /* DashProfitBroadcast */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = DashProfitBroadcast;
+			sourceTree = "<group>";
+		};
+		28925A4F09C789AAA15C28BD /* DashProfitTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = DashProfitTests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		43F2CBC344E20AFF7FFB8A02 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8E7334DB5F666C96B24A3291 /* DashProfitCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F4166F9C8B3CE9D96C59399A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				45CB89D709B46642111CBA0F /* DashProfitCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8A58DA88AB85541DD1051FFB /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		44408B37BF826C0228EFBF94 = {
+			isa = PBXGroup;
+			children = (
+				DE6EC858F737B5B8FE9B89CF /* DashProfit */,
+				211E0925710EEC5C62B83191 /* Shared */,
+				995A2ECFC3BF1067719B24E4 /* DashProfitBroadcast */,
+				28925A4F09C789AAA15C28BD /* DashProfitTests */,
+				07F79F7739B55292027B183E /* Config */,
+				E474EFDEAE0AA43B5A61EF0D /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		E474EFDEAE0AA43B5A61EF0D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F39A839FD6F403A05B9D6CD4 /* DashProfit.app */,
+				0B30B85BCB9F971957548B7D /* DashProfitBroadcast.appex */,
+				A19EAF64C492ABB068754EF8 /* DashProfitTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		07F79F7739B55292027B183E /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				EFEFBC5B46F3DDFE7951EF06 /* Signing.xcconfig */,
+				E9CCE80793D604B3109AA120 /* DashProfit-Info.plist */,
+				950129D33369F948BBE63C5F /* DashProfitBroadcast-Info.plist */,
+				0B342E85E685227D54B266AA /* DashProfit.entitlements */,
+				D00C6D86E714E245841229FE /* DashProfitBroadcast.entitlements */,
+				818E646A51ABBD2EE51A82F9 /* NoAppGroup.entitlements */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		EFAF3A099906E6F9516CA0CE /* DashProfit */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0567A0B75DDA53C038B9EB98 /* Build configuration list for PBXNativeTarget "DashProfit" */;
+			buildPhases = (
+				B947A8C9CA827EAB3D7D9E15 /* Sources */,
+				43F2CBC344E20AFF7FFB8A02 /* Frameworks */,
+				2A4CE8CF87F3E20F007151AC /* Resources */,
+				FA8FA1D157F0174A18C68431 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				88055F76D9166C46F2106704 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				DE6EC858F737B5B8FE9B89CF /* DashProfit */,
+				211E0925710EEC5C62B83191 /* Shared */,
+			);
+			name = DashProfit;
+			packageProductDependencies = (
+				044F59827D802BB08F6D49CF /* DashProfitCore */,
+			);
+			productName = DashProfit;
+			productReference = F39A839FD6F403A05B9D6CD4 /* DashProfit */;
+			productType = "com.apple.product-type.application";
+		};
+		37ABEE2BA0B449C2A2B25221 /* DashProfitBroadcast */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FCC8144992B702ED37CC44AB /* Build configuration list for PBXNativeTarget "DashProfitBroadcast" */;
+			buildPhases = (
+				3EDA37FEBC404E1CB50EF1FE /* Sources */,
+				F4166F9C8B3CE9D96C59399A /* Frameworks */,
+				8008B40C1BD54F822F66E3D1 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				995A2ECFC3BF1067719B24E4 /* DashProfitBroadcast */,
+				211E0925710EEC5C62B83191 /* Shared */,
+			);
+			name = DashProfitBroadcast;
+			packageProductDependencies = (
+				FA2C0091BA3B71B37A94D99C /* DashProfitCore */,
+			);
+			productName = DashProfitBroadcast;
+			productReference = 0B30B85BCB9F971957548B7D /* DashProfitBroadcast */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		04423DF34782789BB7A5635B /* DashProfitTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B41E62FCE0BCBDDF6C742CA6 /* Build configuration list for PBXNativeTarget "DashProfitTests" */;
+			buildPhases = (
+				33C2E5D5A84F09BB12C51153 /* Sources */,
+				8A58DA88AB85541DD1051FFB /* Frameworks */,
+				27D740274402E473D2834736 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DC6F2F1E7C2EFBACB5F72287 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				28925A4F09C789AAA15C28BD /* DashProfitTests */,
+			);
+			name = DashProfitTests;
+			packageProductDependencies = (
+			);
+			productName = DashProfitTests;
+			productReference = A19EAF64C492ABB068754EF8 /* DashProfitTests */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		D93A8D144AAB258CF72081DC /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					EFAF3A099906E6F9516CA0CE = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					37ABEE2BA0B449C2A2B25221 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					04423DF34782789BB7A5635B = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = EFAF3A099906E6F9516CA0CE;
+					};
+				};
+			};
+			buildConfigurationList = C4C3D75F6C7A3D026E23AE49 /* Build configuration list for PBXProject "DashProfit" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 44408B37BF826C0228EFBF94;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				09A199178FA3115E73CC5200 /* XCLocalSwiftPackageReference "Packages/DashProfitCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = E474EFDEAE0AA43B5A61EF0D /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				EFAF3A099906E6F9516CA0CE /* DashProfit */,
+				37ABEE2BA0B449C2A2B25221 /* DashProfitBroadcast */,
+				04423DF34782789BB7A5635B /* DashProfitTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		2A4CE8CF87F3E20F007151AC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8008B40C1BD54F822F66E3D1 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		27D740274402E473D2834736 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		B947A8C9CA827EAB3D7D9E15 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3EDA37FEBC404E1CB50EF1FE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		33C2E5D5A84F09BB12C51153 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		88055F76D9166C46F2106704 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 37ABEE2BA0B449C2A2B25221 /* DashProfitBroadcast */;
+			targetProxy = A67488CB5F4066E57311EC7A /* PBXContainerItemProxy */;
+		};
+		DC6F2F1E7C2EFBACB5F72287 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = EFAF3A099906E6F9516CA0CE /* DashProfit */;
+			targetProxy = 66DB2E999BCD671A50F1D79C /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		EDC8C2B87345DF72D07AC404 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = EFEFBC5B46F3DDFE7951EF06 /* Signing.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		A59C8BB3675D29ABC7ABF413 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = EFEFBC5B46F3DDFE7951EF06 /* Signing.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		63ADF1D8A22246B962E63F77 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "$(DASHPROFIT_APP_ENTITLEMENTS)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/DashProfit-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = DashProfit;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "DashProfit uses your location only when you tap Use My Current Location to place a delivery area or hotspot. It is never tracked in the background.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DASHPROFIT_BUNDLE_ID_PREFIX).dashprofit";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		69569094BC59A04E1C1F6532 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "$(DASHPROFIT_APP_ENTITLEMENTS)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/DashProfit-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = DashProfit;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "DashProfit uses your location only when you tap Use My Current Location to place a delivery area or hotspot. It is never tracked in the background.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DASHPROFIT_BUNDLE_ID_PREFIX).dashprofit";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		C93498B838B1EBE760004654 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = "$(DASHPROFIT_EXTENSION_ENTITLEMENTS)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/DashProfitBroadcast-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "DashProfit Live Scan";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DASHPROFIT_BUNDLE_ID_PREFIX).dashprofit.broadcast";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DASHPROFIT_EXTENSION $(inherited)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		904DD099DD829F1FB97F7777 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = "$(DASHPROFIT_EXTENSION_ENTITLEMENTS)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/DashProfitBroadcast-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "DashProfit Live Scan";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DASHPROFIT_BUNDLE_ID_PREFIX).dashprofit.broadcast";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DASHPROFIT_EXTENSION $(inherited)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		FB09523286B352963300A21E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DASHPROFIT_BUNDLE_ID_PREFIX).dashprofit.tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DashProfit.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/DashProfit";
+			};
+			name = Debug;
+		};
+		8B6EE7365AA13200C2C0E89B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DASHPROFIT_BUNDLE_ID_PREFIX).dashprofit.tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DashProfit.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/DashProfit";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		C4C3D75F6C7A3D026E23AE49 /* Build configuration list for PBXProject "DashProfit" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EDC8C2B87345DF72D07AC404 /* Debug */,
+				A59C8BB3675D29ABC7ABF413 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		0567A0B75DDA53C038B9EB98 /* Build configuration list for PBXNativeTarget "DashProfit" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				63ADF1D8A22246B962E63F77 /* Debug */,
+				69569094BC59A04E1C1F6532 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		FCC8144992B702ED37CC44AB /* Build configuration list for PBXNativeTarget "DashProfitBroadcast" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C93498B838B1EBE760004654 /* Debug */,
+				904DD099DD829F1FB97F7777 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B41E62FCE0BCBDDF6C742CA6 /* Build configuration list for PBXNativeTarget "DashProfitTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FB09523286B352963300A21E /* Debug */,
+				8B6EE7365AA13200C2C0E89B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		09A199178FA3115E73CC5200 /* XCLocalSwiftPackageReference "Packages/DashProfitCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/DashProfitCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		044F59827D802BB08F6D49CF /* DashProfitCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DashProfitCore;
+		};
+		FA2C0091BA3B71B37A94D99C /* DashProfitCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DashProfitCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = D93A8D144AAB258CF72081DC /* Project object */;
+}

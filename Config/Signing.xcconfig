@@ -1,0 +1,16 @@
+// DashProfit signing settings.
+//
+// 1. Put your Apple Developer Team ID below (Xcode › Settings › Accounts shows it),
+//    or create Config/Signing.local.xcconfig (ignored by git) with the same keys.
+// 2. Change DASHPROFIT_BUNDLE_ID_PREFIX to something unique to you, e.g. com.yourname.
+//
+// Free Apple ID ("Personal Team"): if signing fails because of App Groups, switch both
+// entitlements files to Config/NoAppGroup.entitlements. Everything except Live Scan
+// keeps working. See docs/INSTALLATION.md.
+
+DEVELOPMENT_TEAM =
+DASHPROFIT_BUNDLE_ID_PREFIX = com.example
+DASHPROFIT_APP_ENTITLEMENTS = Config/DashProfit.entitlements
+DASHPROFIT_EXTENSION_ENTITLEMENTS = Config/DashProfitBroadcast.entitlements
+
+#include? "Signing.local.xcconfig"

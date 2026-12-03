@@ -1,0 +1,77 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  core-linux:
+    name: Core engine (Linux)
+    runs-on: ubuntu-latest
+    container: swift:6.0
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test DashProfitCore
+        run: swift test --package-path Packages/DashProfitCore
+      - name: Evaluate the sample offers
+        run: swift run --package-path Packages/DashProfitCore dashprofit-cli samples
+
+  ios:
+    name: iOS app (Simulator)
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Show tools
+        run: |
+          xcodebuild -version
+          swift --version
+      - name: Test DashProfitCore (macOS)
+        run: swift test --package-path Packages/DashProfitCore
+      - name: Pick a simulator
+        id: sim
+        run: echo "udid=$(python3 .github/scripts/pick_simulator.py)" >> "$GITHUB_OUTPUT"
+      - name: Build and test the app
+        run: |
+          mkdir -p build
+          set -o pipefail
+          xcodebuild test \
+            -project DashProfit.xcodeproj \
+            -scheme DashProfit \
+            -destination "id=${{ steps.sim.outputs.udid }}" \
+            -derivedDataPath build/DerivedData \
+            -resultBundlePath build/Tests.xcresult \
+            CODE_SIGNING_ALLOWED=NO \
+            2>&1 | tee build/xcodebuild-test.log | grep -E "error:|Test Case .*(passed|failed)|Executed|\*\* " || exit "${PIPESTATUS[0]}"
+      - name: Annotate test-build errors
+        if: failure()
+        run: python3 .github/scripts/annotate_xcodebuild.py build/xcodebuild-test.log
+      - name: Build for device (unsigned)
+        if: success() || failure()
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project DashProfit.xcodeproj \
+            -scheme DashProfit \
+            -configuration Release \
+            -destination "generic/platform=iOS" \
+            -derivedDataPath build/DerivedDataDevice \
+            CODE_SIGNING_ALLOWED=NO \
+            2>&1 | tee build/xcodebuild-device.log | grep -E "error:|\*\* " || exit "${PIPESTATUS[0]}"
+      - name: Annotate device-build errors
+        if: failure()
+        run: python3 .github/scripts/annotate_xcodebuild.py build/xcodebuild-device.log
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcodebuild-logs
+          path: |
+            build/*.log
+            build/Tests.xcresult
+          if-no-files-found: ignore
