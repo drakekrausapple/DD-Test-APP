@@ -67,6 +67,26 @@ To let ACCEPT notifications break through a Focus, add the **Time Sensitive Noti
 
 Live Scan needs the App Group (paid account, or a free account that accepts it). In DashProfit, open **Dashboard › Live Scan (Beta)**, tap the record button, choose **DashProfit Live Scan** and **Start Broadcast**. Read the limitations on that screen and in [FEASIBILITY.md](FEASIBILITY.md#live-scan-replaykit-broadcast-extension) first.
 
+## Without a Mac: sideload from a Windows PC or an older Mac
+
+GitHub Actions builds DashProfit on Apple's tools for you, and you install it with **Sideloadly**, signed with your own free Apple ID.
+
+1. **Get the app file.** On GitHub, open the repository's **Actions** tab, open the latest successful **CI** run for your branch, and download **DashProfit-ipa** under *Artifacts* (you must be signed in to GitHub). Unzip it to get `DashProfit.ipa`.
+2. **Install Sideloadly** from its official site, sideloadly.io, and follow its setup notes. On Windows, it needs iTunes from Apple's website, not the Microsoft Store version.
+3. **Connect the iPhone** by USB, unlock it and tap **Trust**.
+4. In Sideloadly, choose `DashProfit.ipa`, enter your Apple ID and press **Start**. Sideloadly signs the app with a free developer certificate for your Apple ID and installs it. It asks for your Apple ID password and code; you may prefer a secondary Apple ID for this.
+5. On the iPhone, trust the developer: **Settings › General › VPN & Device Management ›** your Apple ID **› Trust**.
+6. Turn on **Settings › Privacy & Security › Developer Mode**, restart, and confirm.
+7. Open DashProfit and continue with [First launch](#4-first-launch).
+
+Limits of a free Apple ID:
+
+- The app **stops opening after 7 days**. Install it again with Sideloadly (your settings and history are kept), or use Sideloadly's automatic refresh.
+- At most 3 sideloaded apps at a time, and 10 new app IDs per week.
+- The build has no App Group, so **Live Scan is unavailable**. The shortcut, Back Tap, Siri, notifications, history and statistics all work.
+
+The build uses the bundle ID `io.github.<GitHub owner>.dashprofit` so it doesn't clash with other people's apps. Until DashProfit is installed, you can use the [Quick Offer Check shortcut](QUICK_SHORTCUT.md), which needs no install.
+
 ## Building without a device
 
 ```sh

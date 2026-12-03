@@ -62,6 +62,8 @@ docs/                          Installation, Shortcuts, permissions, troubleshoo
 
 Full steps, including free Apple ID accounts, are in [docs/INSTALLATION.md](docs/INSTALLATION.md).
 
+**No Mac?** GitHub Actions builds an installable `DashProfit.ipa` on every push. Install it from a Windows PC with Sideloadly ([steps](docs/INSTALLATION.md#without-a-mac-sideload-from-a-windows-pc-or-an-older-mac)). For something you can use right away with no install at all, build the [Quick Offer Check shortcut](docs/QUICK_SHORTCUT.md).
+
 ## Tests
 
 ```sh
@@ -78,6 +80,7 @@ See [docs/TESTING.md](docs/TESTING.md) for what each suite covers, the current v
 - [Feasibility study: what iOS allows](docs/FEASIBILITY.md)
 - [Installation](docs/INSTALLATION.md)
 - [Shortcut, Back Tap, Action Button and share sheet setup](docs/SHORTCUTS.md)
+- [Quick Offer Check: a no-install shortcut](docs/QUICK_SHORTCUT.md)
 - [Permissions and privacy](docs/PERMISSIONS.md)
 - [Decision engine](docs/DECISION_ENGINE.md)
 - [Sample offers and their results](docs/SAMPLE_OFFERS.md)

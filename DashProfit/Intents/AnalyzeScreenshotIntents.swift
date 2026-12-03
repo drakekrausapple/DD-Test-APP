@@ -30,7 +30,7 @@ struct AnalyzeOfferScreenshotIntent: AppIntent {
     )
     static var openAppWhenRun = false
 
-    @Parameter(title: "Screenshot", supportedContentTypes: [.image])
+    @Parameter(title: "Screenshot", supportedTypeIdentifiers: ["public.image"])
     var screenshot: IntentFile
 
     static var parameterSummary: some ParameterSummary {
@@ -55,7 +55,7 @@ struct AnalyzeOfferScreenshotShowResultIntent: AppIntent {
     )
     static var openAppWhenRun = false
 
-    @Parameter(title: "Screenshot", supportedContentTypes: [.image])
+    @Parameter(title: "Screenshot", supportedTypeIdentifiers: ["public.image"])
     var screenshot: IntentFile
 
     static var parameterSummary: some ParameterSummary {

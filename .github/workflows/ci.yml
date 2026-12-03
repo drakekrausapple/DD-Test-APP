@@ -31,6 +31,8 @@ jobs:
         run: |
           xcodebuild -version
           swift --version
+          # Report every compile error in one run instead of stopping at the first failing file.
+          defaults write com.apple.dt.Xcode IDEBuildingContinueBuildingAfterErrors -bool YES
       - name: Test DashProfitCore (macOS)
         run: swift test --package-path Packages/DashProfitCore
       - name: Pick a simulator
@@ -52,17 +54,39 @@ jobs:
         if: failure()
         run: python3 .github/scripts/annotate_xcodebuild.py build/xcodebuild-test.log
       - name: Build for device (unsigned)
+        id: device
         if: success() || failure()
         run: |
           set -o pipefail
+          # A unique bundle ID so a free Apple ID can register it when sideloading.
+          PREFIX="io.github.$(echo '${{ github.repository_owner }}' | tr '[:upper:]' '[:lower:]' | tr -c 'a-z0-9.\n' '-')"
           xcodebuild build \
             -project DashProfit.xcodeproj \
             -scheme DashProfit \
             -configuration Release \
             -destination "generic/platform=iOS" \
             -derivedDataPath build/DerivedDataDevice \
+            DASHPROFIT_BUNDLE_ID_PREFIX="$PREFIX" \
             CODE_SIGNING_ALLOWED=NO \
             2>&1 | tee build/xcodebuild-device.log | grep -E "error:|\*\* " || exit "${PIPESTATUS[0]}"
+      - name: Package unsigned IPA for sideloading
+        if: steps.device.outcome == 'success'
+        run: |
+          APP="build/DerivedDataDevice/Build/Products/Release-iphoneos/DashProfit.app"
+          test -d "$APP"
+          ls "$APP/PlugIns"
+          /usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "$APP/Info.plist"
+          rm -rf build/ipa && mkdir -p build/ipa/Payload
+          cp -R "$APP" build/ipa/Payload/
+          (cd build/ipa && zip -qry ../DashProfit.ipa Payload)
+          ls -lh build/DashProfit.ipa
+      - name: Upload IPA
+        if: steps.device.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: DashProfit-ipa
+          path: build/DashProfit.ipa
+          retention-days: 30
       - name: Annotate device-build errors
         if: failure()
         run: python3 .github/scripts/annotate_xcodebuild.py build/xcodebuild-device.log
