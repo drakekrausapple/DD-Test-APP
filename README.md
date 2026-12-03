@@ -18,8 +18,8 @@ iOS does not let one app read another app's screen or notifications in the backg
 | Method | What you do | Notes |
 |---|---|---|
 | **Back Tap / Action Button shortcut** (recommended) | Double-tap the back of the phone while an offer is on screen | Shortcuts takes a screenshot and passes it to DashProfit's App Intent in the background; the result arrives as a notification. [Setup](docs/SHORTCUTS.md) |
-| **Siri** | "Hey Siri, Check Offer" (runs the same shortcut) or "Check an offer in DashProfit" (Siri asks for the payout and miles) | Hands-free |
-| **Share sheet** | Share a screenshot to the "Check Offer" shortcut | [Setup](docs/SHORTCUTS.md#share-sheet) |
+| **Siri** | "Hey Siri, Scan Offer" (runs the same shortcut) or "Check an offer in DashProfit" (Siri asks for the payout and miles) | Hands-free |
+| **Share sheet** | Share a screenshot to the "Scan Offer" shortcut | [Setup](docs/SHORTCUTS.md#share-sheet) |
 | **Import / paste a screenshot** | In DashProfit: Import Screenshot or Paste | |
 | **Manual entry** | Type the payout and miles (more fields are optional) | Always available |
 | **Live Scan (beta, opt-in)** | Start an iOS screen broadcast to DashProfit's own on-device extension | Notifies without any tap, but has limits that must be tested on your iPhone. [Details](docs/FEASIBILITY.md#live-scan-replaykit-broadcast-extension) |

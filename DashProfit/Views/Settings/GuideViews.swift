@@ -17,21 +17,22 @@ struct ShortcutGuideView: View {
                 GuideStep(number: 1, text: "Open the Shortcuts app and tap + to create a new shortcut.")
                 GuideStep(number: 2, text: "Add the action “Take Screenshot”.")
                 GuideStep(number: 3, text: "Add the action “Analyze Offer Screenshot” from DashProfit. Its Screenshot field should show the “Screenshot” from step 2.")
-                GuideStep(number: 4, text: "Name the shortcut “Check Offer” and tap Done.")
-                GuideStep(number: 5, text: "Run it once from the Shortcuts app. When iOS asks whether “Check Offer” may share the screenshot with DashProfit, choose Always Allow.")
+                GuideStep(number: 4, text: "Name the shortcut “Scan Offer” and tap Done.")
+                GuideStep(number: 5, text: "Run it once from the Shortcuts app. When iOS asks whether “Scan Offer” may share the screenshot with DashProfit, choose Always Allow.")
                 Button("Open Shortcuts") {
                     if let url = URL(string: "shortcuts://create-shortcut") { openURL(url) }
                 }
             }
 
             Section("2. Trigger it without looking") {
-                GuideStep(number: 1, text: "Back Tap (iPhone 8 and later): Settings › Accessibility › Touch › Back Tap › Double Tap › Check Offer.")
-                GuideStep(number: 2, text: "Action Button (iPhone 15 Pro and later): Settings › Action Button › Shortcut › Check Offer.")
-                GuideStep(number: 3, text: "Siri: say “Hey Siri, Check Offer” while the offer is on screen.")
+                GuideStep(number: 1, text: "Back Tap (iPhone 8 and later): Settings › Accessibility › Touch › Back Tap › Double Tap › Scan Offer.")
+                GuideStep(number: 2, text: "Action Button (iPhone 15 Pro and later): Settings › Action Button › Shortcut › Scan Offer.")
+                GuideStep(number: 3, text: "Siri: say “Hey Siri, Scan Offer” while the offer is on screen.")
+                GuideStep(number: 4, text: "Pick the shortcut you made, “Scan Offer”. DashProfit's built-in “Offer by Voice” asks you to type the payout instead of reading the screen.")
             }
 
             Section {
-                GuideStep(number: 1, text: "Open the “Check Offer” shortcut's details (ⓘ) and turn on “Show in Share Sheet”. Set it to receive Images.")
+                GuideStep(number: 1, text: "Open the “Scan Offer” shortcut's details (ⓘ) and turn on “Show in Share Sheet”. Set it to receive Images.")
                 GuideStep(number: 2, text: "Remove “Take Screenshot” in that copy, and set the Screenshot field of “Analyze Offer Screenshot” to “Shortcut Input”.")
                 GuideStep(number: 3, text: "Now you can share any screenshot (for example from the screenshot preview) to the shortcut.")
             } header: {

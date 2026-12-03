@@ -7,6 +7,12 @@ Start with the **Dashboard**. It shows the latest result, and, when a notificati
 **"No screenshot was passed to DashProfit. Put “Take Screenshot” before this action."**
 The *Screenshot* field of *Analyze Offer Screenshot* is empty. Open the shortcut, tap the field and choose the **Screenshot** variable from *Take Screenshot* (or **Shortcut Input** for the share-sheet version).
 
+**A box asks for the payout (Cancel / Done) and nothing happens after Done.**
+Back Tap is running DashProfit's built-in **Offer by Voice** shortcut (named *Check Offer* in builds before this change), which asks you to type the payout and miles. Build your own two-action **Scan Offer** shortcut ([SHORTCUTS.md](SHORTCUTS.md)) and pick that in Settings › Accessibility › Touch › Back Tap.
+
+**The shortcut asks you to pick a file or a screenshot.**
+The *Screenshot* field of *Analyze Offer Screenshot* isn't connected to *Take Screenshot*. Open the shortcut, tap the field and choose the **Screenshot** variable.
+
 **iOS asks every time whether the shortcut may share the screenshot.**
 Run the shortcut once from the Shortcuts app and choose **Always Allow**. If you chose *Allow Once* before, go to the shortcut's details (ⓘ) › Privacy and reset it.
 

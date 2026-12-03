@@ -5,7 +5,7 @@ import Foundation
 /// Hands-free check: "Hey Siri, check an offer in DashProfit" → Siri asks for the payout
 /// and miles and speaks the recommendation. Nothing is read from the screen.
 struct CheckOfferIntent: AppIntent {
-    static var title: LocalizedStringResource = "Check Offer"
+    static var title: LocalizedStringResource = "Enter Offer by Voice"
     static var description = IntentDescription(
         "Evaluates an offer from its payout, miles and (optionally) minutes, and speaks the recommendation. Advisory only.",
         categoryName: "Offers"
@@ -70,9 +70,8 @@ struct DashProfitShortcuts: AppShortcutsProvider {
             phrases: [
                 "Check an offer in \(.applicationName)",
                 "Check a delivery offer with \(.applicationName)",
-                "\(.applicationName) check offer",
             ],
-            shortTitle: "Check Offer",
+            shortTitle: "Offer by Voice",
             systemImageName: "dollarsign.circle"
         )
         AppShortcut(

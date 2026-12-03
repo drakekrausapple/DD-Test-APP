@@ -29,11 +29,11 @@ These can't be tested in a simulator or in CI. Each item says what to check and 
 
 ### Capture
 
-- [ ] **Shortcut from the Dasher app.** With a real offer on screen, run *Check Offer* from Back Tap. Pass: a notification within about 1–2 s, and the Dasher app stays in front.
+- [ ] **Shortcut from the Dasher app.** With a real offer on screen, run *Scan Offer* from Back Tap. Pass: a notification within about 1–2 s, and the Dasher app stays in front.
 - [ ] **Share prompt.** On the first run, iOS asks to share the screenshot. After *Always Allow*, later runs don't ask.
 - [ ] **Back Tap** (Double and Triple) with your case and phone mount, including false triggers while driving.
 - [ ] **Action Button** (iPhone 15 Pro and later).
-- [ ] **Siri**: "Check Offer" (runs the shortcut), "Check an offer in DashProfit" (asks for payout and miles), "What was my last offer in DashProfit".
+- [ ] **Siri**: "Scan Offer" (runs the shortcut), "Check an offer in DashProfit" (asks for payout and miles), "What was my last offer in DashProfit".
 - [ ] **Share sheet** shortcut from a screenshot thumbnail and from Photos.
 - [ ] **Import Screenshot** (photo picker) and **Paste** in the app.
 

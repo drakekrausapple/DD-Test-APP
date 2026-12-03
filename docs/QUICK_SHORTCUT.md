@@ -77,4 +77,4 @@ Tip: to type `\` and `$` on the iPhone keyboard, tap **123**, then **#+=**.
 
 If it keeps picking the wrong dollar amount on your offers, change **Maximum** in step 8 to **Minimum**, or replace that action with **Get Item from List** › **First Item**. The notification always shows what it read.
 
-When DashProfit is installed, switch Back Tap to the full **Check Offer** shortcut ([SHORTCUTS.md](SHORTCUTS.md)).
+When DashProfit is installed, switch Back Tap to the full **Scan Offer** shortcut ([SHORTCUTS.md](SHORTCUTS.md)).
