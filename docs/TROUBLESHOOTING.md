@@ -28,7 +28,10 @@ Open DashProfit once after installing or updating it. iOS registers an app's act
 - Back Tap doesn't work while the screen is off.
 
 **The shortcut runs, but I get nothing.**
-Open DashProfit. The Dashboard shows the latest result, or the error. If there is no result at all, the shortcut didn't reach DashProfit: check the two points above.
+DashProfit shows an alert with the result whenever iOS won't show its notification, so seeing nothing at all usually means the shortcut never reached DashProfit. Check that the Action Button or Back Tap is set to **Scan Offer** and that its *Screenshot* field is connected (see above). Then open DashProfit: the Dashboard shows the latest result, if there is one.
+
+**The result appears as an alert instead of a notification.**
+iOS isn't allowing DashProfit's notifications. The alert says why. Allow them in iOS Settings › Notifications › DashProfit, or tap **Allow notifications** on the Dashboard.
 
 ## Notifications
 

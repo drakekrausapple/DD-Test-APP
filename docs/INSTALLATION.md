@@ -53,7 +53,7 @@ With automatic signing, Xcode creates the App IDs and App Group the first time y
 
 ## 4. First launch
 
-1. Tap **Allow notifications** on the Dashboard (or later in Settings › Notifications).
+1. When DashProfit asks to send notifications, tap **Allow**. If you missed it, tap **Allow notifications** on the Dashboard.
 2. Open **Settings › Back Tap and Action Button Setup** and create the "Scan Offer" shortcut ([details](SHORTCUTS.md)).
 3. Optional: add your **areas** (Settings › Return Trips and Areas) so DashProfit can estimate the drive back after a drop-off.
 4. Optional: review **Requirements** and **Targets and Costs**. The defaults are a $1.50/mi minimum, $5.00 minimum payout, $2.00/mi preferred, $22/hr target, $18/hr minimum and $0.35/mi vehicle cost.

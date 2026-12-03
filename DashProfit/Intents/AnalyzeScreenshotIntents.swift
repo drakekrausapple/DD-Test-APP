@@ -7,12 +7,16 @@ enum DashProfitIntentError: LocalizedError, CustomLocalizedStringResourceConvert
     case missingImage
     case unreadableImage
     case analysisFailed(String)
+    /// The analysis worked but iOS would not show the notification. Shortcuts shows a
+    /// thrown error as an alert, so the driver still sees the result instead of nothing.
+    case resultWithoutNotification(String)
 
     var localizedStringResource: LocalizedStringResource {
         switch self {
         case .missingImage: return "No screenshot was passed to DashProfit. Put “Take Screenshot” before this action."
         case .unreadableImage: return "DashProfit could not read that image."
         case .analysisFailed(let message): return "DashProfit could not analyze the screenshot: \(message)"
+        case .resultWithoutNotification(let result): return "\(result)"
         }
     }
 
@@ -40,7 +44,14 @@ struct AnalyzeOfferScreenshotIntent: AppIntent {
     @MainActor
     func perform() async throws -> some IntentResult & ReturnsValue<String> {
         let outcome = try await ScreenshotIntentRunner.run(screenshot, source: .shortcut, sendNotification: true)
-        return .result(value: outcome.summaryText(settings: AppModel.shared.settings))
+        let text = outcome.summaryText(settings: AppModel.shared.settings)
+        switch outcome.notification {
+        case .permissionDenied, .permissionNotDetermined, .deliveryFailed:
+            // Never finish silently: without a notification the driver would see nothing.
+            throw DashProfitIntentError.resultWithoutNotification(text)
+        case .deliver, .suppressedDuplicate, .disabledByUser, .filteredByPreference:
+            return .result(value: text)
+        }
     }
 }
 

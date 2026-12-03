@@ -16,6 +16,12 @@ struct DashProfitApp: App {
                     model.performMaintenance()
                     LiveScanSignal.startObserving()
                     await model.refresh()
+                    // Results arrive as notifications while the Dasher app is open, so ask on
+                    // first launch instead of waiting for the Dashboard button.
+                    let isTesting = ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
+                    if model.notificationAuthorization == .notDetermined && !isTesting {
+                        await model.requestNotificationPermission()
+                    }
                 }
         }
         .onChange(of: scenePhase) { _, phase in

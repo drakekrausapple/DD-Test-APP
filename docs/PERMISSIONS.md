@@ -4,7 +4,7 @@ DashProfit asks for as little as possible, and only when a feature needs it.
 
 | Permission | When it is requested | Why | If you say no |
 |---|---|---|---|
-| **Notifications** | Dashboard › Allow notifications (or Settings › Notifications) | Shows results over the Dasher app | Results still appear in DashProfit and as the Shortcut's output. Use *Analyze Offer Screenshot and Show Result* to see them in a Shortcuts banner. |
+| **Notifications** | On first launch (later: Dashboard › Allow notifications, or Settings › Notifications) | Shows results over the Dasher app | Results still appear in DashProfit and as the Shortcut's output. Use *Analyze Offer Screenshot and Show Result* to see them in a Shortcuts banner. |
 | **Time Sensitive** (optional) | Only if you enable it and the app has the capability | Lets ACCEPT alerts break through Focus | Normal notifications |
 | **Location – While Using** | Only when you tap *Use My Current Location* while placing an area or hotspot | Centers the map pin | Place the pin by tapping the map |
 | **Shortcut sharing prompt** | First time the shortcut runs | iOS asks whether the shortcut may send the screenshot to DashProfit | The shortcut can't hand over the screenshot |
@@ -18,7 +18,7 @@ DashProfit does **not** request access to Photos (the system photo picker doesn'
 - **Duplicates:** an identical offer within the duplicate window (180 s by default) produces no second notification.
 - **Only keep the latest:** older DashProfit offer notifications are removed when a new one arrives (can be turned off).
 - **Focus modes:** iOS may silence DashProfit. Allow it in *Settings › Focus › (your focus) › Apps*, or use Time Sensitive.
-- **Permission failures:** if iOS refuses a notification (permission off, not yet asked, or an error), DashProfit falls back to text. The Shortcut returns the result with an explanation, and the Dashboard shows the latest result with the reason the notification was not shown.
+- **Permission failures:** if iOS refuses a notification (permission off, not yet asked, or an error), DashProfit falls back to text. *Analyze Offer Screenshot* shows the result and the reason as an alert instead, and the Dashboard shows the latest result with the same reason.
 
 ### Enabling Time Sensitive
 
