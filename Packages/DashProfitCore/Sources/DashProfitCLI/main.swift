@@ -36,6 +36,7 @@ func describe(_ analysis: OfferAnalysis) -> String {
 
 switch arguments.first ?? "samples" {
 case "samples":
+    var mismatches = 0
     for sample in SampleOffers.all {
         let analysis = OfferEvaluator.evaluate(sample.offer, settings: settings)
         let expected = sample.expectedVerdict?.label ?? "VERIFY"
@@ -43,6 +44,11 @@ case "samples":
         print("== \(sample.title) [\(sample.id)] expected \(expected), got \(actual)\(expected == actual ? "" : "  <-- MISMATCH")")
         print(describe(analysis))
         print("")
+        if expected != actual { mismatches += 1 }
+    }
+    if mismatches > 0 {
+        print("\(mismatches) sample(s) did not produce the expected verdict.")
+        exit(1)
     }
 case "markdown":
     print("| Sample | Payout | Miles | Shown time | Recommendation | Score | Main reason |")
