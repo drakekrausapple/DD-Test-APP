@@ -244,6 +244,13 @@ public struct AutoTripDetector: Codable, Equatable, Sendable {
         previous = nil
     }
 
+    /// For an automatic trip resumed after the app was stopped: treat the car as driving
+    /// from `at`, so the trip still ends after the stop delay if it stays parked.
+    public mutating func resumeDriving(at date: Date) {
+        state = .driving(lastMovingAt: date)
+        previous = nil
+    }
+
     enum CodingKeys: String, CodingKey { case state, previous }
 }
 

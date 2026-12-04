@@ -86,6 +86,17 @@ final class DeliveryRecord {
     var actualMinutesHundredths: Int
     var actualMilesHundredths: Int?
     var note: String
+    // Added with earnings tracking. All optional so existing stores migrate automatically.
+    /// `PlatformRef.key`; nil = DoorDash (everything logged before platforms existed).
+    var platformKey: String?
+    /// Part of the pay that was tips.
+    var tipCents: Int?
+    /// Number of deliveries this entry covers; nil = 1.
+    var deliveryCountRaw: Int?
+    /// Where the driver was when logging it (for historical hotspots).
+    var latitude: Double?
+    var longitude: Double?
+    var timeZoneID: String?
 
     init(id: UUID = UUID(), date: Date, offerID: UUID?, merchantNames: [String], actualPay: Decimal, actualMinutes: Decimal, actualMiles: Decimal?, note: String = "") {
         self.id = id
@@ -96,6 +107,32 @@ final class DeliveryRecord {
         actualMinutesHundredths = DecimalMath.hundredths(actualMinutes)
         actualMilesHundredths = actualMiles.map(DecimalMath.hundredths)
         self.note = note
+        timeZoneID = TimeZone.current.identifier
+    }
+
+    var platform: PlatformRef {
+        get { PlatformRef(key: platformKey) }
+        set { platformKey = newValue.key }
+    }
+
+    var tips: Decimal? { tipCents.map(DecimalMath.fromCents) }
+    var deliveryCount: Int { max(1, deliveryCountRaw ?? 1) }
+
+    var location: GeoPoint? {
+        guard let latitude, let longitude else { return nil }
+        let point = GeoPoint(latitude: latitude, longitude: longitude)
+        return point.isValid ? point : nil
+    }
+
+    var timeZone: TimeZone? { timeZoneID.flatMap(TimeZone.init(identifier:)) }
+
+    /// For the profit engine. `waitMinutes` comes from the waits recorded with it.
+    func fact(waitMinutes: Decimal? = nil) -> EarningFact {
+        EarningFact(
+            id: id, date: date, platform: platform, pay: actualPay, tips: tips, deliveryCount: deliveryCount,
+            minutes: actualMinutes > 0 ? actualMinutes : nil, miles: actualMiles, merchants: merchantNames,
+            waitMinutes: waitMinutes, location: location, timeZone: timeZone, offerID: offerID
+        )
     }
 
     var merchantNames: [String] { merchantNamesText.split(separator: "\n").map(String.init) }
@@ -104,7 +141,7 @@ final class DeliveryRecord {
     var actualMiles: Decimal? { actualMilesHundredths.map(DecimalMath.fromHundredths) }
 
     var summary: DeliverySummary {
-        DeliverySummary(date: date, actualPay: actualPay, actualMinutes: actualMinutes, actualMiles: actualMiles)
+        DeliverySummary(date: date, actualPay: actualPay, actualMinutes: actualMinutes, actualMiles: actualMiles, count: deliveryCount)
     }
 
     var outcome: DeliveryOutcome {

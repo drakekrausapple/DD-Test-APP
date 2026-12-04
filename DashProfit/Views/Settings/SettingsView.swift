@@ -37,6 +37,8 @@ struct SettingsView: View {
                     DPHeader("Decision rules")
                 }
 
+                ProfitSettingsSection()
+
                 Section(dp: "Alerts and capture") {
                     NavigationLink { NotificationSettingsView() } label: {
                         SettingsRow(title: "Notifications", detail: model.preferences.enabled ? "On" : "Off", symbol: "bell.badge")
@@ -66,7 +68,7 @@ struct SettingsView: View {
                         SettingsRow(title: "About and Limitations", detail: "What DashProfit can and cannot do", symbol: "info.circle")
                     }
                     NavigationLink { DataSettingsView() } label: {
-                        SettingsRow(title: "Data", detail: "History retention, delete, reset", symbol: "externaldrive")
+                        SettingsRow(title: "Data", detail: "Delete and reset", symbol: "externaldrive")
                     }
                 }
             }
@@ -335,6 +337,8 @@ struct DataSettingsView: View {
     @Environment(AppModel.self) private var model
     @State private var confirmHistory = false
     @State private var confirmReset = false
+    @State private var confirmTrips = false
+    @State private var confirmExpenses = false
 
     var body: some View {
         DPForm {
@@ -350,9 +354,15 @@ struct DataSettingsView: View {
                 Text("Removes analyzed offers and kept screenshots. Logged deliveries and restaurant history stay.")
             }
             Section {
+                Button("Delete All Trips", role: .destructive) { confirmTrips = true }
+                Button("Delete All Expenses", role: .destructive) { confirmExpenses = true }
+            } footer: {
+                Text("Trips include their routes. Earnings and offers stay.")
+            }
+            Section {
                 Button("Reset Everything", role: .destructive) { confirmReset = true }
             } footer: {
-                Text("Deletes all history, deliveries and restaurant data and restores default settings.")
+                Text("Deletes all offers, earnings, trips, expenses and restaurant data and restores default settings.")
             }
         }
         .navigationTitle("Data")
@@ -361,6 +371,12 @@ struct DataSettingsView: View {
         }
         .confirmationDialog("Reset DashProfit completely?", isPresented: $confirmReset, titleVisibility: .visible) {
             Button("Reset Everything", role: .destructive) { model.resetEverything() }
+        }
+        .confirmationDialog("Delete all trips and routes?", isPresented: $confirmTrips, titleVisibility: .visible) {
+            Button("Delete Trips", role: .destructive) { model.deleteTrips() }
+        }
+        .confirmationDialog("Delete all expenses?", isPresented: $confirmExpenses, titleVisibility: .visible) {
+            Button("Delete Expenses", role: .destructive) { model.deleteExpenses() }
         }
     }
 }

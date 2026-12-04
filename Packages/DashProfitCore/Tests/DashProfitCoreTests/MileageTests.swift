@@ -110,6 +110,28 @@ final class MileageTests: XCTestCase {
         XCTAssertFalse(detector.isDriving)
     }
 
+    func testResumedAutomaticTripStillEndsWhenParked() {
+        var detector = AutoTripDetector()
+        let config = AutoTripDetector.Config(stopAfterSeconds: 300)
+        detector.resumeDriving(at: base)
+        XCTAssertTrue(detector.isDriving)
+        // Parked readings after the resume do not restart anything and the trip ends by time.
+        XCTAssertNil(detector.process(sample(1, latStep: 0, speed: 0), config: config))
+        XCTAssertEqual(detector.tick(now: base.addingTimeInterval(301), config: config), .ended(at: base))
+    }
+
+    func testTrackerStateRoundTripsThroughJSON() throws {
+        var trip = TripDistanceAccumulator()
+        for i in 0..<5 { trip.add(sample(i)) }
+        let data = try JSONEncoder().encode(trip)
+        var restored = try JSONDecoder().decode(TripDistanceAccumulator.self, from: data)
+        XCTAssertEqual(restored, trip)
+        // Continues from the saved anchor: the next reading adds its distance.
+        let before = restored.meters
+        restored.add(sample(5))
+        XCTAssertEqual(restored.meters - before, sample(4).meters(to: sample(5)), accuracy: 0.001)
+    }
+
     func testAutoDetectorDerivesSpeedWhenUnknown() {
         var detector = AutoTripDetector()
         let config = AutoTripDetector.Config(startSpeed: 4.5, startConfirmSeconds: 20)

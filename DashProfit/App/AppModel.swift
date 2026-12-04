@@ -5,7 +5,22 @@ import SwiftData
 import SwiftUI
 
 enum AppTab: Hashable {
-    case dashboard, history, statistics, settings
+    case dashboard, activity, mileage, insights, settings
+}
+
+/// The three lists on the Activity tab.
+enum ActivitySegment: String, CaseIterable, Identifiable {
+    case offers, earnings, expenses
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .offers: return "Offers"
+        case .earnings: return "Earnings"
+        case .expenses: return "Expenses"
+        }
+    }
 }
 
 struct Banner: Identifiable, Equatable {
@@ -32,10 +47,15 @@ final class AppModel {
     @ObservationIgnored let store: SharedStore
     @ObservationIgnored let repository: OfferRepository
     @ObservationIgnored let notifications = NotificationService.shared
+    @ObservationIgnored let profitStore: ProfitStore
+    @ObservationIgnored let profit: ProfitRepository
+    @ObservationIgnored let tracker: MileageTracker
 
     var settings: DecisionSettings
     var preferences: NotificationPreferences
     var options: AppOptions
+    /// Vehicle, tax, goals, tracking and platforms (app only).
+    var profitSettings: ProfitSettings
 
     private(set) var knowledge: RestaurantKnowledge = .empty
     private(set) var latest: OfferAnalysis?
@@ -48,16 +68,21 @@ final class AppModel {
     var banner: Banner?
     var selectedTab: AppTab = .dashboard
     var historyPath: [UUID] = []
+    var activitySegment: ActivitySegment = .offers
     /// Result sheet for analyses started inside the app.
     var presentedResult: OfferAnalysis?
     var verification: VerificationRequest?
 
-    init(store: SharedStore = .shared, container: ModelContainer = Persistence.container) {
+    init(store: SharedStore = .shared, profitStore: ProfitStore = .shared, container: ModelContainer = Persistence.container, tracker: MileageTracker? = nil) {
         self.store = store
+        self.profitStore = profitStore
         repository = OfferRepository(context: container.mainContext)
+        profit = ProfitRepository(context: container.mainContext)
+        self.tracker = tracker ?? MileageTracker.shared
         settings = store.loadSettings()
         preferences = store.loadPreferences()
         options = store.loadOptions()
+        profitSettings = profitStore.loadSettings()
         latest = store.loadLatest()
         liveScanStatus = store.loadLiveScanStatus()
         rebuildKnowledge()
@@ -72,6 +97,11 @@ final class AppModel {
 
     func preferencesDidChange() { store.savePreferences(preferences) }
     func optionsDidChange() { store.saveOptions(options) }
+
+    func profitSettingsDidChange() {
+        profitStore.saveSettings(profitSettings)
+        tracker.apply(tracking: profitSettings.tracking)
+    }
 
     func rebuildKnowledge() {
         knowledge = repository.buildKnowledge(settings: settings)
@@ -264,10 +294,15 @@ final class AppModel {
         offerID: UUID?, date: Date, merchantNames: [String], actualPay: Decimal, actualMinutes: Decimal,
         actualMiles: Decimal?, waits: [(name: String, minutes: Decimal)], note: String
     ) {
-        repository.logDelivery(
+        let delivery = repository.logDelivery(
             offerID: offerID, date: date, merchantNames: merchantNames, actualPay: actualPay,
             actualMinutes: actualMinutes, actualMiles: actualMiles, waits: waits, note: note
         )
+        if let point = tracker.deliveryLocation() {
+            delivery.latitude = point.latitude
+            delivery.longitude = point.longitude
+            repository.save()
+        }
         rebuildKnowledge()
         banner = Banner(style: .success, message: "Delivery logged. Restaurant history updated.")
     }
@@ -305,7 +340,8 @@ final class AppModel {
         if analysis.needsVerification {
             verification = VerificationRequest(id: id, analysis: analysis, recognizedText: record.recognizedText)
         } else {
-            selectedTab = .history
+            selectedTab = .activity
+            activitySegment = .offers
             historyPath = [id]
         }
     }
@@ -320,12 +356,49 @@ final class AppModel {
     }
 
     func resetEverything() {
+        tracker.stopAll()
         repository.deleteAllData()
+        profit.deleteAll()
         store.resetAll()
+        profitStore.resetAll()
         settings = DecisionSettings()
         preferences = NotificationPreferences()
         options = AppOptions()
+        profitSettings = ProfitSettings()
         latest = nil
         rebuildKnowledge()
+    }
+
+    // MARK: - Earnings, expenses and trips
+
+    /// Logs earnings typed by the driver (any platform).
+    @discardableResult
+    func logEarning(_ input: ProfitRepository.EarningInput) -> Bool {
+        var input = input
+        if input.location == nil { input.location = tracker.deliveryLocation() }
+        do {
+            try profit.logEarning(input)
+            if !input.merchants.isEmpty { rebuildKnowledge() }
+            banner = Banner(style: .success, message: "Earnings saved.")
+            return true
+        } catch {
+            banner = Banner(style: .error, message: error.localizedDescription)
+            return false
+        }
+    }
+
+    func deleteTrips() {
+        if tracker.isRecording { tracker.stopTrip() }
+        tracker.recoveryPrompt = nil
+        profit.deleteAllTrips()
+    }
+
+    func deleteExpenses() {
+        profit.deleteAllExpenses()
+    }
+
+    /// Copies the vehicle's per-mile estimate into the offer analysis settings.
+    func useVehicleCostForOffers() {
+        settings.vehicleCostPerMile = DecimalMath.round(profitSettings.vehicle.operatingCostPerMile, scale: 2)
     }
 }

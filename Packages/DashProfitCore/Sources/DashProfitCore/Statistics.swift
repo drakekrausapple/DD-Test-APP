@@ -30,12 +30,15 @@ public struct DeliverySummary: Equatable, Sendable {
     public var actualPay: Decimal
     public var actualMinutes: Decimal
     public var actualMiles: Decimal?
+    /// Deliveries covered by this entry (an earnings summary can cover several).
+    public var count: Int
 
-    public init(date: Date, actualPay: Decimal, actualMinutes: Decimal, actualMiles: Decimal?) {
+    public init(date: Date, actualPay: Decimal, actualMinutes: Decimal, actualMiles: Decimal?, count: Int = 1) {
         self.date = date
         self.actualPay = actualPay
         self.actualMinutes = actualMinutes
         self.actualMiles = actualMiles
+        self.count = max(1, count)
     }
 }
 
@@ -124,15 +127,18 @@ public enum StatisticsCalculator {
         report.offers = o
 
         var e = StatisticsReport.EarningsStats()
-        e.completedDeliveries = deliverySet.count
+        e.completedDeliveries = deliverySet.reduce(0) { $0 + $1.count }
         e.totalPay = deliverySet.reduce(0) { $0 + $1.actualPay }
         e.totalMinutes = deliverySet.reduce(0) { $0 + max(0, $1.actualMinutes) }
+        // Hourly only uses entries that have a time, so entries without one don't inflate it.
+        let payWithMinutes = deliverySet.filter { $0.actualMinutes > 0 }.reduce(Decimal(0)) { $0 + $1.actualPay }
         e.recordedMiles = deliverySet.reduce(0) { $0 + max(0, $1.actualMiles ?? 0) }
         e.estimatedVehicleExpenses = DecimalMath.round(e.recordedMiles * max(0, vehicleCostPerMile), scale: 2)
         e.estimatedNet = e.totalPay - e.estimatedVehicleExpenses
         if e.totalMinutes > 0 {
-            e.hourly = DecimalMath.round(e.totalPay * 60 / e.totalMinutes, scale: 2)
-            e.estimatedNetHourly = DecimalMath.round(e.estimatedNet * 60 / e.totalMinutes, scale: 2)
+            let netWithMinutes = payWithMinutes * e.estimatedNet / max(e.totalPay, dec("0.01"))
+            e.hourly = DecimalMath.round(payWithMinutes * 60 / e.totalMinutes, scale: 2)
+            e.estimatedNetHourly = DecimalMath.round((e.totalPay > 0 ? netWithMinutes : e.estimatedNet) * 60 / e.totalMinutes, scale: 2)
         }
         if e.recordedMiles > 0 { e.payPerMile = DecimalMath.round(e.totalPay / e.recordedMiles, scale: 2) }
         report.earnings = e

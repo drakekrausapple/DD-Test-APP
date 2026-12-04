@@ -188,6 +188,20 @@ final class ProfitTests: XCTestCase {
     }
 }
 
+final class LegacyStatisticsTests: XCTestCase {
+    func testMultiDeliveryEntriesAndEntriesWithoutTime() {
+        let deliveries = [
+            DeliverySummary(date: TestSupport.now, actualPay: 20, actualMinutes: 60, actualMiles: nil),
+            DeliverySummary(date: TestSupport.now, actualPay: 100, actualMinutes: 0, actualMiles: nil, count: 8),
+        ]
+        let report = StatisticsCalculator.report(offers: [], deliveries: deliveries, vehicleCostPerMile: 0)
+        XCTAssertEqual(report.earnings.completedDeliveries, 9)
+        XCTAssertEqual(report.earnings.totalPay, 120)
+        XCTAssertEqual(report.earnings.hourly, 20, "The entry without a time is left out of hourly")
+        XCTAssertEqual(report.earnings.estimatedNetHourly, 20)
+    }
+}
+
 final class ReportTests: XCTestCase {
     private let cal = TestSupport.utcCalendar
 

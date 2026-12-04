@@ -1,3 +1,4 @@
+import Combine
 import DashProfitCore
 import PhotosUI
 import SwiftData
@@ -6,17 +7,11 @@ import UniformTypeIdentifiers
 
 struct DashboardView: View {
     @Environment(AppModel.self) private var model
-    @Query private var todayOffers: [OfferRecord]
-    @Query private var todayDeliveries: [DeliveryRecord]
 
     @State private var photoItem: PhotosPickerItem?
     @State private var showManualEntry = false
-
-    init() {
-        let start = Calendar.current.startOfDay(for: Date())
-        _todayOffers = Query(filter: #Predicate<OfferRecord> { $0.date >= start }, sort: \.date, order: .reverse)
-        _todayDeliveries = Query(filter: #Predicate<DeliveryRecord> { $0.date >= start }, sort: \.date, order: .reverse)
-    }
+    /// Rebuilds the profit queries when the day changes.
+    @State private var day = Calendar.current.startOfDay(for: Date())
 
     /// The setup card stays until notifications are allowed and the shortcut guide was opened.
     private var showsSetup: Bool {
@@ -37,9 +32,14 @@ struct DashboardView: View {
                     if showsSetup {
                         SetupChecklist()
                     }
-                    todaySection
+                    TrackingCard()
+                    ProfitDashboardSections()
+                        .id(day)
                 }
                 .padding()
+            }
+            .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged).receive(on: RunLoop.main)) { _ in
+                day = Calendar.current.startOfDay(for: Date())
             }
             .dpScreenBackground()
             .navigationTitle("DashProfit")
@@ -172,23 +172,6 @@ struct DashboardView: View {
         }
     }
 
-    // MARK: Today
-
-    private var todaySection: some View {
-        let accepts = todayOffers.filter { $0.verdict == .accept }.count
-        let considers = todayOffers.filter { $0.verdict == .consider }.count
-        let declines = todayOffers.filter { $0.verdict == .decline }.count
-        let earned = todayDeliveries.reduce(Decimal(0)) { $0 + $1.actualPay }
-        return DetailSection(title: "Today") {
-            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 8) {
-                MetricTile(title: "Offers analyzed", value: "\(todayOffers.count)", caption: "\(accepts) accept · \(considers) consider · \(declines) decline")
-                MetricTile(title: "Logged earnings", value: Fmt.money(earned), caption: "\(todayDeliveries.count) deliveries you logged")
-            }
-            Text("Analyzed offers are not income. Earnings only count deliveries you log with actual pay.")
-                .font(.caption)
-                .foregroundStyle(.secondary)
-        }
-    }
 }
 
 struct CaptureTile: View {

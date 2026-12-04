@@ -201,7 +201,8 @@ final class OfferRepository {
         }
         return RestaurantStatsCalculator.insights(
             waits: waitRecords.map(\.sample),
-            outcomes: deliveryRecords.map(\.outcome),
+            // Offer analysis is for DoorDash: pay from other platforms must not change it.
+            outcomes: deliveryRecords.filter { $0.platform == .doordash }.map(\.outcome),
             ratings: ratings,
             displayNames: names,
             settings: settings,

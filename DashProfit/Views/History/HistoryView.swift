@@ -32,7 +32,9 @@ enum HistoryFilter: String, CaseIterable, Identifiable {
     }
 }
 
-struct HistoryView: View {
+/// Analyzed offers, shown on the Activity tab (which owns the navigation stack, so
+/// notification taps can open an offer directly).
+struct OfferHistoryList: View {
     @Environment(AppModel.self) private var model
     @Query(sort: \OfferRecord.date, order: .reverse) private var records: [OfferRecord]
     @State private var filter: HistoryFilter = .all
@@ -52,64 +54,57 @@ struct HistoryView: View {
     }
 
     var body: some View {
-        @Bindable var model = model
-        NavigationStack(path: $model.historyPath) {
-            DPList {
-                ForEach(groups, id: \.day) { group in
-                    Section(dp: group.day.formatted(date: .complete, time: .omitted)) {
-                        ForEach(group.records) { record in
-                            NavigationLink(value: record.id) {
-                                HistoryRow(record: record, settings: model.settings)
+        DPList {
+            ForEach(groups, id: \.day) { group in
+                Section(dp: group.day.formatted(date: .complete, time: .omitted)) {
+                    ForEach(group.records) { record in
+                        NavigationLink(value: record.id) {
+                            HistoryRow(record: record, settings: model.settings)
+                        }
+                        .swipeActions(edge: .trailing) {
+                            Button(role: .destructive) {
+                                model.repository.delete(record)
+                            } label: {
+                                Label("Delete", systemImage: "trash")
                             }
-                            .swipeActions(edge: .trailing) {
-                                Button(role: .destructive) {
-                                    model.repository.delete(record)
-                                } label: {
-                                    Label("Delete", systemImage: "trash")
-                                }
+                        }
+                        .swipeActions(edge: .leading) {
+                            Button {
+                                model.setDecision(.accepted, for: record.id)
+                            } label: {
+                                Label("I Accepted", systemImage: "checkmark")
                             }
-                            .swipeActions(edge: .leading) {
-                                Button {
-                                    model.setDecision(.accepted, for: record.id)
-                                } label: {
-                                    Label("I Accepted", systemImage: "checkmark")
-                                }
-                                .tint(Theme.accept)
-                                Button {
-                                    model.setDecision(.declined, for: record.id)
-                                } label: {
-                                    Label("I Declined", systemImage: "xmark")
-                                }
-                                .tint(Theme.decline)
+                            .tint(Theme.accept)
+                            Button {
+                                model.setDecision(.declined, for: record.id)
+                            } label: {
+                                Label("I Declined", systemImage: "xmark")
                             }
+                            .tint(Theme.decline)
                         }
                     }
                 }
             }
-            .overlay {
-                if filtered.isEmpty {
-                    ContentUnavailableView(
-                        records.isEmpty ? "No Offers Yet" : "No Matches",
-                        systemImage: "tray",
-                        description: Text(records.isEmpty ? "Offers you analyze appear here." : "Try another filter or search.")
-                    )
-                }
+        }
+        .overlay {
+            if filtered.isEmpty {
+                ContentUnavailableView(
+                    records.isEmpty ? "No Offers Yet" : "No Matches",
+                    systemImage: "tray",
+                    description: Text(records.isEmpty ? "Offers you analyze appear here." : "Try another filter or search.")
+                )
             }
-            .searchable(text: $search, prompt: "Restaurant")
-            .navigationTitle("Offer History")
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Menu {
-                        Picker("Filter", selection: $filter) {
-                            ForEach(HistoryFilter.allCases) { Text($0.title).tag($0) }
-                        }
-                    } label: {
-                        Label("Filter", systemImage: filter == .all ? "line.3.horizontal.decrease.circle" : "line.3.horizontal.decrease.circle.fill")
+        }
+        .searchable(text: $search, prompt: "Restaurant")
+        .toolbar {
+            ToolbarItem(placement: .topBarLeading) {
+                Menu {
+                    Picker("Filter", selection: $filter) {
+                        ForEach(HistoryFilter.allCases) { Text($0.title).tag($0) }
                     }
+                } label: {
+                    Label("Filter", systemImage: filter == .all ? "line.3.horizontal.decrease.circle" : "line.3.horizontal.decrease.circle.fill")
                 }
-            }
-            .navigationDestination(for: UUID.self) { id in
-                OfferDetailView(recordID: id)
             }
         }
     }

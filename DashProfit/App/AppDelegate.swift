@@ -8,7 +8,13 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         UNUserNotificationCenter.current().delegate = self
         NotificationService.shared.registerCategories()
         Theme.applyGlobalAppearance()
+        // Also runs when iOS relaunches DashProfit in the background for a location event.
+        MileageTracker.shared.restoreOnLaunch()
         return true
+    }
+
+    func applicationWillTerminate(_ application: UIApplication) {
+        MileageTracker.shared.prepareForTermination()
     }
 
     /// Show DashProfit notifications even while the app is open.

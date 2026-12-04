@@ -10,12 +10,15 @@ struct RootView: View {
             DashboardView()
                 .tabItem { Label("Dashboard", systemImage: "gauge.with.dots.needle.67percent") }
                 .tag(AppTab.dashboard)
-            HistoryView()
-                .tabItem { Label("History", systemImage: "list.bullet.rectangle") }
-                .tag(AppTab.history)
+            ActivityView()
+                .tabItem { Label("Activity", systemImage: "list.bullet.rectangle") }
+                .tag(AppTab.activity)
+            MileageView()
+                .tabItem { Label("Mileage", systemImage: "car") }
+                .tag(AppTab.mileage)
             StatisticsView()
-                .tabItem { Label("Statistics", systemImage: "chart.bar.xaxis") }
-                .tag(AppTab.statistics)
+                .tabItem { Label("Insights", systemImage: "chart.bar.xaxis") }
+                .tag(AppTab.insights)
             SettingsView()
                 .tabItem { Label("Settings", systemImage: "gearshape") }
                 .tag(AppTab.settings)
@@ -42,6 +45,7 @@ struct RootView: View {
         .onChange(of: model.settings) { _, _ in model.settingsDidChange() }
         .onChange(of: model.preferences) { _, _ in model.preferencesDidChange() }
         .onChange(of: model.options) { _, _ in model.optionsDidChange() }
+        .onChange(of: model.profitSettings) { _, _ in model.profitSettingsDidChange() }
     }
 }
 

@@ -441,7 +441,8 @@
 				INFOPLIST_KEY_CFBundleDisplayName = DashProfit;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
-				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "DashProfit uses your location only when you tap Use My Current Location to place a delivery area or hotspot. It is never tracked in the background.";
+				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "Always access lets DashProfit detect work drives automatically and keep recording a trip if iOS closes the app. Locations stay on this iPhone.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "DashProfit uses your location to record the business miles of trips you start, and when you tap Use My Current Location. Locations stay on this iPhone.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -476,7 +477,8 @@
 				INFOPLIST_KEY_CFBundleDisplayName = DashProfit;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
-				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "DashProfit uses your location only when you tap Use My Current Location to place a delivery area or hotspot. It is never tracked in the background.";
+				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "Always access lets DashProfit detect work drives automatically and keep recording a trip if iOS closes the app. Locations stay on this iPhone.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "DashProfit uses your location to record the business miles of trips you start, and when you tap Use My Current Location. Locations stay on this iPhone.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;

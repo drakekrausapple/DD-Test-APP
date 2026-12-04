@@ -80,7 +80,7 @@ struct StatisticsView: View {
                     }
                 }
             }
-            .navigationTitle("Statistics")
+            .navigationTitle("Insights")
             .sheet(isPresented: $showLogDelivery) {
                 LogDeliveryView()
             }
