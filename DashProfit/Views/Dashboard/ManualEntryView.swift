@@ -11,7 +11,7 @@ struct ManualEntryView: View {
 
     var body: some View {
         NavigationStack {
-            Form {
+            DPForm {
                 OfferFormSections(draft: $draft, areas: model.settings.returnTrip.areas)
                 Section {
                     Button {
@@ -22,6 +22,7 @@ struct ManualEntryView: View {
                             .font(.headline)
                     }
                     .disabled(draft.validationMessage != nil)
+                    .dpPrimaryRow(enabled: draft.validationMessage == nil)
                 } footer: {
                     if let message = draft.validationMessage {
                         Text(message)
@@ -42,7 +43,7 @@ struct ManualEntryView: View {
                     DecisionButtons(analysisID: analysis.id)
                         .padding([.horizontal, .bottom])
                 }
-                .background(Color(uiColor: .systemGroupedBackground))
+                .dpScreenBackground()
                 .navigationTitle("Result")
                 .toolbar {
                     ToolbarItem(placement: .confirmationAction) {

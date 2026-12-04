@@ -18,24 +18,38 @@ struct DashboardView: View {
         _todayDeliveries = Query(filter: #Predicate<DeliveryRecord> { $0.date >= start }, sort: \.date, order: .reverse)
     }
 
+    /// The setup card stays until notifications are allowed and the shortcut guide was opened.
+    private var showsSetup: Bool {
+        let notificationsReady: Bool
+        switch model.notificationAuthorization {
+        case .authorized, .provisional, .ephemeral: notificationsReady = true
+        case .notDetermined, .denied: notificationsReady = false
+        }
+        return !(notificationsReady && model.options.hasSeenShortcutGuide)
+    }
+
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 16) {
                     latestSection
                     captureSection
-                    SetupChecklist()
+                    if showsSetup {
+                        SetupChecklist()
+                    }
                     todaySection
                 }
                 .padding()
             }
-            .background(Color(uiColor: .systemGroupedBackground))
+            .dpScreenBackground()
             .navigationTitle("DashProfit")
             .overlay {
                 if model.isAnalyzing {
                     ProgressView("Reading offer…")
+                        .tint(Theme.purple)
                         .padding(24)
-                        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
+                        .background(Theme.surface, in: RoundedRectangle(cornerRadius: Theme.cornerRadius, style: .continuous))
+                        .overlay(RoundedRectangle(cornerRadius: Theme.cornerRadius, style: .continuous).strokeBorder(Theme.outline, lineWidth: 1))
                 }
             }
             .sheet(isPresented: $showManualEntry) {
@@ -66,7 +80,10 @@ struct DashboardView: View {
         if let latest = model.latest {
             VStack(alignment: .leading, spacing: 8) {
                 HStack {
-                    Text("Latest Offer").font(.headline)
+                    Text("Latest Offer")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(Theme.purple)
+                        .accessibilityAddTraits(.isHeader)
                     Spacer()
                     Text(latest.evaluatedAt.shortDateTime).font(.caption).foregroundStyle(.secondary)
                 }
@@ -146,6 +163,8 @@ struct DashboardView: View {
                 }
             }
             .labelStyle(.titleAndIcon)
+            .buttonBorderShape(.capsule)
+            .tint(Theme.purpleFill)
             .frame(maxWidth: .infinity)
             Text("Screenshots are read on this iPhone and are not kept unless you turn that on in Settings.")
                 .font(.caption)
@@ -180,15 +199,14 @@ struct CaptureTile: View {
         VStack(spacing: 6) {
             Image(systemName: symbol)
                 .font(.title2)
-                .foregroundStyle(Theme.accept)
+                .foregroundStyle(Theme.purple)
             Text(title)
                 .font(.subheadline.weight(.medium))
                 .multilineTextAlignment(.center)
                 .foregroundStyle(.primary)
         }
         .frame(maxWidth: .infinity, minHeight: 72)
-        .padding(8)
-        .background(Color(uiColor: .tertiarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
+        .dpTile(padding: 8)
         .contentShape(Rectangle())
     }
 }
@@ -262,7 +280,7 @@ struct ChecklistRow: View {
         HStack(alignment: .top, spacing: 12) {
             Image(systemName: symbol)
                 .frame(width: 26)
-                .foregroundStyle(Theme.accept)
+                .foregroundStyle(Theme.purple)
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).font(.subheadline.weight(.semibold))
                 Text(detail).font(.caption).foregroundStyle(.secondary)
@@ -285,7 +303,7 @@ struct ChecklistRow: View {
 
     private var stateColor: Color {
         switch state {
-        case .done: return Theme.accept
+        case .done: return Theme.purple
         case .todo: return .secondary
         case .optional: return .secondary
         case .problem: return Theme.consider

@@ -27,7 +27,7 @@ struct VerificationView: View {
 
     var body: some View {
         NavigationStack {
-            Form {
+            DPForm {
                 Section {
                     if case .needsVerification(_, let message) = request.analysis.outcome {
                         Label(message, systemImage: "questionmark.circle.fill")
@@ -58,6 +58,7 @@ struct VerificationView: View {
                             .font(.headline)
                     }
                     .disabled(draft.validationMessage != nil)
+                    .dpPrimaryRow(enabled: draft.validationMessage == nil)
                 } footer: {
                     if let message = draft.validationMessage { Text(message) }
                 }
@@ -76,7 +77,7 @@ struct VerificationView: View {
                     DecisionButtons(analysisID: analysis.id)
                         .padding([.horizontal, .bottom])
                 }
-                .background(Color(uiColor: .systemGroupedBackground))
+                .dpScreenBackground()
                 .navigationTitle("Result")
                 .toolbar {
                     ToolbarItem(placement: .confirmationAction) {

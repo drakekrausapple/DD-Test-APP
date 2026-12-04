@@ -85,12 +85,12 @@ struct OfferFormSections: View {
             OptionalDecimalField(title: "Total miles", value: $draft.miles, suffix: "mi", placeholder: "0.0", fractionDigits: 1, highlight: lowConfidence.contains(.miles))
             OptionalDecimalField(title: "Offer's minutes", value: $draft.minutes, suffix: "min", placeholder: "optional", fractionDigits: 0, highlight: lowConfidence.contains(.time))
         } header: {
-            Text("Offer")
+            DPHeader("Offer")
         } footer: {
             Text("Use the guaranteed amount shown on the offer. DashProfit never assumes extra tips.")
         }
 
-        Section("Pickup and drop-off") {
+        Section(dp: "Pickup and drop-off") {
             TextField("Restaurant(s), separated by commas", text: $draft.merchantsText)
                 .textInputAutocapitalization(.words)
             Stepper("Pickups: \(draft.pickups)", value: $draft.pickups, in: 1...6)
@@ -98,7 +98,7 @@ struct OfferFormSections: View {
             Toggle("Add-on to current order", isOn: $draft.isAddOn)
         }
 
-        Section("Shopping") {
+        Section(dp: "Shopping") {
             Toggle("Shopping order", isOn: $draft.isShopping)
             if draft.isShopping {
                 TextField("Number of items (optional)", text: $draft.itemsText)
@@ -118,7 +118,7 @@ struct OfferFormSections: View {
                 }
             }
         } header: {
-            Text("Destination")
+            DPHeader("Destination")
         } footer: {
             Text("Used to estimate the drive back to a busy area after the drop-off.")
         }

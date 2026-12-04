@@ -40,20 +40,20 @@ struct LogDeliveryView: View {
 
     var body: some View {
         NavigationStack {
-            Form {
+            DPForm {
                 Section {
                     OptionalDecimalField(title: "Actual pay", value: $pay, prefix: "$", placeholder: "0.00")
                     OptionalDecimalField(title: "Total time", value: $minutes, suffix: "min", placeholder: "0", fractionDigits: 0)
                     OptionalDecimalField(title: "Miles driven", value: $miles, suffix: "mi", placeholder: "optional", fractionDigits: 1)
                     DatePicker("Completed", selection: $date)
                 } header: {
-                    Text("Actual results")
+                    DPHeader("Actual results")
                 } footer: {
                     Text("Pay is everything DoorDash paid for this delivery, including tips. Time is from accepting to the final drop-off.")
                 }
 
                 if merchants.isEmpty {
-                    Section("Restaurant(s)") {
+                    Section(dp: "Restaurant(s)") {
                         TextField("Names, separated by commas", text: $merchantsText)
                             .textInputAutocapitalization(.words)
                     }
@@ -71,13 +71,13 @@ struct LogDeliveryView: View {
                             )
                         }
                     } header: {
-                        Text("Wait at the restaurant")
+                        DPHeader("Wait at the restaurant")
                     } footer: {
                         Text("From arriving to having the order. Optional, but it is how DashProfit learns which restaurants are slow.")
                     }
                 }
 
-                Section("Note") {
+                Section(dp: "Note") {
                     TextField("Optional", text: $note, axis: .vertical)
                 }
             }

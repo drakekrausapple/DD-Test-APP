@@ -7,13 +7,13 @@ struct ShortcutGuideView: View {
     @Environment(\.openURL) private var openURL
 
     var body: some View {
-        List {
+        DPList {
             Section {
                 Text("iOS does not let any app read another app's screen in the background. The supported way to check an offer without leaving the Dasher app is a Shortcut that takes a screenshot and hands it to DashProfit, triggered by Back Tap or the Action Button. Everything runs on this iPhone.")
                     .font(.subheadline)
             }
 
-            Section("1. Create the shortcut") {
+            Section(dp: "1. Create the shortcut") {
                 GuideStep(number: 1, text: "Open the Shortcuts app and tap + to create a new shortcut.")
                 GuideStep(number: 2, text: "Add the action “Take Screenshot”.")
                 GuideStep(number: 3, text: "Add the action “Analyze Offer Screenshot” from DashProfit. Its Screenshot field should show the “Screenshot” from step 2.")
@@ -24,7 +24,7 @@ struct ShortcutGuideView: View {
                 }
             }
 
-            Section("2. Trigger it without looking") {
+            Section(dp: "2. Trigger it without looking") {
                 GuideStep(number: 1, text: "Back Tap (iPhone 8 and later): Settings › Accessibility › Touch › Back Tap › Double Tap › Scan Offer.")
                 GuideStep(number: 2, text: "Action Button (iPhone 15 Pro and later): Settings › Action Button › Shortcut › Scan Offer.")
                 GuideStep(number: 3, text: "Siri: say “Hey Siri, Scan Offer” while the offer is on screen.")
@@ -36,7 +36,7 @@ struct ShortcutGuideView: View {
                 GuideStep(number: 2, text: "Remove “Take Screenshot” in that copy, and set the Screenshot field of “Analyze Offer Screenshot” to “Shortcut Input”.")
                 GuideStep(number: 3, text: "Now you can share any screenshot (for example from the screenshot preview) to the shortcut.")
             } header: {
-                Text("Optional: share sheet")
+                DPHeader("Optional: share sheet")
             }
 
             Section {
@@ -44,7 +44,7 @@ struct ShortcutGuideView: View {
                 GuideStep(number: 2, text: "If notifications are off, use “Analyze Offer Screenshot and Show Result” instead; Shortcuts then shows the result itself.")
                 GuideStep(number: 3, text: "Hands-free without a screenshot: “Hey Siri, check an offer in DashProfit” asks for the payout and miles.")
             } header: {
-                Text("Results")
+                DPHeader("Results")
             }
 
             Section {
@@ -66,8 +66,9 @@ struct GuideStep: View {
         HStack(alignment: .firstTextBaseline, spacing: 10) {
             Text("\(number)")
                 .font(.caption.weight(.bold))
+                .foregroundStyle(Theme.purple)
                 .frame(width: 22, height: 22)
-                .background(Theme.accept.opacity(0.25), in: Circle())
+                .overlay(Circle().strokeBorder(Theme.outline, lineWidth: 1))
             Text(text).font(.subheadline)
         }
     }
@@ -78,13 +79,13 @@ struct LiveScanView: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        List {
+        DPList {
             Section {
                 Text("Live Scan uses the iOS Screen Broadcast feature to send your screen to DashProfit's extension on this iPhone. It looks for offer screens and sends a notification without any tap. Nothing leaves the phone and no frames are saved.")
                     .font(.subheadline)
             }
 
-            Section("Start") {
+            Section(dp: "Start") {
                 if AppGroup.isAvailable, let bundleID = AppGroup.broadcastExtensionBundleID {
                     HStack(spacing: 16) {
                         BroadcastPickerButton(extensionBundleID: bundleID)
@@ -102,7 +103,7 @@ struct LiveScanView: View {
                 }
             }
 
-            Section("Status") {
+            Section(dp: "Status") {
                 if let status = model.liveScanStatus {
                     ValueRow(title: "State", value: status.isRunning && Date().timeIntervalSince(status.updatedAt) < 30 ? "Running" : "Stopped")
                     ValueRow(title: "Screens checked", value: "\(status.screensRead)", note: "\(status.framesExamined) frames looked at")
@@ -114,7 +115,7 @@ struct LiveScanView: View {
                 }
             }
 
-            Section("Limitations — please read") {
+            Section(dp: "Limitations — please read") {
                 Label("iOS shows a red recording indicator while broadcasting.", systemImage: "record.circle")
                 Label("It uses more battery than the Back Tap shortcut. Keep the phone charging while driving.", systemImage: "battery.50")
                 Label("iOS can stop the broadcast at any time (for example under memory pressure, or when the screen locks).", systemImage: "stop.circle")
@@ -153,7 +154,7 @@ struct SampleOffersView: View {
 
     var body: some View {
         let settings = SampleOffers.settings(base: model.settings)
-        List {
+        DPList {
             Section {
                 Text("These examples are evaluated with your current settings plus three example areas: Midtown (preferred), Elk Grove and Folsom (outlying). Nothing is saved to your history.")
                     .font(.caption)
@@ -169,7 +170,7 @@ struct SampleOffersView: View {
                         }
                         .padding()
                     }
-                    .background(Color(uiColor: .systemGroupedBackground))
+                    .dpScreenBackground()
                     .navigationTitle(sample.title)
                 } label: {
                     HStack {
@@ -191,14 +192,14 @@ struct SampleOffersView: View {
 
 struct AboutView: View {
     var body: some View {
-        List {
-            Section("What DashProfit does") {
+        DPList {
+            Section(dp: "What DashProfit does") {
                 Text("Reads an offer from a screenshot, Live Scan or your own entry, estimates time, return miles and costs, and recommends ACCEPT, CONSIDER or DECLINE. All calculations run on this iPhone and work offline.")
             }
-            Section("What it never does") {
+            Section(dp: "What it never does") {
                 Text("It never accepts or declines offers, never controls or reads the Dasher app directly, never logs in to DoorDash, never contacts DoorDash's servers and never sends your screenshots anywhere.")
             }
-            Section("Limitations") {
+            Section(dp: "Limitations") {
                 Text("• iOS does not allow reading other apps' screens or notifications in the background. A screenshot shortcut, the share sheet, Live Scan (screen broadcast) or manual entry is needed.")
                 Text("• Text recognition can misread small or unusual text. When essential values are uncertain, DashProfit asks you to verify instead of guessing.")
                 Text("• Estimates depend on your settings. Tips beyond the guaranteed payout are never assumed.")

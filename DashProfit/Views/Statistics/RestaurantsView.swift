@@ -15,7 +15,7 @@ struct RestaurantsView: View {
     }
 
     var body: some View {
-        List {
+        DPList {
             Section {
                 Text("DashProfit uses your own recorded waits. Until a restaurant has \(model.settings.restaurantMinimumSamples) visits, it uses the default wait (\(Fmt.minutes(model.settings.defaultRestaurantWaitMinutes))) adjusted by your rating.")
                     .font(.caption)
@@ -91,9 +91,9 @@ struct RestaurantDetailView: View {
     var body: some View {
         let insight = model.knowledge.insights[key]
         let waits = allWaits.filter { $0.merchantKey == key }
-        List {
+        DPList {
             if let insight {
-                Section("Rating") {
+                Section(dp: "Rating") {
                     Picker("Your rating", selection: Binding(
                         get: { insight.rating },
                         set: { model.setRating($0, for: insight.displayName) }
@@ -106,7 +106,7 @@ struct RestaurantDetailView: View {
                             .foregroundStyle(.secondary)
                     }
                 }
-                Section("Waits") {
+                Section(dp: "Waits") {
                     ValueRow(title: "Expected wait used in estimates", value: Fmt.minutes(insight.expectedWait), note: insight.hasInformedWait ? nil : "Default — not enough history yet")
                     if let median = insight.medianWait { ValueRow(title: "Median", value: Fmt.minutes(median)) }
                     if let p75 = insight.p75Wait { ValueRow(title: "75th percentile", value: Fmt.minutes(p75)) }
@@ -114,14 +114,14 @@ struct RestaurantDetailView: View {
                     ValueRow(title: "Recorded waits", value: "\(insight.sampleCount)")
                 }
                 if insight.completedOrders > 0 {
-                    Section("Your deliveries") {
+                    Section(dp: "Your deliveries") {
                         ValueRow(title: "Completed", value: "\(insight.completedOrders)")
                         if let hourly = insight.historicalHourly { ValueRow(title: "Actual $ / hour", value: Fmt.rate(hourly, unit: "hr")) }
                         if let net = insight.averageNetProfit { ValueRow(title: "Average est. net", value: Fmt.money(net)) }
                     }
                 }
             }
-            Section("Wait history") {
+            Section(dp: "Wait history") {
                 if waits.isEmpty {
                     Text("No waits recorded.").foregroundStyle(.secondary)
                 }
@@ -151,7 +151,7 @@ struct AddWaitView: View {
 
     var body: some View {
         NavigationStack {
-            Form {
+            DPForm {
                 Section {
                     TextField("Restaurant name", text: $name)
                         .textInputAutocapitalization(.words)

@@ -17,7 +17,7 @@ struct ReturnTripSettingsView: View {
 
     var body: some View {
         @Bindable var model = model
-        Form {
+        DPForm {
             Section {
                 NavigationLink { AreasEditorView() } label: {
                     SettingsRow(title: "Areas", detail: "\(model.settings.returnTrip.areas.count) defined", symbol: "map")
@@ -43,7 +43,7 @@ struct ReturnTripSettingsView: View {
                     EmptyView()
                 }
             } header: {
-                Text("When the destination is unknown")
+                DPHeader("When the destination is unknown")
             } footer: {
                 Text("Assumed return miles lower the confidence of the result. “Don't guess” leaves the return out of the score and moves its weight to known factors.")
             }
@@ -53,7 +53,7 @@ struct ReturnTripSettingsView: View {
                 DecimalField(title: "Hotspot radius", value: $model.settings.returnTrip.hotspotRadiusMiles, suffix: "mi", fractionDigits: 1, range: 0...20)
                 Toggle("Look up destinations (network)", isOn: $model.settings.returnTrip.useGeocoding)
             } header: {
-                Text("Coordinates")
+                DPHeader("Coordinates")
             } footer: {
                 Text("Used when a destination has a known location: straight-line distance × this factor estimates road miles.")
             }
@@ -67,10 +67,10 @@ struct AreasEditorView: View {
     @State private var editing: DeliveryArea?
 
     var body: some View {
-        List {
+        DPList {
             ForEach(DeliveryArea.Kind.allCases, id: \.self) { kind in
                 let areas = model.settings.returnTrip.areas.filter { $0.kind == kind }
-                Section(kind == .preferred ? "Preferred areas" : "Outlying areas") {
+                Section(dp: kind == .preferred ? "Preferred areas" : "Outlying areas") {
                     if areas.isEmpty {
                         Text(kind == .preferred ? "None yet. Add the busy areas you like to work." : "None yet. Add areas where you usually have to drive back.")
                             .font(.caption)
@@ -137,7 +137,7 @@ struct AreaEditView: View {
 
     var body: some View {
         NavigationStack {
-            Form {
+            DPForm {
                 Section {
                     TextField("Name (e.g. Downtown)", text: $area.name)
                         .textInputAutocapitalization(.words)
@@ -154,7 +154,7 @@ struct AreaEditView: View {
                     TextField("City, neighborhood or ZIP, comma separated", text: $keywordsText)
                         .textInputAutocapitalization(.words)
                 } header: {
-                    Text("Matching words")
+                    DPHeader("Matching words")
                 } footer: {
                     Text("Matched against the destination text on the offer, e.g. “Elk Grove, 95757”.")
                 }
@@ -165,7 +165,7 @@ struct AreaEditView: View {
                         Button("Remove Map Location", role: .destructive) { area.center = nil }
                     }
                 } header: {
-                    Text("Map location (optional)")
+                    DPHeader("Map location (optional)")
                 } footer: {
                     Text("Tap the map to place the center. Used when a destination has coordinates.")
                 }
@@ -195,7 +195,7 @@ struct HotspotsEditorView: View {
     @State private var editing: Hotspot?
 
     var body: some View {
-        List {
+        DPList {
             Section {
                 if model.settings.returnTrip.hotspots.isEmpty {
                     Text("No hotspots yet. Add places where you like to wait for orders.")
@@ -257,7 +257,7 @@ struct HotspotEditView: View {
 
     var body: some View {
         NavigationStack {
-            Form {
+            DPForm {
                 TextField("Name (e.g. Downtown food court)", text: $name)
                     .textInputAutocapitalization(.words)
                 Section {
@@ -304,11 +304,11 @@ struct PinPickerMap: View {
                 Map(position: $position) {
                     if let coordinate {
                         Marker("", coordinate: coordinate)
-                            .tint(Theme.accept)
+                            .tint(Theme.purpleFill)
                         if let radiusMiles, radiusMiles > 0 {
                             MapCircle(center: coordinate, radius: DecimalMath.double(radiusMiles) * 1609.344)
-                                .foregroundStyle(Theme.accept.opacity(0.2))
-                                .stroke(Theme.accept, lineWidth: 1)
+                                .foregroundStyle(Theme.purpleFill.opacity(0.2))
+                                .stroke(Theme.purple, lineWidth: 1)
                         }
                     }
                 }

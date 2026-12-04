@@ -61,7 +61,7 @@ struct OfferDetailView: View {
                 }
                 .padding()
             }
-            .background(Color(uiColor: .systemGroupedBackground))
+            .dpScreenBackground()
             .navigationTitle(record.date.shortDateTime)
             .navigationBarTitleDisplayMode(.inline)
             .sheet(isPresented: $showLogDelivery) {

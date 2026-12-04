@@ -45,7 +45,7 @@ struct StatisticsView: View {
         let periodDeliveries = deliveries.filter { since == nil || $0.date >= since! }
 
         NavigationStack {
-            List {
+            DPList {
                 Section {
                     Picker("Period", selection: $period) {
                         ForEach(StatsPeriod.allCases) { Text($0.title).tag($0) }
@@ -54,7 +54,7 @@ struct StatisticsView: View {
                 }
                 offersSection(report.offers)
                 earningsSection(report.earnings)
-                Section("Logged deliveries") {
+                Section(dp: "Logged deliveries") {
                     if periodDeliveries.isEmpty {
                         Text("No deliveries logged in this period.")
                             .foregroundStyle(.secondary)
@@ -123,7 +123,7 @@ struct StatisticsView: View {
                 }
             }
         } header: {
-            Text("Offers analyzed")
+            DPHeader("Offers analyzed")
         } footer: {
             Text("Analyzed offers are not income: you may have declined them, and the payout shown on an offer can differ from what you are paid.")
         }
@@ -149,7 +149,7 @@ struct StatisticsView: View {
                 }
             }
         } header: {
-            Text("Earnings you logged")
+            DPHeader("Earnings you logged")
         } footer: {
             Text("Only deliveries you log with actual pay count here. Time between orders is not included, so real hourly earnings over a whole shift are lower.")
         }

@@ -7,7 +7,7 @@ struct SettingsView: View {
     var body: some View {
         @Bindable var model = model
         NavigationStack {
-            Form {
+            DPForm {
                 if !model.settings.validationIssues.isEmpty {
                     Section {
                         ForEach(model.settings.validationIssues, id: \.self) { issue in
@@ -34,10 +34,10 @@ struct SettingsView: View {
                         SettingsRow(title: "Scoring", detail: "ACCEPT ≥ \(model.settings.thresholds.sanitized.good) · CONSIDER ≥ \(model.settings.thresholds.sanitized.consider)", symbol: "slider.horizontal.3")
                     }
                 } header: {
-                    Text("Decision rules")
+                    DPHeader("Decision rules")
                 }
 
-                Section("Alerts and capture") {
+                Section(dp: "Alerts and capture") {
                     NavigationLink { NotificationSettingsView() } label: {
                         SettingsRow(title: "Notifications", detail: model.preferences.enabled ? "On" : "Off", symbol: "bell.badge")
                     }
@@ -52,13 +52,13 @@ struct SettingsView: View {
                     }
                 }
 
-                Section("Appearance") {
+                Section(dp: "Appearance") {
                     Picker("Theme", selection: $model.options.appearance) {
                         ForEach(AppOptions.Appearance.allCases, id: \.self) { Text($0.title).tag($0) }
                     }
                 }
 
-                Section("Help") {
+                Section(dp: "Help") {
                     NavigationLink { SampleOffersView() } label: {
                         SettingsRow(title: "Sample Offers", detail: "See how each kind of offer is judged", symbol: "list.bullet.clipboard")
                     }
@@ -87,7 +87,7 @@ struct SettingsRow: View {
                 Text(detail).font(.caption).foregroundStyle(.secondary)
             }
         } icon: {
-            Image(systemName: symbol).foregroundStyle(Theme.accept)
+            Image(systemName: symbol).foregroundStyle(Theme.purple)
         }
     }
 }
@@ -97,7 +97,7 @@ struct RequirementsSettingsView: View {
 
     var body: some View {
         @Bindable var model = model
-        Form {
+        DPForm {
             Section {
                 Toggle("Require minimum $ per mile", isOn: $model.settings.enforceMinimumPayoutPerMile)
                 DecimalField(title: "Minimum", value: $model.settings.minimumPayoutPerMile, prefix: "$", suffix: "/mi", range: 0...20)
@@ -136,20 +136,20 @@ struct TargetsSettingsView: View {
 
     var body: some View {
         @Bindable var model = model
-        Form {
+        DPForm {
             Section {
                 DecimalField(title: "Preferred $ per mile", value: $model.settings.preferredPayoutPerMile, prefix: "$", suffix: "/mi", range: 0...20)
                 DecimalField(title: "Target gross hourly", value: $model.settings.targetGrossHourly, prefix: "$", suffix: "/hr", range: 0...200)
                 DecimalField(title: "Minimum gross hourly", value: $model.settings.minimumGrossHourly, prefix: "$", suffix: "/hr", range: 0...200)
             } header: {
-                Text("Targets")
+                DPHeader("Targets")
             } footer: {
                 Text("A value at your minimum scores 40; at your target or preferred value it scores 70.")
             }
             Section {
                 DecimalField(title: "Vehicle cost", value: $model.settings.vehicleCostPerMile, prefix: "$", suffix: "/mi", fractionDigits: 3, range: 0...5)
             } header: {
-                Text("Costs")
+                DPHeader("Costs")
             } footer: {
                 Text("Fuel, maintenance, tires and depreciation per mile. Used for net profit. The IRS business rate is higher than most drivers' actual cost; use your own estimate.")
             }
@@ -163,18 +163,18 @@ struct TimeSettingsView: View {
 
     var body: some View {
         @Bindable var model = model
-        Form {
+        DPForm {
             Section {
                 DecimalField(title: "Average speed", value: $model.settings.averageSpeedMph, suffix: "mph", fractionDigits: 1, range: 5...80)
                 DecimalField(title: "Pickup overhead", value: $model.settings.pickupOverheadMinutes, suffix: "min", fractionDigits: 1, range: 0...60)
                 DecimalField(title: "Default restaurant wait", value: $model.settings.defaultRestaurantWaitMinutes, suffix: "min", fractionDigits: 1, range: 0...60)
                 DecimalField(title: "Drop-off time", value: $model.settings.dropoffMinutes, suffix: "min", fractionDigits: 1, range: 0...60)
             } header: {
-                Text("Driving and stops")
+                DPHeader("Driving and stops")
             } footer: {
                 Text("When the offer shows its own time estimate, DashProfit uses it and only adds what the offer cannot know (extra wait at slow restaurants, the drive back).")
             }
-            Section("Shopping orders") {
+            Section(dp: "Shopping orders") {
                 DecimalField(title: "Base shopping time", value: $model.settings.shoppingBaseMinutes, suffix: "min", fractionDigits: 1, range: 0...120)
                 DecimalField(title: "Per item", value: $model.settings.shoppingMinutesPerItem, suffix: "min", fractionDigits: 2, range: 0...10)
                 DecimalField(title: "Checkout", value: $model.settings.shoppingCheckoutMinutes, suffix: "min", fractionDigits: 1, range: 0...60)
@@ -185,7 +185,7 @@ struct TimeSettingsView: View {
                 Stepper("Recent waits used: \(model.settings.restaurantMaxSamples)", value: $model.settings.restaurantMaxSamples, in: 5...200, step: 5)
                 Stepper("Half-life: \(Int(model.settings.restaurantHalfLifeDays)) days", value: $model.settings.restaurantHalfLifeDays, in: 7...365, step: 7)
             } header: {
-                Text("Restaurant learning")
+                DPHeader("Restaurant learning")
             } footer: {
                 Text("History is used once a restaurant has the minimum number of recorded waits. Recent waits count more than old ones.")
             }
@@ -199,7 +199,7 @@ struct ScoringSettingsView: View {
 
     var body: some View {
         @Bindable var model = model
-        Form {
+        DPForm {
             Section {
                 weightStepper("Effective $/mile", value: $model.settings.weights.effectivePayoutPerMile)
                 weightStepper("Net hourly", value: $model.settings.weights.netHourly)
@@ -208,7 +208,7 @@ struct ScoringSettingsView: View {
                 weightStepper("Wait & complexity", value: $model.settings.weights.waitAndComplexity)
                 ValueRow(title: "Total", value: "\(Int(model.settings.weights.total.rounded()))")
             } header: {
-                Text("Weights")
+                DPHeader("Weights")
             } footer: {
                 Text("Weights are relative; they do not need to add up to 100. When a factor is unknown its weight moves to the known factors and confidence drops.")
             }
@@ -217,7 +217,7 @@ struct ScoringSettingsView: View {
                 Stepper("Good (ACCEPT): \(model.settings.thresholds.good)", value: $model.settings.thresholds.good, in: 1...100)
                 Stepper("Marginal (CONSIDER): \(model.settings.thresholds.consider)", value: $model.settings.thresholds.consider, in: 0...100)
             } header: {
-                Text("Thresholds")
+                DPHeader("Thresholds")
             } footer: {
                 Text("Below the CONSIDER threshold is DECLINE. Hard requirements always win over the score.")
             }
@@ -226,7 +226,7 @@ struct ScoringSettingsView: View {
                 Stepper("Penalty cap: \(Int(model.settings.longDistancePenaltyCap)) pts", value: $model.settings.longDistancePenaltyCap, in: 0...100, step: 5)
                 Stepper("Duplicate window: \(Int(model.settings.duplicateWindowSeconds)) s", value: $model.settings.duplicateWindowSeconds, in: 10...900, step: 10)
             } header: {
-                Text("Other")
+                DPHeader("Other")
             }
             Section {
                 Button("Restore Default Scoring") {
@@ -251,11 +251,11 @@ struct NotificationSettingsView: View {
 
     var body: some View {
         @Bindable var model = model
-        Form {
+        DPForm {
             Section {
                 switch model.notificationAuthorization {
                 case .authorized, .provisional, .ephemeral:
-                    Label("Allowed in iOS Settings", systemImage: "checkmark.circle.fill").foregroundStyle(Theme.accept)
+                    Label("Allowed in iOS Settings", systemImage: "checkmark.circle.fill").foregroundStyle(Theme.purple)
                 case .notDetermined:
                     Button("Allow Notifications") { Task { await model.requestNotificationPermission() } }
                 case .denied:
@@ -265,11 +265,11 @@ struct NotificationSettingsView: View {
                     }
                 }
             } header: {
-                Text("Permission")
+                DPHeader("Permission")
             } footer: {
                 Text("Without permission, results still appear in DashProfit and as the Shortcut's result. Use the “Analyze Offer Screenshot and Show Result” Shortcut action to see results without notifications.")
             }
-            Section("DashProfit notifications") {
+            Section(dp: "DashProfit notifications") {
                 Toggle("Send notifications", isOn: $model.preferences.enabled)
                 Toggle("ACCEPT results", isOn: $model.preferences.notifyOnAccept)
                 Toggle("CONSIDER results", isOn: $model.preferences.notifyOnConsider)
@@ -282,7 +282,7 @@ struct NotificationSettingsView: View {
                 Toggle("Haptics in the app", isOn: $model.preferences.inAppHaptics)
                 Toggle("Time Sensitive for ACCEPT", isOn: $model.preferences.timeSensitive)
             } header: {
-                Text("Style")
+                DPHeader("Style")
             } footer: {
                 Text("Focus modes can silence DashProfit; allow it in your Driving Focus. Time Sensitive only breaks through Focus if the app was built with the Time Sensitive Notifications capability (see docs/PERMISSIONS.md) and you allow it in iOS Settings.")
             }
@@ -297,7 +297,7 @@ struct CaptureSettingsView: View {
 
     var body: some View {
         @Bindable var model = model
-        Form {
+        DPForm {
             Section {
                 Picker("Text recognition", selection: $model.options.recognitionMode) {
                     ForEach(AppOptions.RecognitionMode.allCases, id: \.self) { Text($0.title).tag($0) }
@@ -337,9 +337,9 @@ struct DataSettingsView: View {
     @State private var confirmReset = false
 
     var body: some View {
-        Form {
+        DPForm {
             if let error = Persistence.loadError {
-                Section("Storage problem") {
+                Section(dp: "Storage problem") {
                     Text("History could not be opened and is temporarily kept in memory only: \(error)")
                         .foregroundStyle(Theme.decline)
                 }

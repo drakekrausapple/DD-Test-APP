@@ -20,7 +20,7 @@ struct RootView: View {
                 .tabItem { Label("Settings", systemImage: "gearshape") }
                 .tag(AppTab.settings)
         }
-        .tint(Theme.accept)
+        .tint(Theme.purple)
         .preferredColorScheme(model.options.appearance.colorScheme)
         .overlay(alignment: .top) {
             if let banner = model.banner {
@@ -63,7 +63,7 @@ struct ResultSheet: View {
                         .padding(.bottom)
                 }
             }
-            .background(Color(uiColor: .systemGroupedBackground))
+            .dpScreenBackground()
             .navigationTitle("Offer Analysis")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -88,13 +88,13 @@ struct DecisionButtons: View {
                 .font(.caption)
                 .foregroundStyle(.secondary)
             HStack {
-                decisionButton(.accepted, current: current, color: Theme.accept)
-                decisionButton(.declined, current: current, color: Theme.decline)
+                decisionButton(.accepted, current: current)
+                decisionButton(.declined, current: current)
             }
         }
     }
 
-    private func decisionButton(_ decision: UserDecision, current: UserDecision?, color: Color) -> some View {
+    private func decisionButton(_ decision: UserDecision, current: UserDecision?) -> some View {
         Button {
             model.setDecision(current == decision ? nil : decision, for: analysisID)
             Haptics.tap()
@@ -102,7 +102,6 @@ struct DecisionButtons: View {
             Label(decision == .accepted ? "I Accepted" : "I Declined", systemImage: current == decision ? "checkmark.circle.fill" : "circle")
                 .frame(maxWidth: .infinity)
         }
-        .buttonStyle(.bordered)
-        .tint(current == decision ? color : .secondary)
+        .buttonStyle(DPOutlineButtonStyle(selected: current == decision))
     }
 }

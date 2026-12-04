@@ -7,6 +7,7 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         // Must be set before launch finishes so a tap that launched the app is delivered.
         UNUserNotificationCenter.current().delegate = self
         NotificationService.shared.registerCategories()
+        Theme.applyGlobalAppearance()
         return true
     }
 

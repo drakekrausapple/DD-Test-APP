@@ -54,9 +54,9 @@ struct HistoryView: View {
     var body: some View {
         @Bindable var model = model
         NavigationStack(path: $model.historyPath) {
-            List {
+            DPList {
                 ForEach(groups, id: \.day) { group in
-                    Section(group.day.formatted(date: .complete, time: .omitted)) {
+                    Section(dp: group.day.formatted(date: .complete, time: .omitted)) {
                         ForEach(group.records) { record in
                             NavigationLink(value: record.id) {
                                 HistoryRow(record: record, settings: model.settings)

@@ -73,12 +73,12 @@ struct AnalysisCard: View {
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }
-        .padding()
-        .background(Theme.cardBackground, in: RoundedRectangle(cornerRadius: 16))
+        .padding(.leading, 4)
+        .dpCard()
         .overlay(alignment: .leading) {
-            UnevenRoundedRectangle(topLeadingRadius: 16, bottomLeadingRadius: 16)
+            UnevenRoundedRectangle(topLeadingRadius: Theme.cornerRadius, bottomLeadingRadius: Theme.cornerRadius, style: .continuous)
                 .fill(color)
-                .frame(width: 6)
+                .frame(width: 5)
         }
     }
 }
@@ -101,14 +101,14 @@ struct DetailSection<Content: View>: View {
     @ViewBuilder var content: Content
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: 10) {
             Text(title)
-                .font(.headline)
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(Theme.purple)
+                .accessibilityAddTraits(.isHeader)
             content
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding()
-        .background(Theme.cardBackground, in: RoundedRectangle(cornerRadius: 16))
+        .dpCard()
     }
 }
 
