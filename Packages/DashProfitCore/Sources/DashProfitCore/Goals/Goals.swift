@@ -226,6 +226,9 @@ public struct PersonalRecords: Equatable, Sendable {
     public var currentGoalStreak = 0
     public var longestGoalStreak = 0
 
+    /// No records yet.
+    public init() {}
+
     public static func == (lhs: PersonalRecords, rhs: PersonalRecords) -> Bool {
         lhs.bestDayGross == rhs.bestDayGross && lhs.bestDayNet == rhs.bestDayNet
             && lhs.mostDeliveries?.day == rhs.mostDeliveries?.day && lhs.mostDeliveries?.count == rhs.mostDeliveries?.count

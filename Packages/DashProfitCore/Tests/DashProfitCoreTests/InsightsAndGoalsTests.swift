@@ -183,6 +183,13 @@ final class GoalTests: XCTestCase {
         XCTAssertEqual(ledger.newMilestones(progress) { _ in "2026-06-13" }.count, 1, "A new day can be celebrated again")
     }
 
+    func testNoDaysGiveEmptyRecords() {
+        let records = PersonalRecords.compute(days: [], dailyGoal: 100)
+        XCTAssertEqual(records, PersonalRecords())
+        XCTAssertNil(records.bestDayGross)
+        XCTAssertEqual(records.longestGoalStreak, 0)
+    }
+
     func testRecordsAndStreaks() {
         let cal = TestSupport.utcCalendar
         let grosses: [Decimal] = [120, 160, 170, 0, 155, 200]
