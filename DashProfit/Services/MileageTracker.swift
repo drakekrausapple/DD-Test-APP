@@ -67,8 +67,11 @@ final class MileageTracker: NSObject, CLLocationManagerDelegate {
     @ObservationIgnored var onTripEnded: (() -> Void)?
     /// Whether automatic trips are included in the driver's plan (DashProfit Pro).
     @ObservationIgnored var autoDetectEntitled: () -> Bool = { true }
+    /// Kept so the database outlives the repository's context.
+    @ObservationIgnored private let container: ModelContainer
 
     init(container: ModelContainer = Persistence.container, store: ProfitStore = .shared) {
+        self.container = container
         repository = ProfitRepository(context: container.mainContext)
         self.store = store
         super.init()

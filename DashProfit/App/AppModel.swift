@@ -55,6 +55,9 @@ final class AppModel {
     @ObservationIgnored let profitStore: ProfitStore
     @ObservationIgnored let profit: ProfitRepository
     @ObservationIgnored let tracker: MileageTracker
+    /// Kept so the database outlives every context taken from it (a context does not keep
+    /// its container alive; one freed early makes the next save crash).
+    @ObservationIgnored let container: ModelContainer
 
     var settings: DecisionSettings
     var preferences: NotificationPreferences
@@ -84,6 +87,7 @@ final class AppModel {
     init(store: SharedStore = .shared, profitStore: ProfitStore = .shared, container: ModelContainer = Persistence.container, tracker: MileageTracker? = nil) {
         self.store = store
         self.profitStore = profitStore
+        self.container = container
         repository = OfferRepository(context: container.mainContext)
         profit = ProfitRepository(context: container.mainContext)
         self.tracker = tracker ?? MileageTracker.shared

@@ -49,7 +49,7 @@ jobs:
             -derivedDataPath build/DerivedData \
             -resultBundlePath build/Tests.xcresult \
             CODE_SIGNING_ALLOWED=NO \
-            2>&1 | tee build/xcodebuild-test.log | grep -E "error:|Test Case .*(passed|failed)|Executed|\*\* " || exit "${PIPESTATUS[0]}"
+            2>&1 | tee build/xcodebuild-test.log | grep -E "error:|Test Case .*(passed|failed)|Executed|\*\* |Restarting after|[Cc]rash|Fatal error|Testing failed|encountered an error" | grep -v coretelephony || exit "${PIPESTATUS[0]}"
       - name: Annotate test-build errors
         if: failure()
         run: python3 .github/scripts/annotate_xcodebuild.py build/xcodebuild-test.log
