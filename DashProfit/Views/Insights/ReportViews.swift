@@ -55,6 +55,8 @@ struct ReportsView: View {
     @State private var customStart = Calendar.current.date(byAdding: .day, value: -13, to: Date()) ?? Date()
     @State private var customEnd = Date()
     @State private var export: ExportFiles?
+    @Environment(StoreService.self) private var store
+    @State private var paywallFeature: ProFeature?
 
     private var period: ReportPeriod {
         ReportPeriod.make(kind, containing: anchor, custom: DateInterval(start: min(customStart, customEnd), end: max(customStart, customEnd)))
@@ -98,6 +100,11 @@ struct ReportsView: View {
                 }
             }
 
+            if (kind == .year || kind == .custom) && !store.allows(.advancedReports) {
+                Section {
+                    ProLockCard(feature: .advancedReports)
+                }
+            } else {
             Section {
                 ValueRow(title: "Earned", value: Fmt.money(summary.gross), note: change(summary.gross, previous.gross))
                 if summary.tips > 0 { ValueRow(title: "Tips (included)", value: Fmt.money(summary.tips)) }
@@ -168,15 +175,29 @@ struct ReportsView: View {
                     Label("Share Summary", systemImage: "square.and.arrow.up")
                 }
                 Button {
-                    exportCSV(summary: summary, platforms: platforms, interval: interval, title: title, earnings: earningFacts, trips: tripFacts, expenses: expenseFacts)
+                    if store.allows(.csvExport) {
+                        exportCSV(summary: summary, platforms: platforms, interval: interval, title: title, earnings: earningFacts, trips: tripFacts, expenses: expenseFacts)
+                    } else {
+                        paywallFeature = .csvExport
+                    }
                 } label: {
-                    Label("Export CSV", systemImage: "tablecells")
+                    HStack {
+                        Label("Export CSV", systemImage: "tablecells")
+                        if !store.allows(.csvExport) {
+                            Spacer()
+                            ProBadge()
+                        }
+                    }
                 }
             } footer: {
-                Text("CSV files open in Numbers, Excel or Google Sheets: a summary plus every earning, trip and expense in the period.")
+                Text("CSV files open in Numbers, Excel or Google Sheets: a summary plus every earning, trip and expense in the period. Export All Data in Settings › Data is always free.")
+            }
             }
         }
         .navigationTitle("Reports")
+        .sheet(item: $paywallFeature) { feature in
+            PaywallView(highlight: feature, inSheet: true)
+        }
         .navigationBarTitleDisplayMode(.inline)
         .sheet(item: $export) { files in
             ShareSheet(items: files.urls)

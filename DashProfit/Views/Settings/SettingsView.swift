@@ -17,6 +17,8 @@ struct SettingsView: View {
                     }
                 }
 
+                ProSettingsSection()
+
                 Section {
                     NavigationLink { RequirementsSettingsView() } label: {
                         SettingsRow(title: "Requirements", detail: "Min \(Fmt.money(model.settings.minimumPayoutPerMile))/mi · \(Fmt.money(model.settings.minimumPayout)) payout", symbol: "hand.raised.fill")

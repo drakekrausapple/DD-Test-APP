@@ -54,13 +54,15 @@ struct InsightsView: View {
     @Query(sort: \TripRecord.startedAt) private var trips: [TripRecord]
     @Query(sort: \ExpenseRecord.date) private var expenses: [ExpenseRecord]
     @Query private var waits: [WaitRecord]
+    @Environment(StoreService.self) private var store
     @State private var range: InsightsRange = .month
 
     var body: some View {
         @Bindable var model = model
         NavigationStack(path: $model.insightsPath) {
             let earliest = [deliveries.first?.date, trips.first?.startedAt, expenses.first?.date].compactMap { $0 }.min()
-            let interval = range.interval(earliest: earliest)
+            let rangeLocked = range.isExtended && !store.allows(.unlimitedHistory)
+            let interval = (rangeLocked ? InsightsRange.month : range).interval(earliest: earliest)
             let earningFacts = FactBuilder.earnings(deliveries, waits: waits)
             let tripFacts = trips.map(\.fact)
             let expenseFacts = expenses.map(\.fact)
@@ -75,9 +77,15 @@ struct InsightsView: View {
                     }
                     .pickerStyle(.segmented)
                 }
+                if rangeLocked {
+                    Section {
+                        ProLockCard(feature: .unlimitedHistory)
+                    }
+                } else {
                 Section(dp: "Summary") {
                     SummaryTiles(summary: report.summary)
                 }
+                if store.allows(.advancedAnalytics) {
                 Section {
                     if report.recommendations.isEmpty {
                         Text(report.insufficientDataMessage ?? "No clear patterns in this range yet. Recommendations appear only when your records show a reliable difference.")
@@ -98,6 +106,11 @@ struct InsightsView: View {
                 Section(dp: "Best days") {
                     WeekdayChart(buckets: report.byWeekday)
                 }
+                } else {
+                    Section(dp: "Recommendations") {
+                        ProLockCard(feature: .advancedAnalytics)
+                    }
+                }
                 if !report.platforms.isEmpty {
                     Section(dp: "Platforms") {
                         ForEach(report.platforms) { total in
@@ -110,7 +123,11 @@ struct InsightsView: View {
                         WeeklyTrendChart(weeks: report.weeks)
                     }
                 }
-                if !report.merchants.isEmpty {
+                if !report.merchants.isEmpty && !store.allows(.restaurantDetails) {
+                    Section(dp: "Restaurants and stores") {
+                        ProLockCard(feature: .restaurantDetails)
+                    }
+                } else if !report.merchants.isEmpty {
                     Section {
                         ForEach(report.merchants.prefix(10)) { merchant in
                             MerchantRow(merchant: merchant)
@@ -121,15 +138,16 @@ struct InsightsView: View {
                         Text("From earnings you logged with restaurant names. Wait times come from waits you recorded.")
                     }
                 }
+                }
                 Section(dp: "More") {
                     NavigationLink(value: InsightsDestination.hotspots) {
-                        SettingsRow(title: "Hotspot Map", detail: "Where your past deliveries were", symbol: "map")
+                        proRow(SettingsRow(title: "Hotspot Map", detail: "Where your past deliveries were", symbol: "map"), .hotspots)
                     }
                     NavigationLink(value: InsightsDestination.reports) {
                         SettingsRow(title: "Reports", detail: "Day, week, month, year or custom", symbol: "doc.text.magnifyingglass")
                     }
                     NavigationLink(value: InsightsDestination.weeklySummary) {
-                        SettingsRow(title: "Weekly Summary", detail: "Last week compared with the week before", symbol: "calendar")
+                        proRow(SettingsRow(title: "Weekly Summary", detail: "Last week compared with the week before", symbol: "calendar"), .weeklyReports)
                     }
                     NavigationLink(value: InsightsDestination.records) {
                         SettingsRow(title: "Personal Records", detail: "Best days, weeks and goal streaks", symbol: "trophy")
@@ -145,13 +163,23 @@ struct InsightsView: View {
             .navigationTitle("Insights")
             .navigationDestination(for: InsightsDestination.self) { destination in
                 switch destination {
-                case .hotspots: HotspotMapView()
+                case .hotspots: ProGateScreen(feature: .hotspots, title: "Hotspot Map") { HotspotMapView() }
                 case .reports: ReportsView()
-                case .weeklySummary: WeeklySummaryView()
+                case .weeklySummary: ProGateScreen(feature: .weeklyReports, title: "Weekly Summary") { WeeklySummaryView() }
                 case .records: RecordsView()
                 case .offerStatistics: StatisticsView()
                 case .restaurants: RestaurantsView()
                 }
+            }
+        }
+    }
+
+    private func proRow(_ row: SettingsRow, _ feature: ProFeature) -> some View {
+        HStack {
+            row
+            if !store.allows(feature) {
+                Spacer()
+                ProBadge()
             }
         }
     }

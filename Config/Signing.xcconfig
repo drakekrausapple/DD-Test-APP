@@ -13,4 +13,9 @@ DASHPROFIT_BUNDLE_ID_PREFIX = com.example
 DASHPROFIT_APP_ENTITLEMENTS = Config/DashProfit.entitlements
 DASHPROFIT_EXTENSION_ENTITLEMENTS = Config/DashProfitBroadcast.entitlements
 
+// Extra Swift compilation conditions for the app. Leave empty for App Store builds.
+// The CI sideload build sets DASHPROFIT_OWNER_BUILD, which unlocks Pro on your own
+// iPhone because App Store purchases can't work in a sideloaded app.
+DASHPROFIT_EXTRA_CONDITIONS =
+
 #include? "Signing.local.xcconfig"

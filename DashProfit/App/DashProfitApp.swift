@@ -5,12 +5,14 @@ import SwiftUI
 struct DashProfitApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @State private var model = AppModel.shared
+    @State private var store = StoreService.shared
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some Scene {
         WindowGroup {
             RootView()
                 .environment(model)
+                .environment(store)
                 .modelContainer(Persistence.container)
                 .task {
                     model.performMaintenance()
@@ -23,10 +25,17 @@ struct DashProfitApp: App {
                         await model.requestNotificationPermission()
                     }
                 }
+                .onChange(of: store.isPro) { _, _ in
+                    // Automatic trips are a Pro feature; start or stop drive detection to match.
+                    MileageTracker.shared.refreshAccess()
+                }
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {
-                Task { await model.refresh() }
+                Task {
+                    await model.refresh()
+                    await store.refreshEntitlements()
+                }
             }
         }
     }

@@ -65,6 +65,8 @@ final class MileageTracker: NSObject, CLLocationManagerDelegate {
     @ObservationIgnored private var restored = false
     /// Called after a trip ends (for goal and limit checks).
     @ObservationIgnored var onTripEnded: (() -> Void)?
+    /// Whether automatic trips are included in the driver's plan (DashProfit Pro).
+    @ObservationIgnored var autoDetectEntitled: () -> Bool = { true }
 
     init(container: ModelContainer = Persistence.container, store: ProfitStore = .shared) {
         repository = ProfitRepository(context: container.mainContext)
@@ -303,7 +305,13 @@ final class MileageTracker: NSObject, CLLocationManagerDelegate {
     // MARK: - Automatic trips
 
     private var autoDetectAllowed: Bool {
-        tracking.autoDetectTrips && authorization == .authorizedAlways && CLLocationManager.significantLocationChangeMonitoringAvailable()
+        tracking.autoDetectTrips && autoDetectEntitled() && authorization == .authorizedAlways
+            && CLLocationManager.significantLocationChangeMonitoringAvailable()
+    }
+
+    /// Re-checks drive detection after Pro access changed.
+    func refreshAccess() {
+        updateDriveMonitoring()
     }
 
     private func updateDriveMonitoring() {

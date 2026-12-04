@@ -8,8 +8,13 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         UNUserNotificationCenter.current().delegate = self
         NotificationService.shared.registerCategories()
         Theme.applyGlobalAppearance()
+        // Automatic trips are a Pro feature. Uses the cached entitlement, so it also works
+        // in a background launch without a network connection.
+        MileageTracker.shared.autoDetectEntitled = { StoreService.shared.allows(.advancedMileage) }
         // Also runs when iOS relaunches DashProfit in the background for a location event.
         MileageTracker.shared.restoreOnLaunch()
+        // Listen for renewals, refunds and purchases from other devices from launch on.
+        StoreService.shared.start()
         return true
     }
 

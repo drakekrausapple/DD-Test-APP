@@ -5,6 +5,7 @@ import SwiftUI
 /// Settings › Profit tracking section.
 struct ProfitSettingsSection: View {
     @Environment(AppModel.self) private var model
+    @Environment(StoreService.self) private var store
 
     var body: some View {
         let profit = model.profitSettings
@@ -16,7 +17,7 @@ struct ProfitSettingsSection: View {
                 SettingsRow(title: "Goals", detail: goalsDetail(profit.goals), symbol: "flag.checkered")
             }
             NavigationLink { TrackingSettingsView() } label: {
-                SettingsRow(title: "Mileage Tracking", detail: profit.tracking.autoDetectTrips ? "Automatic trips on" : "Start and end trips yourself", symbol: "location")
+                SettingsRow(title: "Mileage Tracking", detail: profit.tracking.autoDetectTrips ? (store.allows(.advancedMileage) ? "Automatic trips on" : "Automatic trips paused (Pro)") : "Start and end trips yourself", symbol: "location")
             }
             NavigationLink { TaxSettingsView() } label: {
                 SettingsRow(title: "Tax Estimates", detail: taxDetail(profit.tax), symbol: "doc.text")
@@ -110,6 +111,8 @@ struct VehicleSettingsView: View {
 
 struct GoalsSettingsView: View {
     @Environment(AppModel.self) private var model
+    @Environment(StoreService.self) private var store
+    @State private var showPaywall = false
 
     var body: some View {
         @Bindable var model = model
@@ -153,7 +156,19 @@ struct GoalsSettingsView: View {
             }
             Section {
                 Toggle("Goal notifications", isOn: $model.profitSettings.goals.notificationsEnabled)
-                Toggle("Weekly summary reminder", isOn: Binding(get: { model.weeklyReportEnabled }, set: { model.setWeeklyReport($0) }))
+                if store.allows(.weeklyReports) || model.weeklyReportEnabled {
+                    Toggle("Weekly summary reminder", isOn: Binding(get: { model.weeklyReportEnabled }, set: { model.setWeeklyReport($0) }))
+                } else {
+                    Button {
+                        showPaywall = true
+                    } label: {
+                        HStack {
+                            Text("Weekly summary reminder").foregroundStyle(.primary)
+                            Spacer()
+                            ProBadge()
+                        }
+                    }
+                }
             } header: {
                 DPHeader("Notifications")
             } footer: {
@@ -161,11 +176,15 @@ struct GoalsSettingsView: View {
             }
         }
         .navigationTitle("Goals")
+        .sheet(isPresented: $showPaywall) {
+            PaywallView(highlight: .weeklyReports, inSheet: true)
+        }
     }
 }
 
 struct TrackingSettingsView: View {
     @Environment(AppModel.self) private var model
+    @Environment(StoreService.self) private var store
     @Environment(\.openURL) private var openURL
 
     var body: some View {
@@ -188,6 +207,17 @@ struct TrackingSettingsView: View {
                 DPHeader("Permission")
             }
 
+            if !store.allows(.advancedMileage) {
+                Section {
+                    ProLockCard(feature: .advancedMileage)
+                } header: {
+                    DPHeader("Automatic trips")
+                } footer: {
+                    if model.profitSettings.tracking.autoDetectTrips {
+                        Text("Automatic trips are paused because DashProfit Pro isn't active. Start and end trips yourself on the Mileage tab.")
+                    }
+                }
+            } else {
             Section {
                 Toggle("Detect trips automatically", isOn: Binding(
                     get: { model.profitSettings.tracking.autoDetectTrips },
@@ -218,6 +248,7 @@ struct TrackingSettingsView: View {
                 } else {
                     Text("Uses iOS significant-location changes and briefly runs GPS to confirm driving. The first few hundred meters of a drive can be missed. Off by default.")
                 }
+            }
             }
 
             Section {

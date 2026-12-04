@@ -59,6 +59,8 @@ jobs:
         run: |
           set -o pipefail
           # A unique bundle ID so a free Apple ID can register it when sideloading.
+          # DASHPROFIT_OWNER_BUILD unlocks Pro in this sideload-only build (App Store
+          # purchases can't work in a sideloaded app); App Store builds never set it.
           PREFIX="io.github.$(echo '${{ github.repository_owner }}' | tr '[:upper:]' '[:lower:]' | tr -c 'a-z0-9.\n' '-')"
           xcodebuild build \
             -project DashProfit.xcodeproj \
@@ -67,6 +69,7 @@ jobs:
             -destination "generic/platform=iOS" \
             -derivedDataPath build/DerivedDataDevice \
             DASHPROFIT_BUNDLE_ID_PREFIX="$PREFIX" \
+            DASHPROFIT_EXTRA_CONDITIONS=DASHPROFIT_OWNER_BUILD \
             CODE_SIGNING_ALLOWED=NO \
             2>&1 | tee build/xcodebuild-device.log | grep -E "error:|\*\* " || exit "${PIPESTATUS[0]}"
       - name: Package unsigned IPA for sideloading

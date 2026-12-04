@@ -12,7 +12,7 @@ public enum ProProducts {
 /// notifications, history, statistics, restaurants, Live Scan) stays free.
 public enum ProFeature: String, CaseIterable, Sendable, Identifiable {
     case advancedAnalytics, hotspots, advancedMileage, unlimitedHistory, restaurantDetails
-    case advancedReports, csvExport, customProfitability, weeklyReports, adFree
+    case advancedReports, csvExport, weeklyReports, adFree
 
     public var id: String { rawValue }
 
@@ -25,9 +25,23 @@ public enum ProFeature: String, CaseIterable, Sendable, Identifiable {
         case .restaurantDetails: return "Restaurant profitability details"
         case .advancedReports: return "Yearly and custom-range reports"
         case .csvExport: return "CSV export"
-        case .customProfitability: return "Custom profitability settings"
         case .weeklyReports: return "Weekly reports"
         case .adFree: return "No ads"
+        }
+    }
+
+    /// One line about what the feature does, for the paywall and lock cards.
+    public var detail: String {
+        switch self {
+        case .advancedAnalytics: return "Recommendations, best hours and best days from your own records."
+        case .hotspots: return "A map of the areas where your past deliveries were."
+        case .advancedMileage: return "Trips start and stop automatically when you drive; classify many trips at once."
+        case .unlimitedHistory: return "Insights over 90 days or your whole history. Free shows the last 7 or 30 days."
+        case .restaurantDetails: return "Earnings, deliveries and waits per restaurant from earnings you logged."
+        case .advancedReports: return "Reports for a whole year or any date range."
+        case .csvExport: return "Export a report period as CSV for a spreadsheet or tax preparer."
+        case .weeklyReports: return "A weekly summary comparing last week with the week before, with a Monday reminder."
+        case .adFree: return "No banner ads anywhere in DashProfit."
         }
     }
 
@@ -40,7 +54,6 @@ public enum ProFeature: String, CaseIterable, Sendable, Identifiable {
         case .restaurantDetails: return "fork.knife"
         case .advancedReports: return "doc.text.magnifyingglass"
         case .csvExport: return "tablecells"
-        case .customProfitability: return "slider.horizontal.3"
         case .weeklyReports: return "calendar"
         case .adFree: return "nosign"
         }

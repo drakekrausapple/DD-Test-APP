@@ -6,7 +6,9 @@ import SwiftUI
 struct MileageView: View {
     @Environment(AppModel.self) private var model
     @Query(sort: \TripRecord.startedAt, order: .reverse) private var trips: [TripRecord]
+    @Environment(StoreService.self) private var store
     @State private var showAddTrip = false
+    @State private var showPaywall = false
     @State private var confirmClassify: TripPurpose?
 
     private var groups: [(day: Date, trips: [TripRecord])] {
@@ -91,7 +93,11 @@ struct MileageView: View {
                         Button { showAddTrip = true } label: {
                             Label("Add Trip by Hand", systemImage: "square.and.pencil")
                         }
-                        if !unclassified.isEmpty {
+                        if !unclassified.isEmpty && !store.allows(.advancedMileage) {
+                            Button { showPaywall = true } label: {
+                                Label("Classify \(unclassified.count) at Once (Pro)", systemImage: "lock")
+                            }
+                        } else if !unclassified.isEmpty {
                             Button { confirmClassify = .business } label: {
                                 Label("Mark \(unclassified.count) Unclassified as Business", systemImage: "briefcase")
                             }
@@ -106,6 +112,9 @@ struct MileageView: View {
                             .accessibilityLabel("Add or classify trips")
                     }
                 }
+            }
+            .sheet(isPresented: $showPaywall) {
+                PaywallView(highlight: .advancedMileage, inSheet: true)
             }
             .sheet(isPresented: $showAddTrip) {
                 AddTripView()
