@@ -72,7 +72,7 @@ struct TripDetailView: View {
                 }
                 LabeledContent("Recorded", value: sourceText)
                 if trip.wasInterrupted {
-                    Label("Recording was interrupted while DashProfit was stopped. Miles driven during the gap may be missing.", systemImage: "exclamationmark.arrow.triangle.2.circlepath")
+                    Label("Recording was interrupted while Gigvanta was stopped. Miles driven during the gap may be missing.", systemImage: "exclamationmark.arrow.triangle.2.circlepath")
                         .font(.caption)
                         .foregroundStyle(Theme.consider)
                 }
@@ -204,13 +204,13 @@ struct TrackingHelpView: View {
             Section(dp: "Recording a trip") {
                 HelpRow(symbol: "location.fill", title: "Start and end it yourself", text: "Tap Start Trip when you begin driving for work and End Trip when you're done. Recording continues while you use the Dasher app or the screen is off; iOS shows a location indicator the whole time.")
                 HelpRow(symbol: "line.3.horizontal.decrease", title: "Filtered readings", text: "Readings less accurate than your limit, sudden GPS jumps and the drift of a parked phone are ignored, so sitting at a restaurant does not add miles.")
-                HelpRow(symbol: "battery.75percent", title: "Battery", text: "GPS uses battery. When you stay parked for a few minutes DashProfit switches to low-power location and returns to full accuracy as soon as you drive. Keep the iPhone charging on long shifts.")
+                HelpRow(symbol: "battery.75percent", title: "Battery", text: "GPS uses battery. When you stay parked for a few minutes Gigvanta switches to low-power location and returns to full accuracy as soon as you drive. Keep the iPhone charging on long shifts.")
             }
             Section(dp: "iOS limits") {
-                HelpRow(symbol: "xmark.app", title: "If DashProfit is closed", text: "Swiping DashProfit away in the app switcher stops location updates. Open DashProfit again to keep recording or end the trip at its last reading. With Always access, iOS may reopen DashProfit in the background after you move a significant distance.")
-                HelpRow(symbol: "car.side", title: "Automatic trips", text: "Need Always location access. iOS only wakes DashProfit after the iPhone moves several hundred meters, so the first part of a drive can be missed; correct the trip's miles if needed. Short drives may not be detected.")
+                HelpRow(symbol: "xmark.app", title: "If Gigvanta is closed", text: "Swiping Gigvanta away in the app switcher stops location updates. Open Gigvanta again to keep recording or end the trip at its last reading. With Always access, iOS may reopen Gigvanta in the background after you move a significant distance.")
+                HelpRow(symbol: "car.side", title: "Automatic trips", text: "Need Always location access. iOS only wakes Gigvanta after the iPhone moves several hundred meters, so the first part of a drive can be missed; correct the trip's miles if needed. Short drives may not be detected.")
                 HelpRow(symbol: "location.slash", title: "Weak signal", text: "Parking garages, tunnels and dense downtown areas give poor GPS. Distance during those stretches may be lower than the real drive.")
-                HelpRow(symbol: "scope", title: "Precise Location", text: "Must be on (iOS Settings › DashProfit › Location). Approximate location can't measure driving distance.")
+                HelpRow(symbol: "scope", title: "Precise Location", text: "Must be on (iOS Settings › Gigvanta › Location). Approximate location can't measure driving distance.")
             }
             Section(dp: "Privacy") {
                 HelpRow(symbol: "lock.shield", title: "Stays on this iPhone", text: "Routes and locations are stored only on this iPhone and are never uploaded. Delete any trip, or all trips in Settings › Data.")

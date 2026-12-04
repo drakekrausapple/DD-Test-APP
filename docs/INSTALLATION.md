@@ -1,6 +1,6 @@
-# Installing DashProfit on your iPhone
+# Installing Gigvanta on your iPhone
 
-DashProfit is installed from source with Xcode, the same way as any personal iOS app.
+Gigvanta is installed from source with Xcode, the same way as any personal iOS app.
 
 ## Requirements
 
@@ -41,43 +41,43 @@ With automatic signing, Xcode creates the App IDs and App Group the first time y
   DASHPROFIT_EXTENSION_ENTITLEMENTS = Config/NoAppGroup.entitlements
   ```
 
-  Everything except **Live Scan** keeps working: shortcuts, Siri, notifications, history and statistics. DashProfit detects that the App Group is missing and shows that in the Live Scan screen.
+  Everything except **Live Scan** keeps working: shortcuts, Siri, notifications, history and statistics. Gigvanta detects that the App Group is missing and shows that in the Live Scan screen.
 - Free accounts are limited in how many App IDs they can create per week. If Xcode complains, wait or reuse a prefix you already registered.
 
 ## 3. Run on your iPhone
 
 1. Connect the iPhone by cable (or over the same Wi-Fi after the first pairing), unlock it, and tap **Trust**.
 2. On iOS 16 and later, turn on **Settings › Privacy & Security › Developer Mode** and restart when asked.
-3. In Xcode, choose the **DashProfit** scheme and your iPhone, then press **Run** (⌘R).
+3. In Xcode, choose the **Gigvanta** scheme and your iPhone, then press **Run** (⌘R).
 4. With a free account, the first launch is blocked until you trust the developer: **Settings › General › VPN & Device Management › your Apple ID › Trust**.
 
 ## 4. First launch
 
-1. When DashProfit asks to send notifications, tap **Allow**. If you missed it, tap **Allow notifications** on the Dashboard.
+1. When Gigvanta asks to send notifications, tap **Allow**. If you missed it, tap **Allow notifications** on the Dashboard.
 2. Open **Settings › Back Tap and Action Button Setup** and create the "Scan Offer" shortcut ([details](SHORTCUTS.md)).
-3. Optional: add your **areas** (Settings › Return Trips and Areas) so DashProfit can estimate the drive back after a drop-off.
+3. Optional: add your **areas** (Settings › Return Trips and Areas) so Gigvanta can estimate the drive back after a drop-off.
 4. Optional: review **Requirements** and **Targets and Costs**. The defaults are a $1.50/mi minimum, $5.00 minimum payout, $2.00/mi preferred, $22/hr target, $18/hr minimum and $0.35/mi vehicle cost.
 5. Try **Dashboard › Try a Sample** to see the full on-device pipeline on a built-in sample screen.
 
 ## Optional: Time Sensitive notifications
 
-To let ACCEPT notifications break through a Focus, add the **Time Sensitive Notifications** capability to the DashProfit target (Signing & Capabilities › + Capability). This adds `com.apple.developer.usernotifications.time-sensitive` to `Config/DashProfit.entitlements`. Then turn on **Settings › Notifications › Time Sensitive for ACCEPT** in DashProfit and allow it in iOS Settings. Without the capability, iOS delivers these as normal notifications.
+To let ACCEPT notifications break through a Focus, add the **Time Sensitive Notifications** capability to the Gigvanta target (Signing & Capabilities › + Capability). This adds `com.apple.developer.usernotifications.time-sensitive` to `Config/DashProfit.entitlements`. Then turn on **Settings › Notifications › Time Sensitive for ACCEPT** in Gigvanta and allow it in iOS Settings. Without the capability, iOS delivers these as normal notifications.
 
 ## Optional: Live Scan
 
-Live Scan needs the App Group (paid account, or a free account that accepts it). In DashProfit, open **Dashboard › Live Scan (Beta)**, tap the record button, choose **DashProfit Live Scan** and **Start Broadcast**. Read the limitations on that screen and in [FEASIBILITY.md](FEASIBILITY.md#live-scan-replaykit-broadcast-extension) first.
+Live Scan needs the App Group (paid account, or a free account that accepts it). In Gigvanta, open **Dashboard › Live Scan (Beta)**, tap the record button, choose **Gigvanta Live Scan** and **Start Broadcast**. Read the limitations on that screen and in [FEASIBILITY.md](FEASIBILITY.md#live-scan-replaykit-broadcast-extension) first.
 
 ## Without a Mac: sideload from a Windows PC or an older Mac
 
-GitHub Actions builds DashProfit on Apple's tools for you, and you install it with **Sideloadly**, signed with your own free Apple ID.
+GitHub Actions builds Gigvanta on Apple's tools for you, and you install it with **Sideloadly**, signed with your own free Apple ID.
 
-1. **Get the app file.** On GitHub, open the repository's **Actions** tab, open the latest successful **CI** run for your branch, and download **DashProfit-ipa** under *Artifacts* (you must be signed in to GitHub). Unzip it to get `DashProfit.ipa`.
+1. **Get the app file.** On GitHub, open the repository's **Actions** tab, open the latest successful **CI** run for your branch, and download **Gigvanta-ipa** under *Artifacts* (you must be signed in to GitHub). Unzip it to get `Gigvanta.ipa`.
 2. **Install Sideloadly** from its official site, sideloadly.io, and follow its setup notes. On Windows, it needs iTunes from Apple's website, not the Microsoft Store version.
 3. **Connect the iPhone** by USB, unlock it and tap **Trust**.
-4. In Sideloadly, choose `DashProfit.ipa`, enter your Apple ID and press **Start**. Sideloadly signs the app with a free developer certificate for your Apple ID and installs it. It asks for your Apple ID password and code; you may prefer a secondary Apple ID for this.
+4. In Sideloadly, choose `Gigvanta.ipa`, enter your Apple ID and press **Start**. Sideloadly signs the app with a free developer certificate for your Apple ID and installs it. It asks for your Apple ID password and code; you may prefer a secondary Apple ID for this.
 5. On the iPhone, trust the developer: **Settings › General › VPN & Device Management ›** your Apple ID **› Trust**.
 6. Turn on **Settings › Privacy & Security › Developer Mode**, restart, and confirm.
-7. Open DashProfit and continue with [First launch](#4-first-launch).
+7. Open Gigvanta and continue with [First launch](#4-first-launch).
 
 Limits of a free Apple ID:
 
@@ -85,7 +85,7 @@ Limits of a free Apple ID:
 - At most 3 sideloaded apps at a time, and 10 new app IDs per week.
 - The build has no App Group, so **Live Scan is unavailable**. The shortcut, Back Tap, Siri, notifications, history and statistics all work.
 
-The build uses the bundle ID `io.github.<GitHub owner>.dashprofit` so it doesn't clash with other people's apps. Until DashProfit is installed, you can use the [Quick Offer Check shortcut](QUICK_SHORTCUT.md), which needs no install.
+The build uses the bundle ID `io.github.<GitHub owner>.dashprofit` so it doesn't clash with other people's apps. Until Gigvanta is installed, you can use the [Quick Offer Check shortcut](QUICK_SHORTCUT.md), which needs no install.
 
 ## Building without a device
 

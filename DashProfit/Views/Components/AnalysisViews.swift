@@ -158,7 +158,7 @@ struct AnalysisDetailContent: View {
                 scoreSection(score)
             }
             confidenceSection
-            Text("Estimates only. DashProfit uses the guaranteed payout shown on the offer and never assumes extra tips. It does not accept or decline offers for you.")
+            Text("Estimates only. Gigvanta uses the guaranteed payout shown on the offer and never assumes extra tips. It does not accept or decline offers for you.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity, alignment: .leading)

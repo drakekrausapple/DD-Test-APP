@@ -2,7 +2,7 @@ import AppIntents
 import DashProfitCore
 import Foundation
 
-/// Hands-free check: "Hey Siri, check an offer in DashProfit" → Siri asks for the payout
+/// Hands-free check: "Hey Siri, check an offer in Gigvanta" → Siri asks for the payout
 /// and miles and speaks the recommendation. Nothing is read from the screen.
 struct CheckOfferIntent: AppIntent {
     static var title: LocalizedStringResource = "Enter Offer by Voice"
@@ -44,10 +44,10 @@ struct CheckOfferIntent: AppIntent {
     }
 }
 
-/// "What was my last offer in DashProfit?"
+/// "What was my last offer in Gigvanta?"
 struct LastOfferIntent: AppIntent {
     static var title: LocalizedStringResource = "Last Offer Result"
-    static var description = IntentDescription("Tells you DashProfit's most recent recommendation.", categoryName: "Offers")
+    static var description = IntentDescription("Tells you Gigvanta's most recent recommendation.", categoryName: "Offers")
     static var openAppWhenRun = false
 
     @MainActor
@@ -55,7 +55,7 @@ struct LastOfferIntent: AppIntent {
         let model = AppModel.shared
         model.importInbox()
         guard let latest = model.store.loadLatest() else {
-            return .result(value: "No offers analyzed yet.", dialog: "DashProfit hasn't analyzed any offers yet.")
+            return .result(value: "No offers analyzed yet.", dialog: "Gigvanta hasn't analyzed any offers yet.")
         }
         let summary = NotificationComposer.shortSummary(for: latest, settings: model.settings)
         let spoken = NotificationComposer.spokenSummary(for: latest, settings: model.settings)

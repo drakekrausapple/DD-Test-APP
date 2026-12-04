@@ -155,7 +155,7 @@ final class InsightsAndGoalsTests: XCTestCase {
         try model.profit.addExpense(date: noon, category: .fuel, amount: dec("41.20"), note: "Fill-up", gallons: 11)
 
         let urls = try model.exportAllData()
-        XCTAssertEqual(urls.map(\.lastPathComponent), ["DashProfit-offers.csv", "DashProfit-earnings.csv", "DashProfit-trips.csv", "DashProfit-expenses.csv"])
+        XCTAssertEqual(urls.map(\.lastPathComponent), ["Gigvanta-offers.csv", "Gigvanta-earnings.csv", "Gigvanta-trips.csv", "Gigvanta-expenses.csv"])
         let contents = try urls.map { try String(contentsOf: $0, encoding: .utf8) }
         XCTAssertTrue(contents[0].hasPrefix("Date,Recommendation,Score,Payout,Miles,Merchants,Your decision"))
         XCTAssertTrue(contents[1].contains("23.75"))

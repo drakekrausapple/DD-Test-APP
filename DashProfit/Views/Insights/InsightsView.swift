@@ -98,7 +98,7 @@ struct InsightsView: View {
                 } header: {
                     DPHeader("Recommendations")
                 } footer: {
-                    Text("Based only on earnings, trips and waits you recorded. Past results don't guarantee future earnings, and DashProfit has no access to live demand.")
+                    Text("Based only on earnings, trips and waits you recorded. Past results don't guarantee future earnings, and Gigvanta has no access to live demand.")
                 }
                 Section(dp: "Best hours") {
                     HourChart(buckets: report.byHour)

@@ -144,7 +144,7 @@ final class MileageTracker: NSObject, CLLocationManagerDelegate {
             manager.requestWhenInUseAuthorization()
             return
         case .denied, .restricted:
-            problem = "Location access is off for DashProfit (or Location Services are off). Allow it in iOS Settings › DashProfit › Location, or add the trip's miles by hand."
+            problem = "Location access is off for Gigvanta (or Location Services are off). Allow it in iOS Settings › Gigvanta › Location, or add the trip's miles by hand."
             return
         default:
             break

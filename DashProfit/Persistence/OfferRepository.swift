@@ -18,7 +18,7 @@ final class OfferRepository {
         do {
             try context.save()
         } catch {
-            print("DashProfit: save failed: \(error)")
+            print("Gigvanta: save failed: \(error)")
         }
     }
 

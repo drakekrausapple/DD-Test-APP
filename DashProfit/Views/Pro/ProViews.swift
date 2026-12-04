@@ -33,7 +33,7 @@ struct ProLockCard: View {
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
-            Button("See DashProfit Pro") { showPaywall = true }
+            Button("See Gigvanta Pro") { showPaywall = true }
                 .buttonStyle(DPOutlineButtonStyle())
             RewardUnlockButton(feature: feature)
         }
@@ -103,7 +103,7 @@ struct PaywallView: View {
         return DPList {
             Section {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("DashProfit Pro")
+                    Text("Gigvanta Pro")
                         .font(.title2.weight(.bold))
                         .foregroundStyle(Theme.purple)
                     Text("Deeper insights from your own records. Everything you use today stays free.")
@@ -174,7 +174,7 @@ struct PaywallView: View {
                 Text("Subscriptions renew automatically at the price shown unless cancelled at least 24 hours before the end of the current period. Payment is charged to your Apple ID when you confirm. Manage or cancel anytime in Settings › your name › Subscriptions.")
             }
         }
-        .navigationTitle("DashProfit Pro")
+        .navigationTitle("Gigvanta Pro")
         .navigationBarTitleDisplayMode(.inline)
         .tint(Theme.purple)
         .task {
@@ -184,7 +184,7 @@ struct PaywallView: View {
             }
         }
         .manageSubscriptionsSheet(isPresented: $showManage)
-        .alert("DashProfit Pro", isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) {
+        .alert("Gigvanta Pro", isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) {
             Button("OK", role: .cancel) {}
         } message: {
             Text(message ?? "")
@@ -356,7 +356,7 @@ struct PaywallView: View {
         defer { isWorking = false }
         do {
             try await store.restore()
-            message = store.isPro ? "DashProfit Pro is active on this iPhone." : "No active DashProfit Pro subscription was found for this Apple ID."
+            message = store.isPro ? "Gigvanta Pro is active on this iPhone." : "No active Gigvanta Pro subscription was found for this Apple ID."
         } catch {
             message = "Couldn't restore purchases: \(error.localizedDescription)"
         }
@@ -371,7 +371,7 @@ struct ProSettingsSection: View {
     var body: some View {
         Section {
             NavigationLink { PaywallView() } label: {
-                SettingsRow(title: "DashProfit Pro", detail: detail, symbol: "sparkles")
+                SettingsRow(title: "Gigvanta Pro", detail: detail, symbol: "sparkles")
             }
             .onAppear { ads.refreshConsentState() }
             AdPrivacyRow()
@@ -399,15 +399,15 @@ struct PrivacyPolicyView: View {
     var body: some View {
         DPList {
             policy("Your data stays on your iPhone",
-                   "Offers, screenshots you choose to keep, earnings, trips and their routes, expenses, goals and settings are stored only on this iPhone. DashProfit has no account and no servers, and never asks for your delivery-platform login. Your data may be included in your own iPhone or iCloud backups.")
+                   "Offers, screenshots you choose to keep, earnings, trips and their routes, expenses, goals and settings are stored only on this iPhone. Gigvanta has no account and no servers, and never asks for your delivery-platform login. Your data may be included in your own iPhone or iCloud backups.")
             policy("Screenshots",
                    "Text is read from screenshots on the iPhone with Apple's Vision framework. Screenshot contents are never uploaded. Screenshots are deleted after analysis unless you turn on keeping them.")
             policy("Location",
                    "Location is used only to record the mileage of trips and, if you allow it, the place of deliveries you log (for your hotspot map). It is stored on this iPhone and never shared, including with advertisers.")
             policy("Purchases",
-                   "Subscriptions are processed by Apple. DashProfit only checks the App Store transaction on this iPhone to unlock Pro; it never sees your payment details.")
+                   "Subscriptions are processed by Apple. Gigvanta only checks the App Store transaction on this iPhone to unlock Pro; it never sees your payment details.")
             policy("Ads in the free plan",
-                   "The free plan shows ads from Google AdMob on screens about past results. When an ad loads, Google receives information such as your IP address, device and app details, ad interactions and, only if you allow tracking, your device's advertising identifier. DashProfit doesn't give Google your earnings, trips, locations or screenshots. Where required, Google's consent form lets you choose how ads are personalized; you can change your choice later in Settings › Ad Privacy Choices, and tracking in iOS Settings › Privacy & Security › Tracking. Ads never appear while a trip is recording or right after an offer check, and there are no ads with Pro.")
+                   "The free plan shows ads from Google AdMob on screens about past results. When an ad loads, Google receives information such as your IP address, device and app details, ad interactions and, only if you allow tracking, your device's advertising identifier. Gigvanta doesn't give Google your earnings, trips, locations or screenshots. Where required, Google's consent form lets you choose how ads are personalized; you can change your choice later in Settings › Ad Privacy Choices, and tracking in iOS Settings › Privacy & Security › Tracking. Ads never appear while a trip is recording or right after an offer check, and there are no ads with Pro.")
             policy("Export and delete",
                    "Settings › Data exports everything as CSV files and deletes your history, trips, expenses or all data. Deleting the app removes its data from this iPhone.")
         }

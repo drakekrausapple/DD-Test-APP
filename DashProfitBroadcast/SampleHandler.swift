@@ -36,7 +36,7 @@ final class SampleHandler: RPBroadcastSampleHandler {
     override func broadcastStarted(withSetupInfo setupInfo: [String: NSObject]?) {
         guard AppGroup.isAvailable else {
             let error = NSError(domain: "DashProfit", code: 1, userInfo: [
-                NSLocalizedDescriptionKey: "Live Scan needs DashProfit's App Group, which is not set up in this build. Use the Back Tap shortcut instead.",
+                NSLocalizedDescriptionKey: "Live Scan needs Gigvanta's App Group, which is not set up in this build. Use the Back Tap shortcut instead.",
             ])
             finishBroadcastWithError(error)
             return

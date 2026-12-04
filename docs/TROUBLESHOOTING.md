@@ -4,11 +4,11 @@ Start with the **Dashboard**. It shows the latest result, and, when a notificati
 
 ## The shortcut
 
-**"No screenshot was passed to DashProfit. Put “Take Screenshot” before this action."**
+**"No screenshot was passed to Gigvanta. Put “Take Screenshot” before this action."**
 The *Screenshot* field of *Analyze Offer Screenshot* is empty. Open the shortcut, tap the field and choose the **Screenshot** variable from *Take Screenshot* (or **Shortcut Input** for the share-sheet version).
 
 **A box asks for the payout (Cancel / Done) and nothing happens after Done.**
-Back Tap is running DashProfit's built-in **Offer by Voice** shortcut (named *Check Offer* in builds before this change), which asks you to type the payout and miles. Build your own two-action **Scan Offer** shortcut ([SHORTCUTS.md](SHORTCUTS.md)) and pick that in Settings › Accessibility › Touch › Back Tap.
+Back Tap is running Gigvanta's built-in **Offer by Voice** shortcut (named *Check Offer* in builds before this change), which asks you to type the payout and miles. Build your own two-action **Scan Offer** shortcut ([SHORTCUTS.md](SHORTCUTS.md)) and pick that in Settings › Accessibility › Touch › Back Tap.
 
 **The shortcut asks you to pick a file or a screenshot.**
 The *Screenshot* field of *Analyze Offer Screenshot* isn't connected to *Take Screenshot*. Open the shortcut, tap the field and choose the **Screenshot** variable.
@@ -16,11 +16,11 @@ The *Screenshot* field of *Analyze Offer Screenshot* isn't connected to *Take Sc
 **iOS asks every time whether the shortcut may share the screenshot.**
 Run the shortcut once from the Shortcuts app and choose **Always Allow**. If you chose *Allow Once* before, go to the shortcut's details (ⓘ) › Privacy and reset it.
 
-**"DashProfit could not read that image."**
+**"Gigvanta could not read that image."**
 The image couldn't be decoded. This happens with unusual formats or a damaged file. Take a fresh screenshot.
 
-**The DashProfit actions are missing in Shortcuts.**
-Open DashProfit once after installing or updating it. iOS registers an app's actions on first launch. If they still don't appear, restart the iPhone.
+**The Gigvanta actions are missing in Shortcuts.**
+Open Gigvanta once after installing or updating it. iOS registers an app's actions on first launch. If they still don't appear, restart the iPhone.
 
 **Back Tap does nothing.**
 - Check Settings › Accessibility › Touch › Back Tap, and that the shortcut's name is selected (not just *Screenshot*).
@@ -28,33 +28,33 @@ Open DashProfit once after installing or updating it. iOS registers an app's act
 - Back Tap doesn't work while the screen is off.
 
 **The shortcut runs, but I get nothing.**
-DashProfit shows an alert with the result whenever iOS won't show its notification, so seeing nothing at all usually means the shortcut never reached DashProfit. Check that the Action Button or Back Tap is set to **Scan Offer** and that its *Screenshot* field is connected (see above). Then open DashProfit: the Dashboard shows the latest result, if there is one.
+Gigvanta shows an alert with the result whenever iOS won't show its notification, so seeing nothing at all usually means the shortcut never reached Gigvanta. Check that the Action Button or Back Tap is set to **Scan Offer** and that its *Screenshot* field is connected (see above). Then open Gigvanta: the Dashboard shows the latest result, if there is one.
 
 **The result appears as an alert instead of a notification.**
-iOS isn't allowing DashProfit's notifications. The alert says why. Allow them in iOS Settings › Notifications › DashProfit, or tap **Allow notifications** on the Dashboard.
+iOS isn't allowing Gigvanta's notifications. The alert says why. Allow them in iOS Settings › Notifications › Gigvanta, or tap **Allow notifications** on the Dashboard.
 
 ## Notifications
 
 | What you see | Fix |
 |---|---|
-| Dashboard: "Notifications are not allowed…" | iOS Settings › Notifications › DashProfit › Allow Notifications |
-| Dashboard: "Allow notifications in DashProfit…" | Tap **Allow notifications** on the Dashboard |
-| Dashboard: "DashProfit notifications are turned off in Settings." | DashProfit › Settings › Notifications › *Send notifications* |
+| Dashboard: "Notifications are not allowed…" | iOS Settings › Notifications › Gigvanta › Allow Notifications |
+| Dashboard: "Allow notifications in Gigvanta…" | Tap **Allow notifications** on the Dashboard |
+| Dashboard: "Gigvanta notifications are turned off in Settings." | Gigvanta › Settings › Notifications › *Send notifications* |
 | Dashboard: "iOS could not show the notification: …" | An iOS error. Restart the iPhone; if it repeats, reinstall |
 | The shortcut's result starts with "Already analyzed:" and no notification appears | Working as intended: the same offer was analyzed within the duplicate window (180 s by default, Settings › Scoring) |
-| Only some verdicts notify | DashProfit › Settings › Notifications: the ACCEPT / CONSIDER / DECLINE / Verification switches |
+| Only some verdicts notify | Gigvanta › Settings › Notifications: the ACCEPT / CONSIDER / DECLINE / Verification switches |
 
 The same explanations are added to the text that *Analyze Offer Screenshot* returns, so a *Show Result* or *Speak Text* step shows them too.
 
 **The result shows on the Dashboard, but no banner appears while driving.**
-A Focus mode (Driving, Do Not Disturb) is silencing DashProfit. Add DashProfit under *Settings › Focus › (Focus) › Apps*, or enable Time Sensitive ([PERMISSIONS.md](PERMISSIONS.md#enabling-time-sensitive)). Also check that *Banners* is on under iOS Settings › Notifications › DashProfit.
+A Focus mode (Driving, Do Not Disturb) is silencing Gigvanta. Add Gigvanta under *Settings › Focus › (Focus) › Apps*, or enable Time Sensitive ([PERMISSIONS.md](PERMISSIONS.md#enabling-time-sensitive)). Also check that *Banners* is on under iOS Settings › Notifications › Gigvanta.
 
 **I want results without notifications.** Use *Analyze Offer Screenshot and Show Result*, or add *Speak Text* after *Analyze Offer Screenshot* ([SHORTCUTS.md](SHORTCUTS.md)).
 
 ## Recognition (OCR)
 
 **I often get "VERIFY — Check Offer Details".**
-DashProfit asks you to verify instead of guessing when it isn't sure about the payout or the miles.
+Gigvanta asks you to verify instead of guessing when it isn't sure about the payout or the miles.
 - Trigger the shortcut only when the whole offer card is visible: no Control Center, notification banner or keyboard over it.
 - In Settings › Screenshots and Privacy, keep **Text recognition** on *Accurate*.
 - iOS *Display Zoom* and very large text sizes can push parts of the offer off screen.
@@ -65,7 +65,7 @@ DashProfit asks you to verify instead of guessing when it isn't sure about the p
 Open the offer in History and tap **Correct Values and Re-analyze** (or **Verify Offer Details** for a VERIFY result). Correct the value; the result is recalculated right away. The parser only accepts a payout with a `$` (or a 2-decimal amount next to "Guaranteed"), and miles only with a mile unit, so minutes can't be mistaken for miles. If your offer screen looks different from the samples, the recognized text in History shows what was read.
 
 **The time looks wrong.**
-"Deliver by" times are read against the iPhone's clock. If the shown time is implausible (shorter than half the driving time, or more than 5 hours), DashProfit estimates the time from the distance and lowers its confidence. The result screen labels the time *from the offer + extras* or *estimated*.
+"Deliver by" times are read against the iPhone's clock. If the shown time is implausible (shorter than half the driving time, or more than 5 hours), Gigvanta estimates the time from the distance and lowers its confidence. The result screen labels the time *from the offer + extras* or *estimated*.
 
 ## Results
 
@@ -86,7 +86,7 @@ A restaurant needs 3 recorded waits before its history replaces the default. Unt
 | Problem | Cause and fix |
 |---|---|
 | "Live Scan is unavailable in this build because the App Group is not set up" | The app was signed without the App Group, which is common with free Apple IDs. See [INSTALLATION.md](INSTALLATION.md#free-apple-id-personal-team). Use the Back Tap shortcut instead |
-| *DashProfit Live Scan* is missing from the broadcast list | The extension wasn't installed. Build the **DashProfit** scheme (it embeds the extension) and reinstall |
+| *Gigvanta Live Scan* is missing from the broadcast list | The extension wasn't installed. Build the **Gigvanta** scheme (it embeds the extension) and reinstall |
 | The broadcast stops right away with an App Group error | Same as the first row |
 | The broadcast stops after a while | iOS ended it: screen lock, memory pressure, or a phone call. Start it again |
 | It runs but never notifies | Live Scan only reads screens with strong offer evidence (payout, miles and offer words). If the Dasher app protects its screen from capture, Live Scan sees black frames; only a test on your iPhone can tell. Status on the Live Scan screen shows the last thing it saw |
@@ -107,6 +107,6 @@ A restaurant needs 3 recorded waits before its history replaces the default. Unt
 ## Data
 
 **Settings › Data shows "Storage problem".**
-History couldn't be opened, so DashProfit keeps it in memory for this session. Settings remain. If it persists after a restart, use **Reset Everything**, which deletes history.
+History couldn't be opened, so Gigvanta keeps it in memory for this session. Settings remain. If it persists after a restart, use **Reset Everything**, which deletes history.
 
 **I want to start over.** Settings › Data › Reset Everything, or delete the app.

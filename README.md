@@ -1,6 +1,8 @@
-# DashProfit
+# Gigvanta
 
-DashProfit is a native iPhone app for delivery drivers. It reads a DoorDash offer and quickly tells you **ACCEPT**, **CONSIDER** or **DECLINE**, with the reasons, in a short notification you can read at a glance.
+Gigvanta is a native iPhone app for delivery drivers. It reads a DoorDash offer and quickly tells you **ACCEPT**, **CONSIDER** or **DECLINE**, with the reasons, in a short notification you can read at a glance.
+
+The code, Xcode project, targets and bundle identifiers keep the original working name, DashProfit, so existing installs keep their data and shortcuts. Everything a user sees says Gigvanta.
 
 It is **advisory only**. It never taps Accept or Decline, never controls or reads the Dasher app directly, never logs in to DoorDash, never calls DoorDash's servers and never sends your screenshots anywhere. All text recognition and every calculation run on the iPhone, and the decision engine works offline.
 
@@ -11,22 +13,22 @@ $28.50/hr estimated gross
 $8.10 estimated net profit
 ```
 
-## How an offer gets into DashProfit
+## How an offer gets into Gigvanta
 
-iOS does not let one app read another app's screen or notifications in the background (see [docs/FEASIBILITY.md](docs/FEASIBILITY.md)). DashProfit uses only documented iOS features, from fastest to slowest:
+iOS does not let one app read another app's screen or notifications in the background (see [docs/FEASIBILITY.md](docs/FEASIBILITY.md)). Gigvanta uses only documented iOS features, from fastest to slowest:
 
 | Method | What you do | Notes |
 |---|---|---|
-| **Back Tap / Action Button shortcut** (recommended) | Double-tap the back of the phone while an offer is on screen | Shortcuts takes a screenshot and passes it to DashProfit's App Intent in the background; the result arrives as a notification. [Setup](docs/SHORTCUTS.md) |
-| **Siri** | "Hey Siri, Scan Offer" (runs the same shortcut) or "Check an offer in DashProfit" (Siri asks for the payout and miles) | Hands-free |
+| **Back Tap / Action Button shortcut** (recommended) | Double-tap the back of the phone while an offer is on screen | Shortcuts takes a screenshot and passes it to Gigvanta's App Intent in the background; the result arrives as a notification. [Setup](docs/SHORTCUTS.md) |
+| **Siri** | "Hey Siri, Scan Offer" (runs the same shortcut) or "Check an offer in Gigvanta" (Siri asks for the payout and miles) | Hands-free |
 | **Share sheet** | Share a screenshot to the "Scan Offer" shortcut | [Setup](docs/SHORTCUTS.md#share-sheet) |
-| **Import / paste a screenshot** | In DashProfit: Import Screenshot or Paste | |
+| **Import / paste a screenshot** | In Gigvanta: Import Screenshot or Paste | |
 | **Manual entry** | Type the payout and miles (more fields are optional) | Always available |
-| **Live Scan (beta, opt-in)** | Start an iOS screen broadcast to DashProfit's own on-device extension | Notifies without any tap, but has limits that must be tested on your iPhone. [Details](docs/FEASIBILITY.md#live-scan-replaykit-broadcast-extension) |
+| **Live Scan (beta, opt-in)** | Start an iOS screen broadcast to Gigvanta's own on-device extension | Notifies without any tap, but has limits that must be tested on your iPhone. [Details](docs/FEASIBILITY.md#live-scan-replaykit-broadcast-extension) |
 
 ## Features
 
-- **On-device OCR** with Apple Vision. A layout-aware parser reads the payout, miles, restaurant(s), pickups and drop-offs, time or deliver-by, shopping/items, add-on and destination. Units decide what a number is, so minutes are never read as miles and miles never as dollars. If payout or mileage is uncertain, DashProfit asks you to **verify** instead of guessing.
+- **On-device OCR** with Apple Vision. A layout-aware parser reads the payout, miles, restaurant(s), pickups and drop-offs, time or deliver-by, shopping/items, add-on and destination. Units decide what a number is, so minutes are never read as miles and miles never as dollars. If payout or mileage is uncertain, Gigvanta asks you to **verify** instead of guessing.
 - **Deterministic decision engine** using `Decimal` money: effective $/mile including the drive back, vehicle cost, net profit, gross and net hourly, and a weighted 0–100 score. Hard requirements (default $1.50/mi minimum and $5.00 minimum payout) always override the score. See [docs/DECISION_ENGINE.md](docs/DECISION_ENGINE.md).
 - **Return-trip intelligence** from your preferred and outlying areas and hotspots (keywords, ZIP codes or map locations).
 - **Restaurant learning** from waits you record: recency-weighted median waits, your Fast/Average/Slow/Avoid ratings, and actual hourly pay per restaurant.
@@ -62,7 +64,7 @@ docs/                          Installation, Shortcuts, permissions, troubleshoo
 
 Full steps, including free Apple ID accounts, are in [docs/INSTALLATION.md](docs/INSTALLATION.md).
 
-**No Mac?** GitHub Actions builds an installable `DashProfit.ipa` on every push. Install it from a Windows PC with Sideloadly ([steps](docs/INSTALLATION.md#without-a-mac-sideload-from-a-windows-pc-or-an-older-mac)). For something you can use right away with no install at all, build the [Quick Offer Check shortcut](docs/QUICK_SHORTCUT.md).
+**No Mac?** GitHub Actions builds an installable `Gigvanta.ipa` on every push. Install it from a Windows PC with Sideloadly ([steps](docs/INSTALLATION.md#without-a-mac-sideload-from-a-windows-pc-or-an-older-mac)). For something you can use right away with no install at all, build the [Quick Offer Check shortcut](docs/QUICK_SHORTCUT.md).
 
 ## Tests
 
@@ -87,4 +89,4 @@ See [docs/TESTING.md](docs/TESTING.md) for what each suite covers, the current v
 - [Testing and physical-device checklist](docs/TESTING.md)
 - [Troubleshooting](docs/TROUBLESHOOTING.md)
 
-DashProfit is an independent tool. It is not affiliated with or endorsed by DoorDash. Set it up so you never need to handle the phone while driving.
+Gigvanta is an independent tool. It is not affiliated with or endorsed by DoorDash. Set it up so you never need to handle the phone while driving.

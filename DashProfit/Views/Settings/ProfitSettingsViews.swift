@@ -152,7 +152,7 @@ struct GoalsSettingsView: View {
             } header: {
                 DPHeader("Savings")
             } footer: {
-                Text("A suggestion for money to put aside (for example for taxes). DashProfit doesn't move money.")
+                Text("A suggestion for money to put aside (for example for taxes). Gigvanta doesn't move money.")
             }
             Section {
                 Toggle("Goal notifications", isOn: $model.profitSettings.goals.notificationsEnabled)
@@ -214,7 +214,7 @@ struct TrackingSettingsView: View {
                     DPHeader("Automatic trips")
                 } footer: {
                     if model.profitSettings.tracking.autoDetectTrips {
-                        Text("Automatic trips are paused because DashProfit Pro isn't active. Start and end trips yourself on the Mileage tab.")
+                        Text("Automatic trips are paused because Gigvanta Pro isn't active. Start and end trips yourself on the Mileage tab.")
                     }
                 }
             } else {
@@ -243,7 +243,7 @@ struct TrackingSettingsView: View {
                 DPHeader("Automatic trips")
             } footer: {
                 if model.profitSettings.tracking.autoDetectTrips && tracker.authorization != .authorizedAlways {
-                    Text("Needs Location set to Always in iOS Settings › DashProfit › Location. Until then, start trips yourself.")
+                    Text("Needs Location set to Always in iOS Settings › Gigvanta › Location. Until then, start trips yourself.")
                         .foregroundStyle(Theme.consider)
                 } else {
                     Text("Uses iOS significant-location changes and briefly runs GPS to confirm driving. The first few hundred meters of a drive can be missed. Off by default.")
@@ -299,7 +299,7 @@ struct TaxSettingsView: View {
             } header: {
                 DPHeader("Business mileage rate")
             } footer: {
-                Text("Enter the standard mileage rate published for your tax year (in the US, by the IRS). DashProfit doesn't include a rate because it changes every year.")
+                Text("Enter the standard mileage rate published for your tax year (in the US, by the IRS). Gigvanta doesn't include a rate because it changes every year.")
             }
             Section {
                 Text("Mileage deduction figures are estimates: business miles × the rate you enter. They are not tax savings or tax advice, and your actual deduction depends on your records and tax situation. Ask a tax professional.")
@@ -332,7 +332,7 @@ struct PlatformsSettingsView: View {
                     }
                 }
             } footer: {
-                Text("Preselected when you log earnings. DashProfit never connects to any platform; you type every amount.")
+                Text("Preselected when you log earnings. Gigvanta never connects to any platform; you type every amount.")
             }
             Section {
                 ForEach(model.profitSettings.customPlatforms, id: \.self) { name in

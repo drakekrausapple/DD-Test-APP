@@ -12,7 +12,7 @@ final class LocationProvider: NSObject, CLLocationManagerDelegate {
 
         var errorDescription: String? {
             switch self {
-            case .denied: return "Location access is off for DashProfit. You can allow it in iOS Settings › DashProfit › Location, or place the pin on the map instead."
+            case .denied: return "Location access is off for Gigvanta. You can allow it in iOS Settings › Gigvanta › Location, or place the pin on the map instead."
             case .unavailable: return "Your location could not be determined right now."
             }
         }

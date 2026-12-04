@@ -17,7 +17,7 @@ struct RestaurantsView: View {
     var body: some View {
         DPList {
             Section {
-                Text("DashProfit uses your own recorded waits. Until a restaurant has \(model.settings.restaurantMinimumSamples) visits, it uses the default wait (\(Fmt.minutes(model.settings.defaultRestaurantWaitMinutes))) adjusted by your rating.")
+                Text("Gigvanta uses your own recorded waits. Until a restaurant has \(model.settings.restaurantMinimumSamples) visits, it uses the default wait (\(Fmt.minutes(model.settings.defaultRestaurantWaitMinutes))) adjusted by your rating.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

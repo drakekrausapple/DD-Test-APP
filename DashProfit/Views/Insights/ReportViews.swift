@@ -243,10 +243,10 @@ struct ReportsView: View {
         let stamp = ExportWriter.fileStamp(interval)
         do {
             let urls = try ExportWriter.write([
-                ("DashProfit-summary-\(stamp).csv", ReportBuilder.summaryCSV(summary, platforms: platforms, settings: model.profitSettings, title: title)),
-                ("DashProfit-earnings-\(stamp).csv", ReportBuilder.earningsCSV(earnings.filter { inRange($0.date) })),
-                ("DashProfit-trips-\(stamp).csv", ReportBuilder.tripsCSV(trips.filter { inRange($0.start) }, notes: tripNotes)),
-                ("DashProfit-expenses-\(stamp).csv", ReportBuilder.expensesCSV(expenses.filter { inRange($0.date) }, notes: expenseNotes)),
+                ("Gigvanta-summary-\(stamp).csv", ReportBuilder.summaryCSV(summary, platforms: platforms, settings: model.profitSettings, title: title)),
+                ("Gigvanta-earnings-\(stamp).csv", ReportBuilder.earningsCSV(earnings.filter { inRange($0.date) })),
+                ("Gigvanta-trips-\(stamp).csv", ReportBuilder.tripsCSV(trips.filter { inRange($0.start) }, notes: tripNotes)),
+                ("Gigvanta-expenses-\(stamp).csv", ReportBuilder.expensesCSV(expenses.filter { inRange($0.date) }, notes: expenseNotes)),
             ])
             export = ExportFiles(urls: urls)
         } catch {

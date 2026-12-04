@@ -446,12 +446,12 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Config/DashProfit-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = DashProfit;
+				INFOPLIST_KEY_CFBundleDisplayName = Gigvanta;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
-				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "Always access lets DashProfit detect work drives automatically and keep recording a trip if iOS closes the app. Locations stay on this iPhone.";
-				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "DashProfit uses your location to record the business miles of trips you start, and when you tap Use My Current Location. Locations stay on this iPhone.";
-				INFOPLIST_KEY_NSUserTrackingUsageDescription = "Lets Google AdMob show more relevant ads in the free plan. DashProfit never shares your earnings, trips, locations or screenshots.";
+				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "Always access lets Gigvanta detect work drives automatically and keep recording a trip if iOS closes the app. Locations stay on this iPhone.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Gigvanta uses your location to record the business miles of trips you start, and when you tap Use My Current Location. Locations stay on this iPhone.";
+				INFOPLIST_KEY_NSUserTrackingUsageDescription = "Lets Google AdMob show more relevant ads in the free plan. Gigvanta never shares your earnings, trips, locations or screenshots.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -484,12 +484,12 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Config/DashProfit-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = DashProfit;
+				INFOPLIST_KEY_CFBundleDisplayName = Gigvanta;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
-				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "Always access lets DashProfit detect work drives automatically and keep recording a trip if iOS closes the app. Locations stay on this iPhone.";
-				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "DashProfit uses your location to record the business miles of trips you start, and when you tap Use My Current Location. Locations stay on this iPhone.";
-				INFOPLIST_KEY_NSUserTrackingUsageDescription = "Lets Google AdMob show more relevant ads in the free plan. DashProfit never shares your earnings, trips, locations or screenshots.";
+				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "Always access lets Gigvanta detect work drives automatically and keep recording a trip if iOS closes the app. Locations stay on this iPhone.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Gigvanta uses your location to record the business miles of trips you start, and when you tap Use My Current Location. Locations stay on this iPhone.";
+				INFOPLIST_KEY_NSUserTrackingUsageDescription = "Lets Google AdMob show more relevant ads in the free plan. Gigvanta never shares your earnings, trips, locations or screenshots.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -520,7 +520,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Config/DashProfitBroadcast-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "DashProfit Live Scan";
+				INFOPLIST_KEY_CFBundleDisplayName = "Gigvanta Live Scan";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -547,7 +547,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Config/DashProfitBroadcast-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "DashProfit Live Scan";
+				INFOPLIST_KEY_CFBundleDisplayName = "Gigvanta Live Scan";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",

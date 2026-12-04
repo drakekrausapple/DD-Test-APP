@@ -466,10 +466,10 @@ final class AppModel {
         let trips = profit.trips()
         let expenses = profit.expenses()
         return try ExportWriter.write([
-            ("DashProfit-offers.csv", offersCSV),
-            ("DashProfit-earnings.csv", ReportBuilder.earningsCSV(profit.earningFacts())),
-            ("DashProfit-trips.csv", ReportBuilder.tripsCSV(trips.map(\.fact), notes: Dictionary(trips.map { ($0.id, $0.note) }, uniquingKeysWith: { first, _ in first }))),
-            ("DashProfit-expenses.csv", ReportBuilder.expensesCSV(expenses.map(\.fact), notes: Dictionary(expenses.map { ($0.id, $0.note) }, uniquingKeysWith: { first, _ in first }))),
+            ("Gigvanta-offers.csv", offersCSV),
+            ("Gigvanta-earnings.csv", ReportBuilder.earningsCSV(profit.earningFacts())),
+            ("Gigvanta-trips.csv", ReportBuilder.tripsCSV(trips.map(\.fact), notes: Dictionary(trips.map { ($0.id, $0.note) }, uniquingKeysWith: { first, _ in first }))),
+            ("Gigvanta-expenses.csv", ReportBuilder.expensesCSV(expenses.map(\.fact), notes: Dictionary(expenses.map { ($0.id, $0.note) }, uniquingKeysWith: { first, _ in first }))),
         ])
     }
 

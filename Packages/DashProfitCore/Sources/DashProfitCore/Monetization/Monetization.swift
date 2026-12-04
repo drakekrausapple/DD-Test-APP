@@ -1,7 +1,7 @@
 import Foundation
 
 /// App Store product identifiers. Create subscriptions with exactly these IDs in App
-/// Store Connect (one subscription group, "DashProfit Pro").
+/// Store Connect (one subscription group, "Gigvanta Pro").
 public enum ProProducts {
     public static let monthly = "dashprofit.pro.monthly"
     public static let yearly = "dashprofit.pro.yearly"
@@ -41,7 +41,7 @@ public enum ProFeature: String, CaseIterable, Sendable, Identifiable {
         case .advancedReports: return "Reports for a whole year or any date range."
         case .csvExport: return "Export a report period as CSV for a spreadsheet or tax preparer."
         case .weeklyReports: return "A weekly summary comparing last week with the week before, with a Monday reminder."
-        case .adFree: return "No banner ads anywhere in DashProfit."
+        case .adFree: return "No banner ads anywhere in Gigvanta."
         }
     }
 
@@ -329,7 +329,7 @@ public enum AdPolicy {
 
     public static func explanation(_ reason: AdBlockReason) -> String {
         switch reason {
-        case .pro: return "No ads with DashProfit Pro."
+        case .pro: return "No ads with Gigvanta Pro."
         case .notConfigured: return "Ads are not available in this build."
         case .noConsent: return "Ads need your consent choice first."
         case .driving: return "Ads are paused while a trip is being recorded."

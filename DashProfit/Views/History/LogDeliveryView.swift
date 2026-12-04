@@ -73,7 +73,7 @@ struct LogDeliveryView: View {
                     } header: {
                         DPHeader("Wait at the restaurant")
                     } footer: {
-                        Text("From arriving to having the order. Optional, but it is how DashProfit learns which restaurants are slow.")
+                        Text("From arriving to having the order. Optional, but it is how Gigvanta learns which restaurants are slow.")
                     }
                 }
 

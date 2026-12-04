@@ -20,11 +20,11 @@
       "localizations" : [
         {
           "description" : "",
-          "displayName" : "DashProfit Pro",
+          "displayName" : "Gigvanta Pro",
           "locale" : "en_US"
         }
       ],
-      "name" : "DashProfit Pro",
+      "name" : "Gigvanta Pro",
       "subscriptions" : [
         {
           "adHocOffers" : [
@@ -41,7 +41,7 @@
           "localizations" : [
             {
               "description" : "All Pro features, billed yearly",
-              "displayName" : "DashProfit Pro Yearly",
+              "displayName" : "Gigvanta Pro Yearly",
               "locale" : "en_US"
             }
           ],
@@ -66,7 +66,7 @@
           "localizations" : [
             {
               "description" : "All Pro features, billed monthly",
-              "displayName" : "DashProfit Pro Monthly",
+              "displayName" : "Gigvanta Pro Monthly",
               "locale" : "en_US"
             }
           ],

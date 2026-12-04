@@ -1,6 +1,6 @@
 # Sample offers and their results
 
-These samples are built into DashProfit (Settings › Sample Offers) and are checked by the unit tests and by CI. They use the **default settings** plus three demo areas that the samples refer to:
+These samples are built into Gigvanta (Settings › Sample Offers) and are checked by the unit tests and by CI. They use the **default settings** plus three demo areas that the samples refer to:
 
 | Area | Kind | Return miles |
 |---|---|---|

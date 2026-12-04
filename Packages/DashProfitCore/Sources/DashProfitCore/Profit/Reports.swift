@@ -223,7 +223,7 @@ public enum ReportBuilder {
 
     /// Short plain-text summary for the share sheet.
     public static func shareText(_ summary: ProfitSummary, platforms: [PlatformTotal], settings: ProfitSettings, title: String) -> String {
-        var lines = ["DashProfit summary · \(title)", ""]
+        var lines = ["Gigvanta summary · \(title)", ""]
         lines.append("Gross: \(Fmt.money(summary.gross)) from \(summary.deliveries) deliveries")
         lines.append("Estimated net: \(Fmt.money(summary.estimatedNet))")
         lines.append("Business miles: \(Fmt.miles(summary.businessMiles))")

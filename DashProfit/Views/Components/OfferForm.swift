@@ -87,7 +87,7 @@ struct OfferFormSections: View {
         } header: {
             DPHeader("Offer")
         } footer: {
-            Text("Use the guaranteed amount shown on the offer. DashProfit never assumes extra tips.")
+            Text("Use the guaranteed amount shown on the offer. Gigvanta never assumes extra tips.")
         }
 
         Section(dp: "Pickup and drop-off") {

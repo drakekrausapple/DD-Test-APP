@@ -1,6 +1,6 @@
 # Quick Offer Check: a shortcut you can build without installing anything
 
-This is a stopgap until DashProfit is installed. You build it once in the **Shortcuts** app on the iPhone and trigger it with Back Tap, like DashProfit's own shortcut.
+This is a stopgap until Gigvanta is installed. You build it once in the **Shortcuts** app on the iPhone and trigger it with Back Tap, like Gigvanta's own shortcut.
 
 **What it does:** takes a screenshot, reads it with the iPhone's built-in text recognition, finds the payout and the miles, and shows a notification:
 
@@ -9,9 +9,9 @@ ACCEPT
 $9.5 | 4.0 mi | $2.38/mi
 ```
 
-**Rules** (DashProfit's defaults): DECLINE under $1.50/mi or under a $5 payout, ACCEPT at $2.00/mi or more, otherwise CONSIDER.
+**Rules** (Gigvanta's defaults): DECLINE under $1.50/mi or under a $5 payout, ACCEPT at $2.00/mi or more, otherwise CONSIDER.
 
-**What it can't do:** no score, no hourly or net-profit estimate, no return trip, no history or restaurant learning. Its reading is much simpler than DashProfit's: it takes the largest dollar amount and the largest mileage on the screen. **Always check the numbers it shows.** If they're wrong, decide yourself.
+**What it can't do:** no score, no hourly or net-profit estimate, no return trip, no history or restaurant learning. Its reading is much simpler than Gigvanta's: it takes the largest dollar amount and the largest mileage on the screen. **Always check the numbers it shows.** If they're wrong, decide yourself.
 
 ## Build it (about 10 minutes)
 
@@ -77,4 +77,4 @@ Tip: to type `\` and `$` on the iPhone keyboard, tap **123**, then **#+=**.
 
 If it keeps picking the wrong dollar amount on your offers, change **Maximum** in step 8 to **Minimum**, or replace that action with **Get Item from List** › **First Item**. The notification always shows what it read.
 
-When DashProfit is installed, switch Back Tap to the full **Scan Offer** shortcut ([SHORTCUTS.md](SHORTCUTS.md)).
+When Gigvanta is installed, switch Back Tap to the full **Scan Offer** shortcut ([SHORTCUTS.md](SHORTCUTS.md)).

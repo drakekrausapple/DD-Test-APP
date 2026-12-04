@@ -67,7 +67,7 @@ struct SettingsView: View {
                         SettingsRow(title: "Sample Offers", detail: "See how each kind of offer is judged", symbol: "list.bullet.clipboard")
                     }
                     NavigationLink { AboutView() } label: {
-                        SettingsRow(title: "About and Limitations", detail: "What DashProfit can and cannot do", symbol: "info.circle")
+                        SettingsRow(title: "About and Limitations", detail: "What Gigvanta can and cannot do", symbol: "info.circle")
                     }
                     NavigationLink { DataSettingsView() } label: {
                         SettingsRow(title: "Data", detail: "Delete and reset", symbol: "externaldrive")
@@ -176,7 +176,7 @@ struct TimeSettingsView: View {
             } header: {
                 DPHeader("Driving and stops")
             } footer: {
-                Text("When the offer shows its own time estimate, DashProfit uses it and only adds what the offer cannot know (extra wait at slow restaurants, the drive back).")
+                Text("When the offer shows its own time estimate, Gigvanta uses it and only adds what the offer cannot know (extra wait at slow restaurants, the drive back).")
             }
             Section(dp: "Shopping orders") {
                 DecimalField(title: "Base shopping time", value: $model.settings.shoppingBaseMinutes, suffix: "min", fractionDigits: 1, range: 0...120)
@@ -271,9 +271,9 @@ struct NotificationSettingsView: View {
             } header: {
                 DPHeader("Permission")
             } footer: {
-                Text("Without permission, results still appear in DashProfit and as the Shortcut's result. Use the “Analyze Offer Screenshot and Show Result” Shortcut action to see results without notifications.")
+                Text("Without permission, results still appear in Gigvanta and as the Shortcut's result. Use the “Analyze Offer Screenshot and Show Result” Shortcut action to see results without notifications.")
             }
-            Section(dp: "DashProfit notifications") {
+            Section(dp: "Gigvanta notifications") {
                 Toggle("Send notifications", isOn: $model.preferences.enabled)
                 Toggle("ACCEPT results", isOn: $model.preferences.notifyOnAccept)
                 Toggle("CONSIDER results", isOn: $model.preferences.notifyOnConsider)
@@ -288,7 +288,7 @@ struct NotificationSettingsView: View {
             } header: {
                 DPHeader("Style")
             } footer: {
-                Text("Focus modes can silence DashProfit; allow it in your Driving Focus. Time Sensitive only breaks through Focus if the app was built with the Time Sensitive Notifications capability (see docs/PERMISSIONS.md) and you allow it in iOS Settings.")
+                Text("Focus modes can silence Gigvanta; allow it in your Driving Focus. Time Sensitive only breaks through Focus if the app was built with the Time Sensitive Notifications capability (see docs/PERMISSIONS.md) and you allow it in iOS Settings.")
             }
         }
         .navigationTitle("Notifications")
@@ -385,7 +385,7 @@ struct DataSettingsView: View {
         .confirmationDialog("Delete all analyzed offers?", isPresented: $confirmHistory, titleVisibility: .visible) {
             Button("Delete History", role: .destructive) { model.deleteAllHistory() }
         }
-        .confirmationDialog("Reset DashProfit completely?", isPresented: $confirmReset, titleVisibility: .visible) {
+        .confirmationDialog("Reset Gigvanta completely?", isPresented: $confirmReset, titleVisibility: .visible) {
             Button("Reset Everything", role: .destructive) { model.resetEverything() }
         }
         .confirmationDialog("Delete all trips and routes?", isPresented: $confirmTrips, titleVisibility: .visible) {

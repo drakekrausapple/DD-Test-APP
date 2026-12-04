@@ -90,10 +90,10 @@ public enum NotificationDecision: Equatable, Sendable {
         switch self {
         case .deliver: return "Notification sent."
         case .suppressedDuplicate: return "Same offer as a moment ago — no new notification."
-        case .disabledByUser: return "DashProfit notifications are turned off in Settings."
+        case .disabledByUser: return "Gigvanta notifications are turned off in Settings."
         case .filteredByPreference: return "Notifications for this recommendation type are turned off."
-        case .permissionDenied: return "Notifications are not allowed. Enable them in iOS Settings › Notifications › DashProfit."
-        case .permissionNotDetermined: return "Allow notifications in DashProfit to get alerts while driving."
+        case .permissionDenied: return "Notifications are not allowed. Enable them in iOS Settings › Notifications › Gigvanta."
+        case .permissionNotDetermined: return "Allow notifications in Gigvanta to get alerts while driving."
         case .deliveryFailed(let message): return "iOS could not show the notification: \(message)"
         }
     }

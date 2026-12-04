@@ -9,16 +9,16 @@ struct ShortcutGuideView: View {
     var body: some View {
         DPList {
             Section {
-                Text("iOS does not let any app read another app's screen in the background. The supported way to check an offer without leaving the Dasher app is a Shortcut that takes a screenshot and hands it to DashProfit, triggered by Back Tap or the Action Button. Everything runs on this iPhone.")
+                Text("iOS does not let any app read another app's screen in the background. The supported way to check an offer without leaving the Dasher app is a Shortcut that takes a screenshot and hands it to Gigvanta, triggered by Back Tap or the Action Button. Everything runs on this iPhone.")
                     .font(.subheadline)
             }
 
             Section(dp: "1. Create the shortcut") {
                 GuideStep(number: 1, text: "Open the Shortcuts app and tap + to create a new shortcut.")
                 GuideStep(number: 2, text: "Add the action “Take Screenshot”.")
-                GuideStep(number: 3, text: "Add the action “Analyze Offer Screenshot” from DashProfit. Its Screenshot field should show the “Screenshot” from step 2.")
+                GuideStep(number: 3, text: "Add the action “Analyze Offer Screenshot” from Gigvanta. Its Screenshot field should show the “Screenshot” from step 2.")
                 GuideStep(number: 4, text: "Name the shortcut “Scan Offer” and tap Done.")
-                GuideStep(number: 5, text: "Run it once from the Shortcuts app. When iOS asks whether “Scan Offer” may share the screenshot with DashProfit, choose Always Allow.")
+                GuideStep(number: 5, text: "Run it once from the Shortcuts app. When iOS asks whether “Scan Offer” may share the screenshot with Gigvanta, choose Always Allow.")
                 Button("Open Shortcuts") {
                     if let url = URL(string: "shortcuts://create-shortcut") { openURL(url) }
                 }
@@ -28,7 +28,7 @@ struct ShortcutGuideView: View {
                 GuideStep(number: 1, text: "Back Tap (iPhone 8 and later): Settings › Accessibility › Touch › Back Tap › Double Tap › Scan Offer.")
                 GuideStep(number: 2, text: "Action Button (iPhone 15 Pro and later): Settings › Action Button › Shortcut › Scan Offer.")
                 GuideStep(number: 3, text: "Siri: say “Hey Siri, Scan Offer” while the offer is on screen.")
-                GuideStep(number: 4, text: "Pick the shortcut you made, “Scan Offer”. DashProfit's built-in “Offer by Voice” asks you to type the payout instead of reading the screen.")
+                GuideStep(number: 4, text: "Pick the shortcut you made, “Scan Offer”. Gigvanta's built-in “Offer by Voice” asks you to type the payout instead of reading the screen.")
             }
 
             Section {
@@ -40,15 +40,15 @@ struct ShortcutGuideView: View {
             }
 
             Section {
-                GuideStep(number: 1, text: "Allow DashProfit notifications so the result appears on top of the Dasher app.")
+                GuideStep(number: 1, text: "Allow Gigvanta notifications so the result appears on top of the Dasher app.")
                 GuideStep(number: 2, text: "If notifications are off, use “Analyze Offer Screenshot and Show Result” instead; Shortcuts then shows the result itself.")
-                GuideStep(number: 3, text: "Hands-free without a screenshot: “Hey Siri, check an offer in DashProfit” asks for the payout and miles.")
+                GuideStep(number: 3, text: "Hands-free without a screenshot: “Hey Siri, check an offer in Gigvanta” asks for the payout and miles.")
             } header: {
                 DPHeader("Results")
             }
 
             Section {
-                Text("DashProfit only gives advice. It never taps Accept or Decline, never logs in to DoorDash and never reads data from DoorDash's servers.")
+                Text("Gigvanta only gives advice. It never taps Accept or Decline, never logs in to DoorDash and never reads data from DoorDash's servers.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -81,7 +81,7 @@ struct LiveScanView: View {
     var body: some View {
         DPList {
             Section {
-                Text("Live Scan uses the iOS Screen Broadcast feature to send your screen to DashProfit's extension on this iPhone. It looks for offer screens and sends a notification without any tap. Nothing leaves the phone and no frames are saved.")
+                Text("Live Scan uses the iOS Screen Broadcast feature to send your screen to Gigvanta's extension on this iPhone. It looks for offer screens and sends a notification without any tap. Nothing leaves the phone and no frames are saved.")
                     .font(.subheadline)
             }
 
@@ -92,7 +92,7 @@ struct LiveScanView: View {
                             .frame(width: 56, height: 56)
                         VStack(alignment: .leading, spacing: 2) {
                             Text("Tap to start or stop").font(.headline)
-                            Text("Choose DashProfit Live Scan, then Start Broadcast. Stop it from Control Center or the red status indicator.")
+                            Text("Choose Gigvanta Live Scan, then Start Broadcast. Stop it from Control Center or the red status indicator.")
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                         }
@@ -193,7 +193,7 @@ struct SampleOffersView: View {
 struct AboutView: View {
     var body: some View {
         DPList {
-            Section(dp: "What DashProfit does") {
+            Section(dp: "What Gigvanta does") {
                 Text("Reads an offer from a screenshot, Live Scan or your own entry, estimates time, return miles and costs, and recommends ACCEPT, CONSIDER or DECLINE. All calculations run on this iPhone and work offline.")
             }
             Section(dp: "What it never does") {
@@ -201,13 +201,13 @@ struct AboutView: View {
             }
             Section(dp: "Limitations") {
                 Text("• iOS does not allow reading other apps' screens or notifications in the background. A screenshot shortcut, the share sheet, Live Scan (screen broadcast) or manual entry is needed.")
-                Text("• Text recognition can misread small or unusual text. When essential values are uncertain, DashProfit asks you to verify instead of guessing.")
+                Text("• Text recognition can misread small or unusual text. When essential values are uncertain, Gigvanta asks you to verify instead of guessing.")
                 Text("• Estimates depend on your settings. Tips beyond the guaranteed payout are never assumed.")
                 Text("• Return-trip estimates are only as good as your areas and hotspots.")
             }
             .font(.subheadline)
             Section {
-                Text("DashProfit is an independent tool and is not affiliated with or endorsed by DoorDash. Follow traffic laws: set up the shortcut so you never need to handle the phone while driving.")
+                Text("Gigvanta is an independent tool and is not affiliated with or endorsed by DoorDash. Follow traffic laws: set up the shortcut so you never need to handle the phone while driving.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

@@ -187,7 +187,7 @@ struct TripControl: View {
             Label("Trip interrupted", systemImage: "exclamationmark.arrow.triangle.2.circlepath")
                 .font(.headline)
                 .foregroundStyle(Theme.purple)
-            Text("A trip started at \(prompt.startedAt.shortTime) was still recording when DashProfit stopped. It has \(Fmt.miles(prompt.miles)); its last GPS reading was at \(prompt.lastReadingAt.shortTime).")
+            Text("A trip started at \(prompt.startedAt.shortTime) was still recording when Gigvanta stopped. It has \(Fmt.miles(prompt.miles)); its last GPS reading was at \(prompt.lastReadingAt.shortTime).")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
             HStack {
@@ -267,7 +267,7 @@ struct TripControl: View {
         switch tracker.authorization {
         case .denied, .restricted:
             VStack(alignment: .leading, spacing: 6) {
-                Text("Location access is off for DashProfit, so trips can't be recorded. You can still add trips by hand.")
+                Text("Location access is off for Gigvanta, so trips can't be recorded. You can still add trips by hand.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                 Button("Open iOS Settings") {
@@ -281,7 +281,7 @@ struct TripControl: View {
                 .foregroundStyle(.secondary)
         default:
             if !tracker.hasFullAccuracy {
-                Text("Precise Location is off, so distances will be rough. Turn on Precise Location in iOS Settings › DashProfit › Location.")
+                Text("Precise Location is off, so distances will be rough. Turn on Precise Location in iOS Settings › Gigvanta › Location.")
                     .font(.caption)
                     .foregroundStyle(Theme.consider)
             }

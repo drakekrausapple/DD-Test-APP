@@ -13,9 +13,9 @@ enum DashProfitIntentError: LocalizedError, CustomLocalizedStringResourceConvert
 
     var localizedStringResource: LocalizedStringResource {
         switch self {
-        case .missingImage: return "No screenshot was passed to DashProfit. Put “Take Screenshot” before this action."
-        case .unreadableImage: return "DashProfit could not read that image."
-        case .analysisFailed(let message): return "DashProfit could not analyze the screenshot: \(message)"
+        case .missingImage: return "No screenshot was passed to Gigvanta. Put “Take Screenshot” before this action."
+        case .unreadableImage: return "Gigvanta could not read that image."
+        case .analysisFailed(let message): return "Gigvanta could not analyze the screenshot: \(message)"
         case .resultWithoutNotification(let result): return "\(result)"
         }
     }

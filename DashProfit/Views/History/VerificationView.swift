@@ -42,7 +42,7 @@ struct VerificationView: View {
                 OfferFormSections(draft: $draft, areas: model.settings.returnTrip.areas, lowConfidence: lowConfidence)
                 if let text = request.recognizedText, !text.isEmpty {
                     Section {
-                        DisclosureGroup("Text DashProfit read", isExpanded: $showText) {
+                        DisclosureGroup("Text Gigvanta read", isExpanded: $showText) {
                             Text(text)
                                 .font(.caption.monospaced())
                                 .textSelection(.enabled)

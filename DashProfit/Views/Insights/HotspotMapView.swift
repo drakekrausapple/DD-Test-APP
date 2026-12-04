@@ -60,7 +60,7 @@ struct HotspotMapView: View {
                     .accessibilityLabel("Map of areas with your past deliveries")
                 }
             } footer: {
-                Text("Historical areas from your own logged deliveries (about 800 m squares). This is not live demand; DashProfit can't see current orders on any platform.")
+                Text("Historical areas from your own logged deliveries (about 800 m squares). This is not live demand; Gigvanta can't see current orders on any platform.")
             }
 
             if !cells.isEmpty {

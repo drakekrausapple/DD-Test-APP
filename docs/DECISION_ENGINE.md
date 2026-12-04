@@ -61,7 +61,7 @@ Low and None reliability lower the confidence. With None, the destination compon
 
 ### Time
 
-If the offer shows a plausible time (minutes or "Deliver by"; at least half the pure driving time at 24 mph and at most 5 hours), that time is used. It already includes the platform's expected wait and the drop-off, so DashProfit only adds:
+If the offer shows a plausible time (minutes or "Deliver by"; at least half the pure driving time at 24 mph and at most 5 hours), that time is used. It already includes the platform's expected wait and the drop-off, so Gigvanta only adds:
 
 - **extra restaurant wait**: how much longer than the 5-minute default a restaurant usually takes, according to your history;
 - **repositioning**: return miles at the average speed.

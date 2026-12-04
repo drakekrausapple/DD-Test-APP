@@ -1,6 +1,6 @@
-# Feasibility study: getting an offer into DashProfit on iOS
+# Feasibility study: getting an offer into Gigvanta on iOS
 
-This study was done before choosing an architecture. It records what iOS allows a third-party app to do, which mechanisms DashProfit uses, and which it deliberately does not use.
+This study was done before choosing an architecture. It records what iOS allows a third-party app to do, which mechanisms Gigvanta uses, and which it deliberately does not use.
 
 Ground rules from the project brief: no private APIs, no jailbreak, no unofficial DoorDash endpoints, no credential interception, nothing that breaks platform rules, and no placeholder features that pretend to work.
 
@@ -16,14 +16,14 @@ Ground rules from the project brief: no private APIs, no jailbreak, no unofficia
 | Picture-in-Picture or floating overlays drawn over other apps | PiP only plays video content. It cannot draw an interactive overlay that reads other apps. |
 | Run continuously in the background to watch the screen | Background execution is limited to specific modes (audio, location, VoIP, and so on); none gives screen access. |
 
-## What iOS does allow, and how DashProfit uses it
+## What iOS does allow, and how Gigvanta uses it
 
 ### 1. Shortcuts "Take Screenshot" + App Intent (primary)
 
 - The Shortcuts app's **Take Screenshot** action captures the current screen, including the Dasher app, and can pass the image to an app's **App Intent**.
-- DashProfit's `AnalyzeOfferScreenshotIntent` has `openAppWhenRun = false`. The analysis runs in DashProfit's process **without leaving the Dasher app**, and the result arrives as a local notification.
+- Gigvanta's `AnalyzeOfferScreenshotIntent` has `openAppWhenRun = false`. The analysis runs in Gigvanta's process **without leaving the Dasher app**, and the result arrives as a local notification.
 - The shortcut can be triggered by **Back Tap** (Settings › Accessibility › Touch › Back Tap; iPhone 8 and later), the **Action Button** (iPhone 15 Pro and later), Siri, or a Home Screen icon.
-- The first time it runs, iOS asks whether the shortcut may share the screenshot with DashProfit. Choose *Always Allow*.
+- The first time it runs, iOS asks whether the shortcut may share the screenshot with Gigvanta. Choose *Always Allow*.
 - Measured cost: one screenshot plus one OCR pass, so there is no ongoing battery use.
 
 ### 2. Share sheet
@@ -36,11 +36,11 @@ A copy of the shortcut with *Show in Share Sheet* receives images, so any screen
 
 ### 4. Siri
 
-`CheckOfferIntent` ("Check an offer in DashProfit") asks for the payout and miles and speaks the recommendation. `LastOfferIntent` speaks the latest result. Both are App Shortcuts, so they work without any setup.
+`CheckOfferIntent` ("Check an offer in Gigvanta") asks for the payout and miles and speaks the recommendation. `LastOfferIntent` speaks the latest result. Both are App Shortcuts, so they work without any setup.
 
 ### Live Scan (ReplayKit broadcast extension)
 
-ReplayKit **Broadcast Upload Extensions** are documented, App Store-legal extensions that receive screen frames while the user runs a screen broadcast that *they* start from Control Center or an in-app picker. DashProfit includes one ("DashProfit Live Scan") as an **opt-in beta**:
+ReplayKit **Broadcast Upload Extensions** are documented, App Store-legal extensions that receive screen frames while the user runs a screen broadcast that *they* start from Control Center or an in-app picker. Gigvanta includes one ("Gigvanta Live Scan") as an **opt-in beta**:
 
 - Frames stay on the device. Nothing is uploaded or saved.
 - About 2 frames per second are examined. A 16×32 brightness grid detects when the screen changed **and settled**, so a countdown ring does not trigger OCR. A fast OCR pass looks for offer words, and only then does the accurate pass run.

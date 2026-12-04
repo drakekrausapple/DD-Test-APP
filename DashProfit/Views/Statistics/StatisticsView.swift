@@ -117,7 +117,7 @@ struct StatisticsView: View {
                 }
                 ValueRow(title: "You accepted / declined", value: "\(stats.userAccepted) / \(stats.userDeclined)")
                 if let agreement = stats.agreementRate {
-                    ValueRow(title: "You followed DashProfit", value: Fmt.percent(agreement), note: "Of ACCEPT/DECLINE offers where you recorded a decision")
+                    ValueRow(title: "You followed Gigvanta", value: Fmt.percent(agreement), note: "Of ACCEPT/DECLINE offers where you recorded a decision")
                 }
             }
         } header: {

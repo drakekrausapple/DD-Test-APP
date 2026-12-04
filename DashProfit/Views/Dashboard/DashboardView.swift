@@ -42,7 +42,7 @@ struct DashboardView: View {
                 day = Calendar.current.startOfDay(for: Date())
             }
             .dpScreenBackground()
-            .navigationTitle("DashProfit")
+            .navigationTitle("Gigvanta")
             .overlay {
                 if model.isAnalyzing {
                     ProgressView("Reading offer…")
@@ -221,7 +221,7 @@ struct SetupChecklist: View {
                 ChecklistRow(
                     symbol: "map",
                     title: "Preferred and outlying areas",
-                    detail: "Lets DashProfit estimate the drive back after a delivery.",
+                    detail: "Lets Gigvanta estimate the drive back after a delivery.",
                     state: model.settings.returnTrip.areas.isEmpty ? .optional : .done
                 )
             }
@@ -245,7 +245,7 @@ struct SetupChecklist: View {
             Button {
                 if let url = URL(string: UIApplication.openNotificationSettingsURLString) { openURL(url) }
             } label: {
-                ChecklistRow(symbol: "bell.slash", title: "Notifications are off", detail: "Results will only show in DashProfit and in Shortcuts. Tap to open Settings.", state: .problem)
+                ChecklistRow(symbol: "bell.slash", title: "Notifications are off", detail: "Results will only show in Gigvanta and in Shortcuts. Tap to open Settings.", state: .problem)
             }
             .buttonStyle(.plain)
         }

@@ -216,7 +216,7 @@ struct HotspotsEditorView: View {
                 }
                 .onDelete { model.settings.returnTrip.hotspots.remove(atOffsets: $0) }
             } footer: {
-                Text("When an offer's destination has a location, DashProfit estimates the drive back to the nearest hotspot.")
+                Text("When an offer's destination has a location, Gigvanta estimates the drive back to the nearest hotspot.")
             }
         }
         .navigationTitle("Hotspots")

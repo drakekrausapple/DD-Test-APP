@@ -18,7 +18,7 @@ CI (`.github/workflows/ci.yml`) runs the core tests on Linux, then on macOS 15: 
 | Sample offers: 16 | ✅ All give the expected verdict |
 | App and Live Scan extension compiled with Xcode 16.4 (iOS Simulator and device) | ✅ Build succeeded |
 | `DashProfitTests`: 22 tests on the iOS Simulator, including real Vision OCR on the rendered sample screens | ✅ All passed, 0 failures |
-| Unsigned device build packaged as `DashProfit.ipa` (app and extension) | ✅ Built by CI |
+| Unsigned device build packaged as `Gigvanta.ipa` (app and extension) | ✅ Built by CI |
 | Anything on a physical iPhone | ⏳ **Not run.** See the checklist below |
 
 Everything above runs in CI on every push. What the simulator can't show (Back Tap, real Dasher screenshots, notifications over another app, Live Scan, battery) is in the checklist below.
@@ -33,7 +33,7 @@ These can't be tested in a simulator or in CI. Each item says what to check and 
 - [ ] **Share prompt.** On the first run, iOS asks to share the screenshot. After *Always Allow*, later runs don't ask.
 - [ ] **Back Tap** (Double and Triple) with your case and phone mount, including false triggers while driving.
 - [ ] **Action Button** (iPhone 15 Pro and later).
-- [ ] **Siri**: "Scan Offer" (runs the shortcut), "Check an offer in DashProfit" (asks for payout and miles), "What was my last offer in DashProfit".
+- [ ] **Siri**: "Scan Offer" (runs the shortcut), "Check an offer in Gigvanta" (asks for payout and miles), "What was my last offer in Gigvanta".
 - [ ] **Share sheet** shortcut from a screenshot thumbnail and from Photos.
 - [ ] **Import Screenshot** (photo picker) and **Paste** in the app.
 
@@ -47,14 +47,14 @@ These can't be tested in a simulator or in CI. Each item says what to check and 
 ### Notifications
 
 - [ ] A banner appears over the Dasher app, the *I Accepted It* / *I Declined It* actions update History, and *Verify Details* opens the verification screen.
-- [ ] **Focus.** In Driving Focus, check that DashProfit is silenced unless allowed. With the Time Sensitive capability added, check that ACCEPT results break through.
-- [ ] **Only keep the latest** removes the previous DashProfit banner.
+- [ ] **Focus.** In Driving Focus, check that Gigvanta is silenced unless allowed. With the Time Sensitive capability added, check that ACCEPT results break through.
+- [ ] **Only keep the latest** removes the previous Gigvanta banner.
 - [ ] **Permission off.** Results still appear in the app and in the shortcut's output, with an explanation.
 - [ ] **Duplicates.** Trigger twice on the same offer. Pass: one notification; the second run says "Already analyzed".
 
 ### Live Scan (beta)
 
-- [ ] The broadcast starts from the Live Scan screen and *DashProfit Live Scan* is listed.
+- [ ] The broadcast starts from the Live Scan screen and *Gigvanta Live Scan* is listed.
 - [ ] **Capture protection.** Does the Dasher app's offer screen arrive as real pixels or as black frames? This decides whether Live Scan can work at all.
 - [ ] **Memory.** Broadcast extensions are limited to about 50 MB. Run Live Scan for 30 minutes or more with offers arriving; check in Xcode › Debug Navigator that the extension stays under the limit and isn't killed.
 - [ ] **Battery and heat** over an hour, compared with the Back Tap shortcut.

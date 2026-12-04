@@ -81,14 +81,14 @@ jobs:
           /usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "$APP/Info.plist"
           rm -rf build/ipa && mkdir -p build/ipa/Payload
           cp -R "$APP" build/ipa/Payload/
-          (cd build/ipa && zip -qry ../DashProfit.ipa Payload)
-          ls -lh build/DashProfit.ipa
+          (cd build/ipa && zip -qry ../Gigvanta.ipa Payload)
+          ls -lh build/Gigvanta.ipa
       - name: Upload IPA
         if: steps.device.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
-          name: DashProfit-ipa
-          path: build/DashProfit.ipa
+          name: Gigvanta-ipa
+          path: build/Gigvanta.ipa
           retention-days: 30
       - name: Annotate device-build errors
         if: failure()
