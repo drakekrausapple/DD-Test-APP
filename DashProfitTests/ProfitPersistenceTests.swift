@@ -100,6 +100,7 @@ enum SchemaV1: VersionedSchema {
     }
 }
 
+@MainActor
 final class MigrationTests: XCTestCase {
     func testVersion1StoreOpensWithCurrentSchemaAndKeepsData() throws {
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
