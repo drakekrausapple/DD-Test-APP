@@ -10,6 +10,7 @@ final class ProfitStore {
         static let settings = "dashprofit.profitSettings.v1"
         static let trackerState = "dashprofit.trackerState.v1"
         static let milestones = "dashprofit.milestones.v1"
+        static let weeklyReport = "dashprofit.weeklyReportNotification.v1"
     }
 
     private let defaults: UserDefaults
@@ -31,8 +32,13 @@ final class ProfitStore {
     func loadMilestones() -> MilestoneLedger { load(MilestoneLedger.self, Key.milestones) ?? MilestoneLedger() }
     func saveMilestones(_ ledger: MilestoneLedger) { save(ledger, Key.milestones) }
 
+    var weeklyReportEnabled: Bool {
+        get { defaults.bool(forKey: Key.weeklyReport) }
+        set { defaults.set(newValue, forKey: Key.weeklyReport) }
+    }
+
     func resetAll() {
-        for key in [Key.settings, Key.trackerState, Key.milestones] {
+        for key in [Key.settings, Key.trackerState, Key.milestones, Key.weeklyReport] {
             defaults.removeObject(forKey: key)
         }
     }

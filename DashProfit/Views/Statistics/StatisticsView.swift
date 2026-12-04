@@ -44,46 +44,44 @@ struct StatisticsView: View {
         )
         let periodDeliveries = deliveries.filter { since == nil || $0.date >= since! }
 
-        NavigationStack {
-            DPList {
-                Section {
-                    Picker("Period", selection: $period) {
-                        ForEach(StatsPeriod.allCases) { Text($0.title).tag($0) }
-                    }
-                    .pickerStyle(.segmented)
+        DPList {
+            Section {
+                Picker("Period", selection: $period) {
+                    ForEach(StatsPeriod.allCases) { Text($0.title).tag($0) }
                 }
-                offersSection(report.offers)
-                earningsSection(report.earnings)
-                Section(dp: "Logged deliveries") {
-                    if periodDeliveries.isEmpty {
-                        Text("No deliveries logged in this period.")
-                            .foregroundStyle(.secondary)
-                    }
-                    ForEach(periodDeliveries) { delivery in
-                        DeliveryRow(delivery: delivery)
-                    }
-                    .onDelete { offsets in
-                        for index in offsets { model.repository.delete(periodDeliveries[index]) }
-                        model.rebuildKnowledge()
-                    }
-                    Button {
-                        showLogDelivery = true
-                    } label: {
-                        Label("Log a Delivery", systemImage: "plus.circle")
-                    }
+                .pickerStyle(.segmented)
+            }
+            offersSection(report.offers)
+            earningsSection(report.earnings)
+            Section(dp: "Logged deliveries") {
+                if periodDeliveries.isEmpty {
+                    Text("No deliveries logged in this period.")
+                        .foregroundStyle(.secondary)
                 }
-                Section {
-                    NavigationLink {
-                        RestaurantsView()
-                    } label: {
-                        Label("Restaurant Insights", systemImage: "fork.knife")
-                    }
+                ForEach(periodDeliveries) { delivery in
+                    DeliveryRow(delivery: delivery)
+                }
+                .onDelete { offsets in
+                    for index in offsets { model.repository.delete(periodDeliveries[index]) }
+                    model.rebuildKnowledge()
+                }
+                Button {
+                    showLogDelivery = true
+                } label: {
+                    Label("Log a Delivery", systemImage: "plus.circle")
                 }
             }
-            .navigationTitle("Insights")
-            .sheet(isPresented: $showLogDelivery) {
-                LogDeliveryView()
+            Section {
+                NavigationLink {
+                    RestaurantsView()
+                } label: {
+                    Label("Restaurant Insights", systemImage: "fork.knife")
+                }
             }
+        }
+        .navigationTitle("Offer Statistics")
+        .sheet(isPresented: $showLogDelivery) {
+            LogDeliveryView()
         }
     }
 

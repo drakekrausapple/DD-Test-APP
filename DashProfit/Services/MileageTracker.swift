@@ -63,6 +63,8 @@ final class MileageTracker: NSObject, CLLocationManagerDelegate {
     @ObservationIgnored private var standardUpdatesRunning = false
     @ObservationIgnored private var pendingStart: TripPurpose?
     @ObservationIgnored private var restored = false
+    /// Called after a trip ends (for goal and limit checks).
+    @ObservationIgnored var onTripEnded: (() -> Void)?
 
     init(container: ModelContainer = Persistence.container, store: ProfitStore = .shared) {
         repository = ProfitRepository(context: container.mainContext)
@@ -289,6 +291,7 @@ final class MileageTracker: NSObject, CLLocationManagerDelegate {
         store.saveTrackerState(nil)
         detector.reset()
         Log.mileage.info("Trip ended")
+        onTripEnded?()
         if isMonitoringForDrives {
             stopStandardUpdates()
         } else {

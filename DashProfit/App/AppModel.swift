@@ -8,6 +8,11 @@ enum AppTab: Hashable {
     case dashboard, activity, mileage, insights, settings
 }
 
+/// Screens pushed on the Insights tab.
+enum InsightsDestination: Hashable {
+    case hotspots, reports, weeklySummary, records, offerStatistics, restaurants
+}
+
 /// The three lists on the Activity tab.
 enum ActivitySegment: String, CaseIterable, Identifiable {
     case offers, earnings, expenses
@@ -69,6 +74,9 @@ final class AppModel {
     var selectedTab: AppTab = .dashboard
     var historyPath: [UUID] = []
     var activitySegment: ActivitySegment = .offers
+    var insightsPath: [InsightsDestination] = []
+    /// Monday reminder that the weekly summary is ready.
+    private(set) var weeklyReportEnabled: Bool
     /// Result sheet for analyses started inside the app.
     var presentedResult: OfferAnalysis?
     var verification: VerificationRequest?
@@ -83,9 +91,11 @@ final class AppModel {
         preferences = store.loadPreferences()
         options = store.loadOptions()
         profitSettings = profitStore.loadSettings()
+        weeklyReportEnabled = profitStore.weeklyReportEnabled
         latest = store.loadLatest()
         liveScanStatus = store.loadLiveScanStatus()
         rebuildKnowledge()
+        self.tracker.onTripEnded = { [weak self] in self?.checkGoals() }
     }
 
     // MARK: - Persistence of preferences
@@ -101,6 +111,15 @@ final class AppModel {
     func profitSettingsDidChange() {
         profitStore.saveSettings(profitSettings)
         tracker.apply(tracking: profitSettings.tracking)
+    }
+
+    func setWeeklyReport(_ enabled: Bool) {
+        weeklyReportEnabled = enabled
+        profitStore.weeklyReportEnabled = enabled
+        ProfitNotifications.scheduleWeeklyReport(enabled)
+        if enabled && notificationAuthorization == .notDetermined {
+            Task { await requestNotificationPermission() }
+        }
     }
 
     func rebuildKnowledge() {
@@ -121,6 +140,7 @@ final class AppModel {
     func refresh() async {
         notificationAuthorization = await notifications.authorization()
         importInbox()
+        checkGoals()
         if let stored = store.loadLatest(), stored.evaluatedAt > (latest?.evaluatedAt ?? .distantPast) {
             latest = stored
         }
@@ -305,6 +325,7 @@ final class AppModel {
         }
         rebuildKnowledge()
         banner = Banner(style: .success, message: "Delivery logged. Restaurant history updated.")
+        checkGoals()
     }
 
     func recordWait(merchantName: String, minutes: Decimal) {
@@ -329,6 +350,17 @@ final class AppModel {
             setDecision(.declined, for: id)
         default:
             open(analysisID: id)
+        }
+    }
+
+    /// A goal or weekly-summary notification was tapped.
+    func open(route: ProfitNotifications.Route) {
+        switch route {
+        case .dashboard:
+            selectedTab = .dashboard
+        case .weeklySummary:
+            selectedTab = .insights
+            insightsPath = [.weeklySummary]
         }
     }
 
@@ -365,8 +397,80 @@ final class AppModel {
         preferences = NotificationPreferences()
         options = AppOptions()
         profitSettings = ProfitSettings()
+        weeklyReportEnabled = false
+        ProfitNotifications.scheduleWeeklyReport(false)
         latest = nil
         rebuildKnowledge()
+    }
+
+    // MARK: - Goals
+
+    /// Sends one notification per newly reached goal or limit (per day, week or month).
+    func checkGoals(now: Date = Date()) {
+        let goals = profitSettings.goals
+        guard goals.notificationsEnabled else { return }
+        // Not while the driver may be deciding on an offer; it is announced on a later check.
+        if isAnalyzing { return }
+        if let latest, now.timeIntervalSince(latest.evaluatedAt) < AdPolicy.offerQuietSeconds { return }
+        let calendar = Calendar.current
+        let day = ReportPeriod.day(now).interval(calendar: calendar)
+        let week = ReportPeriod.week(now).interval(calendar: calendar)
+        let month = ReportPeriod.month(now).interval(calendar: calendar)
+        let range = DateInterval(start: min(week.start, month.start), end: max(week.end, month.end))
+        let earnings = profit.earningFacts(in: range)
+        let trips = profit.tripFacts(in: range)
+        let expenses = profit.expenseFacts(in: range)
+        let settings = profitSettings
+        let summarize = { (interval: DateInterval) in
+            ProfitCalculator.summary(earnings: earnings, trips: trips, expenses: expenses, settings: settings, interval: interval, now: now, calendar: calendar)
+        }
+        let progress = GoalEvaluator.progress(goals: goals, today: summarize(day), week: summarize(week), month: summarize(month))
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.dateFormat = "yyyy-MM-dd"
+        let periodKey = { (kind: GoalKind) -> String in
+            switch kind {
+            case .weeklyEarnings, .weeklyNetProfit: return "w" + formatter.string(from: week.start)
+            case .monthlyEarnings, .setAside: return "m" + formatter.string(from: month.start)
+            default: return "d" + formatter.string(from: day.start)
+            }
+        }
+        var ledger = profitStore.loadMilestones()
+        let milestones = ledger.newMilestones(progress, periodKey: periodKey)
+        profitStore.saveMilestones(ledger)
+        for milestone in milestones {
+            ProfitNotifications.deliverGoal(milestone, periodKey: periodKey(milestone.kind))
+        }
+    }
+
+    // MARK: - Export
+
+    /// Every offer, earning, trip and expense as CSV files (Settings › Data).
+    func exportAllData() throws -> [URL] {
+        let offers = repository.offers().sorted { $0.date < $1.date }
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.dateFormat = "yyyy-MM-dd HH:mm"
+        let offerRows = offers.map { offer -> [String] in
+            [
+                CSV.field(formatter.string(from: offer.date)),
+                CSV.field(offer.verdict.map { $0.rawValue.uppercased() } ?? "VERIFY"),
+                offer.score.map(String.init) ?? "",
+                CSV.number(offer.payout),
+                CSV.number(offer.miles, scale: 1),
+                CSV.field(offer.merchantSummary),
+                CSV.field(offer.userDecision?.title ?? ""),
+            ]
+        }
+        let offersCSV = CSV.document(header: ["Date", "Recommendation", "Score", "Payout", "Miles", "Merchants", "Your decision"], rows: offerRows)
+        let trips = profit.trips()
+        let expenses = profit.expenses()
+        return try ExportWriter.write([
+            ("DashProfit-offers.csv", offersCSV),
+            ("DashProfit-earnings.csv", ReportBuilder.earningsCSV(profit.earningFacts())),
+            ("DashProfit-trips.csv", ReportBuilder.tripsCSV(trips.map(\.fact), notes: Dictionary(trips.map { ($0.id, $0.note) }, uniquingKeysWith: { first, _ in first }))),
+            ("DashProfit-expenses.csv", ReportBuilder.expensesCSV(expenses.map(\.fact), notes: Dictionary(expenses.map { ($0.id, $0.note) }, uniquingKeysWith: { first, _ in first }))),
+        ])
     }
 
     // MARK: - Earnings, expenses and trips
@@ -380,6 +484,7 @@ final class AppModel {
             try profit.logEarning(input)
             if !input.merchants.isEmpty { rebuildKnowledge() }
             banner = Banner(style: .success, message: "Earnings saved.")
+            checkGoals()
             return true
         } catch {
             banner = Banner(style: .error, message: error.localizedDescription)

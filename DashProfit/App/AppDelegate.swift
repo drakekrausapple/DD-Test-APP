@@ -34,9 +34,14 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
     ) {
         let info = response.notification.request.content.userInfo
         let id = (info[NotificationIDs.analysisIDKey] as? String).flatMap(UUID.init(uuidString:))
+        let route = (info[ProfitNotifications.routeKey] as? String).flatMap(ProfitNotifications.Route.init(rawValue:))
         let action = response.actionIdentifier
         Task { @MainActor in
-            AppModel.shared.handleNotificationResponse(actionIdentifier: action, analysisID: id)
+            if let route {
+                AppModel.shared.open(route: route)
+            } else {
+                AppModel.shared.handleNotificationResponse(actionIdentifier: action, analysisID: id)
+            }
             completionHandler()
         }
     }

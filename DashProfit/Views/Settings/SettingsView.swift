@@ -339,6 +339,7 @@ struct DataSettingsView: View {
     @State private var confirmReset = false
     @State private var confirmTrips = false
     @State private var confirmExpenses = false
+    @State private var export: ExportFiles?
 
     var body: some View {
         DPForm {
@@ -347,6 +348,19 @@ struct DataSettingsView: View {
                     Text("History could not be opened and is temporarily kept in memory only: \(error)")
                         .foregroundStyle(Theme.decline)
                 }
+            }
+            Section {
+                Button {
+                    do {
+                        export = ExportFiles(urls: try model.exportAllData())
+                    } catch {
+                        model.banner = Banner(style: .error, message: "The export could not be created: \(error.localizedDescription)")
+                    }
+                } label: {
+                    Label("Export All Data (CSV)", systemImage: "square.and.arrow.up")
+                }
+            } footer: {
+                Text("Offers, earnings, trips and expenses as spreadsheet files. Your data stays on this iPhone unless you share these files.")
             }
             Section {
                 Button("Delete Offer History", role: .destructive) { confirmHistory = true }
@@ -377,6 +391,10 @@ struct DataSettingsView: View {
         }
         .confirmationDialog("Delete all expenses?", isPresented: $confirmExpenses, titleVisibility: .visible) {
             Button("Delete Expenses", role: .destructive) { model.deleteExpenses() }
+        }
+        .sheet(item: $export) { files in
+            ShareSheet(items: files.urls)
+                .ignoresSafeArea()
         }
     }
 }

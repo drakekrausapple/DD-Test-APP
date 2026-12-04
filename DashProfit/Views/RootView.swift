@@ -16,7 +16,7 @@ struct RootView: View {
             MileageView()
                 .tabItem { Label("Mileage", systemImage: "car") }
                 .tag(AppTab.mileage)
-            StatisticsView()
+            InsightsView()
                 .tabItem { Label("Insights", systemImage: "chart.bar.xaxis") }
                 .tag(AppTab.insights)
             SettingsView()

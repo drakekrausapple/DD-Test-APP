@@ -153,8 +153,11 @@ struct GoalsSettingsView: View {
             }
             Section {
                 Toggle("Goal notifications", isOn: $model.profitSettings.goals.notificationsEnabled)
+                Toggle("Weekly summary reminder", isOn: Binding(get: { model.weeklyReportEnabled }, set: { model.setWeeklyReport($0) }))
+            } header: {
+                DPHeader("Notifications")
             } footer: {
-                Text("One notification when you reach a goal or a limit, never while an offer is being analyzed.")
+                Text("One quiet notification when you reach a goal or a limit, held back for a few minutes after an offer check. The weekly reminder arrives Mondays at 9 AM.")
             }
         }
         .navigationTitle("Goals")
