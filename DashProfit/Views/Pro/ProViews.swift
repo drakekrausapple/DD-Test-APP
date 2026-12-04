@@ -25,10 +25,12 @@ struct ProLockCard: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 8) {
                 Image(systemName: "lock.fill").foregroundStyle(Theme.purple)
+                    .accessibilityHidden(true)
                 Text(feature.title).font(.subheadline.weight(.semibold))
                 Spacer(minLength: 0)
                 ProBadge()
             }
+            .accessibilityElement(children: .combine)
             Text(feature.detail)
                 .font(.caption)
                 .foregroundStyle(.secondary)
@@ -256,6 +258,7 @@ struct PaywallView: View {
                 Image(systemName: selected ? "largecircle.fill.circle" : "circle")
                     .foregroundStyle(Theme.purple)
                     .font(.title3)
+                    .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 3) {
                     Text(product.isYearly ? "Yearly" : "Monthly").font(.headline)
                     Text("\(product.displayPrice) per \(product.periodName)")

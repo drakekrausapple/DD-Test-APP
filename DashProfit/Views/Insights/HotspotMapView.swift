@@ -86,6 +86,7 @@ struct HotspotMapView: View {
                                 }
                                 Spacer()
                                 Image(systemName: "scope").foregroundStyle(Theme.purple)
+                                    .accessibilityHidden(true)
                             }
                             .contentShape(Rectangle())
                         }
