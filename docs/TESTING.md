@@ -16,8 +16,8 @@ CI (`.github/workflows/ci.yml`) runs the core tests on Linux, then on macOS 15: 
 |---|---|
 | Core package: build and 191 tests on Linux (Swift 6.3) | ✅ All passed, 0 failures |
 | Sample offers: 16 | ✅ All give the expected verdict |
-| App and Live Scan extension compiled with Xcode 16.4 (iOS Simulator and device) | ✅ Build succeeded |
-| `DashProfitTests`: 58 tests on the iOS Simulator, including real Vision OCR, StoreKit and migration tests | See the latest CI run on the branch |
+| App and Live Scan extension compiled with Xcode 16.4 (iOS Simulator and device), with the Google Mobile Ads and UMP SDKs | ✅ Build succeeded |
+| `DashProfitTests`: 58 tests on the iOS Simulator, including real Vision OCR, StoreKit and migration tests | ✅ All passed, 0 failures |
 | Unsigned device build packaged as `Gigvanta.ipa` (app and extension) | ✅ Built by CI |
 | Anything on a physical iPhone | ⏳ **Not run.** See the checklist below |
 
