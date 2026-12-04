@@ -34,8 +34,15 @@ iOS does not let one app read another app's screen or notifications in the backg
 - **Restaurant learning** from waits you record: recency-weighted median waits, your Fast/Average/Slow/Avoid ratings, and actual hourly pay per restaurant.
 - **Special orders**: stacked, multi-pickup, shopping (item count), long distance and add-ons.
 - **Notifications** with quick actions ("I Accepted It" / "I Declined It"), duplicate suppression, optional Time Sensitive delivery, and a fallback when notifications are off.
-- **Four screens**: Dashboard, Offer History, Statistics and Settings. Dark mode by default with green, amber and red verdict colors. Statistics keep analyzed offers separate from the earnings you actually log.
-- **Privacy**: screenshots are not kept unless you turn that on, history is pruned after 90 days by default, and location is used only when you tap "Use My Current Location".
+- **Earnings on every platform**: log what you were actually paid (DoorDash, Uber Eats, Grubhub, Instacart and others), with tips, deliveries, time and restaurants. Analyzed offers are never counted as earnings, and nothing assumes you accepted an offer.
+- **Mileage tracking** with Core Location: start and end trips yourself, or let automatic trip detection (Pro) do it. Trips survive the app being closed, can be corrected, classified as business or personal, and show their route.
+- **Expenses and estimated net profit** from your vehicle's per-mile cost or your recorded expenses, never counting a cost twice.
+- **Dashboard, goals and records**: today's and this week's earnings, miles and estimated net, daily/weekly/monthly goals with quiet notifications, healthy limits, streaks and personal bests.
+- **Insights**: best hours and days, platforms, weekly trend, restaurants and a hotspot map of where your past deliveries were. Recommendations show a confidence level, and everything comes from your own history, never presented as live demand.
+- **Reports and tax estimates**: day to custom ranges, CSV export, a user-entered IRS mileage rate, and every tax figure labeled as an estimate.
+- **Five tabs**: Dashboard, Activity (offers, earnings, expenses), Mileage, Insights and Settings, in a black, purple and white design. Verdicts keep their green, amber and red colors.
+- **Free with ads, or Gigvanta Pro** ($4.99/month or $39.99/year with StoreKit 2). Ads never appear for Pro users, while a trip records, or around an offer check. See [docs/MONETIZATION.md](docs/MONETIZATION.md).
+- **Privacy**: everything stays on the iPhone, with no account and no server. Screenshots are not kept unless you turn that on. Location is used for trips you record (or automatic trips you turn on), and Settings › Data exports or deletes everything.
 
 ## Repository layout
 
@@ -50,7 +57,7 @@ Packages/DashProfitCore/       Swift package with the engine, OCR text parser, r
                                statistics and notification text. Foundation only, so it also builds
                                and tests on macOS and Linux. Includes `dashprofit-cli`.
 Config/                        Signing settings, Info.plists and entitlements
-docs/                          Installation, Shortcuts, permissions, troubleshooting, testing
+docs/                          Installation, Shortcuts, permissions, monetization, troubleshooting, testing
 .github/workflows/ci.yml       CI: core tests on Linux; app build and tests on an iOS Simulator
 ```
 
@@ -81,6 +88,7 @@ See [docs/TESTING.md](docs/TESTING.md) for what each suite covers, the current v
 
 - [Feasibility study: what iOS allows](docs/FEASIBILITY.md)
 - [Installation](docs/INSTALLATION.md)
+- [Gigvanta Pro, ads and App Store setup](docs/MONETIZATION.md)
 - [Shortcut, Back Tap, Action Button and share sheet setup](docs/SHORTCUTS.md)
 - [Quick Offer Check: a no-install shortcut](docs/QUICK_SHORTCUT.md)
 - [Permissions and privacy](docs/PERMISSIONS.md)

@@ -16,7 +16,7 @@ cd DD-Test-APP
 open DashProfit.xcodeproj
 ```
 
-Xcode resolves the local Swift package `Packages/DashProfitCore` automatically. It has no third-party dependencies.
+Xcode resolves the packages automatically: the local `Packages/DashProfitCore` (no third-party dependencies) and Google's Mobile Ads and User Messaging Platform SDKs, which serve the free plan's ads (see [MONETIZATION.md](MONETIZATION.md)).
 
 ## 2. Set your team and bundle ID
 
@@ -84,6 +84,7 @@ Limits of a free Apple ID:
 - The app **stops opening after 7 days**. Install it again with Sideloadly (your settings and history are kept), or use Sideloadly's automatic refresh.
 - At most 3 sideloaded apps at a time, and 10 new app IDs per week.
 - The build has no App Group, so **Live Scan is unavailable**. The shortcut, Back Tap, Siri, notifications, history and statistics all work.
+- App Store purchases can't work in a sideloaded app, so this build has **Pro unlocked**. To see the free plan, turn on **Settings › Gigvanta Pro › Preview as Free**. Its ads are Google's test ads.
 
 The build uses the bundle ID `io.github.<GitHub owner>.dashprofit` so it doesn't clash with other people's apps. Until Gigvanta is installed, you can use the [Quick Offer Check shortcut](QUICK_SHORTCUT.md), which needs no install.
 
