@@ -18,4 +18,12 @@ DASHPROFIT_EXTENSION_ENTITLEMENTS = Config/DashProfitBroadcast.entitlements
 // iPhone because App Store purchases can't work in a sideloaded app.
 DASHPROFIT_EXTRA_CONDITIONS =
 
+// Google AdMob (free plan only). These defaults are Google's public sample IDs, which
+// only ever show test ads and earn nothing. Before an App Store release, put your own
+// app ID and ad unit IDs from the AdMob console here (or in Signing.local.xcconfig).
+// Leave a unit ID empty to turn that kind of ad off.
+DASHPROFIT_ADMOB_APP_ID = ca-app-pub-3940256099942544~1458002511
+DASHPROFIT_ADMOB_BANNER_ID = ca-app-pub-3940256099942544/2435281174
+DASHPROFIT_ADMOB_REWARDED_ID = ca-app-pub-3940256099942544/1712485313
+
 #include? "Signing.local.xcconfig"

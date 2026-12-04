@@ -6,6 +6,7 @@ struct DashProfitApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @State private var model = AppModel.shared
     @State private var store = StoreService.shared
+    @State private var ads = AdService.shared
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some Scene {
@@ -13,6 +14,7 @@ struct DashProfitApp: App {
             RootView()
                 .environment(model)
                 .environment(store)
+                .environment(ads)
                 .modelContainer(Persistence.container)
                 .task {
                     model.performMaintenance()

@@ -6,11 +6,24 @@
 	<string>group.$(DASHPROFIT_BUNDLE_ID_PREFIX).dashprofit</string>
 	<key>DashProfitBroadcastExtensionBundleID</key>
 	<string>$(DASHPROFIT_BUNDLE_ID_PREFIX).dashprofit.broadcast</string>
+	<key>DashProfitAdMobBannerUnitID</key>
+	<string>$(DASHPROFIT_ADMOB_BANNER_ID)</string>
+	<key>DashProfitAdMobRewardedUnitID</key>
+	<string>$(DASHPROFIT_ADMOB_REWARDED_ID)</string>
+	<key>GADApplicationIdentifier</key>
+	<string>$(DASHPROFIT_ADMOB_APP_ID)</string>
 	<key>NSLocationTemporaryUsageDescriptionDictionary</key>
 	<dict>
 		<key>MileageTracking</key>
 		<string>Precise location is needed to measure the miles of this trip.</string>
 	</dict>
+	<key>SKAdNetworkItems</key>
+	<array>
+		<dict>
+			<key>SKAdNetworkIdentifier</key>
+			<string>cstr6suwn9.skadnetwork</string>
+		</dict>
+	</array>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>location</string>

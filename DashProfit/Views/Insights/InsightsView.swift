@@ -159,7 +159,9 @@ struct InsightsView: View {
                         SettingsRow(title: "Restaurant Insights", detail: "Waits and ratings used in offer analysis", symbol: "fork.knife")
                     }
                 }
+                AdBannerSection(placement: .insightsBanner)
             }
+            .preparesAds(for: .insightsBanner)
             .navigationTitle("Insights")
             .navigationDestination(for: InsightsDestination.self) { destination in
                 switch destination {

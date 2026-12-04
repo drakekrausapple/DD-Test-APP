@@ -130,7 +130,11 @@ struct EarningsListView: View {
                     }
                 }
             }
+            if !records.isEmpty {
+                AdBannerSection(placement: .activityBanner)
+            }
         }
+        .preparesAds(for: .activityBanner)
         .overlay {
             if records.isEmpty {
                 ContentUnavailableView(
@@ -283,7 +287,11 @@ struct ExpensesListView: View {
                         .foregroundStyle(.secondary)
                 }
             }
+            if !records.isEmpty {
+                AdBannerSection(placement: .activityBanner)
+            }
         }
+        .preparesAds(for: .activityBanner)
         .overlay {
             if records.isEmpty {
                 ContentUnavailableView(

@@ -66,15 +66,6 @@ struct ProGateScreen<Content: View>: View {
     }
 }
 
-/// Rewarded-ad unlock for features that allow it. Filled in by the ads layer.
-struct RewardUnlockButton: View {
-    var feature: ProFeature
-
-    var body: some View {
-        EmptyView()
-    }
-}
-
 // MARK: - Paywall
 
 struct PaywallView: View {
@@ -375,12 +366,15 @@ struct PaywallView: View {
 /// Settings row that opens the paywall or the subscription status.
 struct ProSettingsSection: View {
     @Environment(StoreService.self) private var store
+    @Environment(AdService.self) private var ads
 
     var body: some View {
         Section {
             NavigationLink { PaywallView() } label: {
                 SettingsRow(title: "DashProfit Pro", detail: detail, symbol: "sparkles")
             }
+            .onAppear { ads.refreshConsentState() }
+            AdPrivacyRow()
         }
     }
 
@@ -413,7 +407,7 @@ struct PrivacyPolicyView: View {
             policy("Purchases",
                    "Subscriptions are processed by Apple. DashProfit only checks the App Store transaction on this iPhone to unlock Pro; it never sees your payment details.")
             policy("Ads in the free plan",
-                   "The free plan shows ads from Google AdMob on screens about past results. When an ad loads, Google receives information such as your IP address, device and app details, ad interactions and, only if you allow tracking, your device's advertising identifier. DashProfit doesn't give Google your earnings, trips, locations or screenshots. Where required, Google's consent form lets you choose how ads are personalized; you can change your choice in Settings › DashProfit Pro, and tracking in iOS Settings › Privacy & Security › Tracking. There are no ads with Pro.")
+                   "The free plan shows ads from Google AdMob on screens about past results. When an ad loads, Google receives information such as your IP address, device and app details, ad interactions and, only if you allow tracking, your device's advertising identifier. DashProfit doesn't give Google your earnings, trips, locations or screenshots. Where required, Google's consent form lets you choose how ads are personalized; you can change your choice later in Settings › Ad Privacy Choices, and tracking in iOS Settings › Privacy & Security › Tracking. Ads never appear while a trip is recording or right after an offer check, and there are no ads with Pro.")
             policy("Export and delete",
                    "Settings › Data exports everything as CSV files and deletes your history, trips, expenses or all data. Deleting the app removes its data from this iPhone.")
         }

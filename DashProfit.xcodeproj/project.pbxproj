@@ -10,6 +10,8 @@
 		CA5E5DA5E8F512B188D6AD10 /* DashProfitBroadcast.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 0B30B85BCB9F971957548B7D /* DashProfitBroadcast.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		8E7334DB5F666C96B24A3291 /* DashProfitCore in Frameworks */ = {isa = PBXBuildFile; productRef = 044F59827D802BB08F6D49CF /* DashProfitCore */; };
 		45CB89D709B46642111CBA0F /* DashProfitCore in Frameworks */ = {isa = PBXBuildFile; productRef = FA2C0091BA3B71B37A94D99C /* DashProfitCore */; };
+		47714D5B216D1D694D0CC9CD /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = 064AD9846EC7C04BF206CBBA /* GoogleMobileAds */; };
+		3C8B7756EAE2FF5B105A054C /* GoogleUserMessagingPlatform in Frameworks */ = {isa = PBXBuildFile; productRef = E5C5CA682AF5C01AC0EE2C57 /* GoogleUserMessagingPlatform */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -84,6 +86,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				8E7334DB5F666C96B24A3291 /* DashProfitCore in Frameworks */,
+				47714D5B216D1D694D0CC9CD /* GoogleMobileAds in Frameworks */,
+				3C8B7756EAE2FF5B105A054C /* GoogleUserMessagingPlatform in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -164,6 +168,8 @@
 			name = DashProfit;
 			packageProductDependencies = (
 				044F59827D802BB08F6D49CF /* DashProfitCore */,
+				064AD9846EC7C04BF206CBBA /* GoogleMobileAds */,
+				E5C5CA682AF5C01AC0EE2C57 /* GoogleUserMessagingPlatform */,
 			);
 			productName = DashProfit;
 			productReference = F39A839FD6F403A05B9D6CD4 /* DashProfit */;
@@ -249,6 +255,8 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				09A199178FA3115E73CC5200 /* XCLocalSwiftPackageReference "Packages/DashProfitCore" */,
+				A157F3F7C47D9CE27474BE4F /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */,
+				FCC36666967011A7BC418858 /* XCRemoteSwiftPackageReference "swift-package-manager-google-user-messaging-platform" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = E474EFDEAE0AA43B5A61EF0D /* Products */;
@@ -443,6 +451,7 @@
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "Always access lets DashProfit detect work drives automatically and keep recording a trip if iOS closes the app. Locations stay on this iPhone.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "DashProfit uses your location to record the business miles of trips you start, and when you tap Use My Current Location. Locations stay on this iPhone.";
+				INFOPLIST_KEY_NSUserTrackingUsageDescription = "Lets Google AdMob show more relevant ads in the free plan. DashProfit never shares your earnings, trips, locations or screenshots.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -480,6 +489,7 @@
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "Always access lets DashProfit detect work drives automatically and keep recording a trip if iOS closes the app. Locations stay on this iPhone.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "DashProfit uses your location to record the business miles of trips you start, and when you tap Use My Current Location. Locations stay on this iPhone.";
+				INFOPLIST_KEY_NSUserTrackingUsageDescription = "Lets Google AdMob show more relevant ads in the free plan. DashProfit never shares your earnings, trips, locations or screenshots.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -637,6 +647,25 @@
 		};
 /* End XCLocalSwiftPackageReference section */
 
+/* Begin XCRemoteSwiftPackageReference section */
+		A157F3F7C47D9CE27474BE4F /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googleads/swift-package-manager-google-mobile-ads.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.0.0;
+			};
+		};
+		FCC36666967011A7BC418858 /* XCRemoteSwiftPackageReference "swift-package-manager-google-user-messaging-platform" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googleads/swift-package-manager-google-user-messaging-platform.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 3.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
 /* Begin XCSwiftPackageProductDependency section */
 		044F59827D802BB08F6D49CF /* DashProfitCore */ = {
 			isa = XCSwiftPackageProductDependency;
@@ -645,6 +674,16 @@
 		FA2C0091BA3B71B37A94D99C /* DashProfitCore */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = DashProfitCore;
+		};
+		064AD9846EC7C04BF206CBBA /* GoogleMobileAds */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A157F3F7C47D9CE27474BE4F /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */;
+			productName = GoogleMobileAds;
+		};
+		E5C5CA682AF5C01AC0EE2C57 /* GoogleUserMessagingPlatform */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FCC36666967011A7BC418858 /* XCRemoteSwiftPackageReference "swift-package-manager-google-user-messaging-platform" */;
+			productName = GoogleUserMessagingPlatform;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

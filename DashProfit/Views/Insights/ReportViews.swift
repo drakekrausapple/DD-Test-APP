@@ -193,7 +193,9 @@ struct ReportsView: View {
                 Text("CSV files open in Numbers, Excel or Google Sheets: a summary plus every earning, trip and expense in the period. Export All Data in Settings › Data is always free.")
             }
             }
+            AdBannerSection(placement: .reportsBanner)
         }
+        .preparesAds(for: .reportsBanner)
         .navigationTitle("Reports")
         .sheet(item: $paywallFeature) { feature in
             PaywallView(highlight: feature, inSheet: true)
